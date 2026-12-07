@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d6b62">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Perso">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Perso</title>
+<style>
+@font-face{font-family:'Figtree';src:url(reprise/fonts/figtree-300-900.woff) format('woff');font-weight:300 900;font-display:swap}
+:root{--bg:#f1efe9;--surface:#fff;--fg:#14201e;--muted:#566864;--line:#e3e6df;--accent:#0d6b62;--accent-fg:#fff;--accent-soft:#dcefeb;--good:#1f7a4a;--bad:#a93a2a;--hero1:#0f7a6f;--hero2:#09463f;--glow:#fbfaf7;--shadow:0 1px 2px rgb(0 0 0/6%),0 8px 24px rgb(0 0 0/7%)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1614;--surface:#16211f;--fg:#e7efed;--muted:#9bb0ab;--line:#26352f;--accent:#4cc3b4;--accent-fg:#052220;--accent-soft:#183a35;--good:#62d092;--bad:#ff8f7b;--hero1:#13574f;--hero2:#0a2e2a;--glow:#13201d;--shadow:0 1px 2px rgb(0 0 0/30%),0 8px 24px rgb(0 0 0/30%);color-scheme:dark}}
+.k1{--k:#0d6b62;--ks:#dcefeb}.k2{--k:#2a66c8;--ks:#e4edfc}.k3{--k:#177540;--ks:#ddf2e5}.k4{--k:#a8500b;--ks:#fcebdc}.k5{--k:#7a4bd1;--ks:#ede5fb}
+@media (prefers-color-scheme:dark){.k1{--k:#4cc3b4;--ks:#183a35}.k2{--k:#82abf5;--ks:#1c2b46}.k3{--k:#62d293;--ks:#173527}.k4{--k:#f4a35c;--ks:#3d2915}.k5{--k:#b89af6;--ks:#2c2343}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 55% at 50% 0%,var(--glow),var(--bg) 62%) fixed;background-color:var(--bg);min-height:100vh;color:var(--fg);font:16px/1.5 'Figtree',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:600px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.eyebrow{display:block;font-size:12px;color:var(--muted);font-weight:700}
+h1{font-size:34px;font-weight:800;letter-spacing:-.035em;margin:2px 0 0;line-height:1.1}
+h2{font-size:13px;margin:28px 0 10px;color:var(--muted);font-weight:700}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--ks);color:var(--fg);text-decoration:none;min-height:140px;position:relative}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:96px}
+.tile .ic{width:46px;height:46px;border-radius:15px;background:var(--surface);display:grid;place-items:center;color:var(--k);flex:none}
+.tile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:16.5px;letter-spacing:-.01em;display:block}
+.tile span.s{font-size:13px;color:var(--muted);display:block;line-height:1.35;margin-top:2px}
+.tile .st{font-size:12.5px;font-weight:700;color:var(--k);margin-top:auto}
+.tile:active{transform:scale(.985)}
+.tile:focus-visible,.btn:focus-visible,.chk:focus-visible,.key:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{border-radius:24px;padding:18px 20px;background:linear-gradient(150deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 14px 34px rgb(9 70 63/28%)}
+.hero .eyebrow{color:rgb(255 255 255/75%)}
+.plan{display:grid;gap:8px;margin-top:12px}
+.chk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:10px 12px;background:rgb(255 255 255/10%);color:#fff;cursor:pointer;min-height:48px;font-weight:600}
+.chk i{width:24px;height:24px;border-radius:8px;border:2px solid rgb(255 255 255/60%);display:grid;place-items:center;font-style:normal;flex:none;font-size:14px}
+.chk.on i{background:#fff;color:#0b5a50;border-color:#fff}
+.chk.on span{opacity:.7;text-decoration:line-through}
+.bar{height:8px;border-radius:99px;background:rgb(255 255 255/18%);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;padding:10px 16px;cursor:pointer;text-decoration:none;color:var(--fg)}
+.btn.sm{width:auto;min-height:42px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pin{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+.dots{display:flex;gap:14px;margin:6px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent)}
+.dots i.on{background:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.key{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:28px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.key.t{background:none;border:0;box-shadow:none;font-size:15px;color:var(--accent)}
+.err{color:var(--bad);font-weight:700;min-height:24px}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let pinMode='unlock',entry='',first='',msg='';
+async function hash(p){const t='perso:'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return'x'+(h>>>0).toString(16)}}
+function stored(){try{return localStorage.getItem('perso.pin')}catch(e){return null}}
+function ok(){try{return sessionStorage.getItem('perso.ok')==='1'}catch(e){return true}}
+const APPS=[
+ {h:'medine/',n:'Arabe',s:'Tome de Médine, Coran, tajwîd, salât',c:'k1',ic:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2M8 8h6"/>'},
+ {h:'english/',n:'Anglais',s:'English Pro, de A1 à C1',c:'k2',ic:'<path d="M4 5h16v11H9l-5 4zM9 10h6"/>'},
+ {h:'reprise/',n:'Sport et nutrition',s:'Force, souplesse, mobilité, endurance, repas',c:'k3',ic:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>'},
+ {h:'pro/',n:'Pro CVC et électricité',s:'Schémas, moteurs, CTA, GTB, calculs',c:'k4',ic:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'},
+ {h:'savoir/',n:'Savoir et mémoire',s:'Apprendre vite, mémoriser, calculer, penser',c:'k5',ic:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>'}];
+const PLAN=[['ar','Arabe · 15 min de vocabulaire'],['en','Anglais · 15 min'],['sp','Séance ou pause active'],['nu','Repas notés, protéines atteintes'],['sv','Savoir ou Pro · une leçon ou un entraînement']];
+function stat(h){
+  if(h==='reprise/'){const r=get('reprise.v1',null);if(!r||!r.hist)return'';const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));const a=m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(m.getDate());const n=r.hist.filter(x=>x.d>=a&&x.ty!=='X'&&x.ty!=='Y').length;return n+(r.prof?' / '+r.prof.j:'')+' séances cette semaine'}
+  if(h==='pro/'||h==='savoir/'){const r=get(h==='pro/'?'perso.pro.v1':'perso.savoir.v1',null);if(!r)return'';const t=today();const d=Object.values(r.cards||{}).filter(c=>c.d<=t).length;return Object.keys(r.done||{}).length+' leçons validées'+(d?' · '+d+' cartes à revoir':'')}
+  return'';
+}
+function streak(){const p=get('perso.plan',{});let n=0;const d=new Date();const k=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());const full=x=>(p[k(x)]||[]).length>=3;if(!full(d))d.setDate(d.getDate()-1);while(full(d)){n++;d.setDate(d.getDate()-1)}return n}
+function home(){
+  const p=get('perso.plan',{}),t=today(),dn=p[t]||[],st=streak(),hr=new Date().getHours();
+  $('#app').innerHTML='<div class="wrap"><span class="eyebrow">'+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</span><h1>'+(hr<5||hr>=18?'Bonsoir':'Bonjour')+' Mohamed</h1><p class="sub">Tout ton apprentissage au même endroit.</p>'+
+  '<div class="hero" style="margin-top:18px"><span class="eyebrow">Ton plan du jour · '+dn.length+'/'+PLAN.length+(st?' · '+st+' jour'+(st>1?'s':'')+' d\'affilée':'')+'</span><div class="plan">'+PLAN.map(x=>'<button class="chk'+(dn.indexOf(x[0])>=0?' on':'')+'" data-k="'+x[0]+'" aria-pressed="'+(dn.indexOf(x[0])>=0)+'"><i>'+(dn.indexOf(x[0])>=0?'✓':'')+'</i><span>'+x[1]+'</span></button>').join('')+'</div><div class="bar"><i style="width:'+(dn.length/PLAN.length*100)+'%"></i></div></div>'+
+  '<h2>Tes applis</h2><div class="tiles">'+APPS.map((a,i)=>{const s=stat(a.h);return'<a class="tile '+a.c+(i===APPS.length-1&&APPS.length%2?' wide':'')+'" href="'+a.h+'"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+a.ic+'</svg></span><span><b>'+a.n+'</b><span class="s">'+a.s+'</span></span>'+(s?'<span class="st">'+s+'</span>':'')+'</a>'}).join('')+'</div>'+
+  '<h2>À partager</h2><a class="btn" href="https://kalibojji.github.io/Medine/">Médine, version publique</a>'+
+  '<h2>Sécurité</h2><div class="row2"><button class="btn" id="lock">Verrouiller</button><button class="btn" id="chg">Changer le code</button></div><p class="sub" style="font-size:13px;margin-top:10px">Le code évite les curieux mais n\'est pas un chiffrement. Tes données restent sur ce téléphone, dans chaque appli.</p></div>';
+  document.querySelectorAll('.chk').forEach(b=>b.addEventListener('click',()=>{const p=get('perso.plan',{}),t=today(),a=p[t]=p[t]||[],i=a.indexOf(b.dataset.k);if(i>=0)a.splice(i,1);else a.push(b.dataset.k);Object.keys(p).sort().slice(0,-120).forEach(k=>delete p[k]);set('perso.plan',p);home()}));
+  $('#lock').addEventListener('click',()=>{try{sessionStorage.removeItem('perso.ok')}catch(e){}pinMode='unlock';entry='';msg='';pinV()});
+  $('#chg').addEventListener('click',()=>{pinMode='new';entry='';first='';msg='Choisis un nouveau code';pinV()});
+}
+function pinV(){
+  const t=pinMode==='unlock'?'Entre ton code':pinMode==='new'?'Choisis un code à 4 chiffres':'Confirme ton code';
+  $('#app').innerHTML='<div class="pin"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h1 style="font-size:24px;text-align:center">'+t+'</h1><div class="dots" id="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<entry.length?'on':'')+'"></i>').join('')+'</div><div class="err" role="alert">'+(msg&&pinMode==='unlock'?msg:'')+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button class="key" data-n="'+n+'">'+n+'</button>').join('')+'<span></span><button class="key" data-n="0">0</button><button class="key t" data-n="del" aria-label="Effacer">Effacer</button></div>'+(pinMode==='unlock'?'<button class="key t" style="width:auto;height:auto;padding:10px" id="forgot">Code oublié ?</button>':'')+'</div>';
+  document.querySelectorAll('.key[data-n]').forEach(b=>b.addEventListener('click',()=>press(b.dataset.n)));
+  const f=$('#forgot');if(f)f.addEventListener('click',()=>{msg='Pour réinitialiser : Réglages iPhone › Apps › Safari › Avancé › Données de sites web, supprime kalibojji.github.io. Attention, cela efface aussi la progression des applis.';pinV()});
+}
+async function press(n){
+  if(n==='del'){entry=entry.slice(0,-1);pinV();return}
+  if(entry.length>=4)return;entry+=n;pinV();if(entry.length<4)return;
+  const h=await hash(entry);
+  if(pinMode==='unlock'){if(h===stored()){try{sessionStorage.setItem('perso.ok','1')}catch(e){}go()}else{msg='Code incorrect';entry='';pinV();const d=$('#dots');d.classList.add('shake')}}
+  else if(pinMode==='new'){first=entry;entry='';pinMode='confirm';pinV()}
+  else{if(entry===first){try{localStorage.setItem('perso.pin',h);sessionStorage.setItem('perso.ok','1')}catch(e){}go()}else{pinMode='new';entry='';first='';msg='';pinV()}}
+}
+function go(){const r=new URLSearchParams(location.search).get('r');const base=location.pathname.replace(/[^/]*$/,'');if(r&&r.indexOf(base)===0&&!/[<>"']/.test(r)&&r.indexOf('//')<0){location.replace(r);return}try{history.replaceState(null,'',location.pathname)}catch(e){}home()}
+if(!stored()){pinMode='new';pinV()}else if(!ok()){pinMode='unlock';pinV()}else go();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
