@@ -230,7 +230,7 @@ function times(date,lat,lng,fa,ia,asrF){
   const tz=-new Date(date.getFullYear(),date.getMonth(),date.getDate(),12).getTimezoneOffset()/60;
   const o={};for(const k in t)o[k]=t[k]+tz-lng/15;o.maghrib=o.sunset;return o}
 
-function nextPrayer(){const C=Object.assign({place:'Villeurbanne',lat:45.7719,lng:4.8902,fa:12,ia:12,asr:1,off:{}},get('perso.priere',{}));const N=[['fajr','Fajr'],['dhuhr','Dhohr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Icha']];const now=new Date();for(let k=0;k<2;k++){const d=new Date(now);d.setDate(d.getDate()+k);const t=times(d,C.lat,C.lng,C.fa,C.ia,C.asr);for(const n of N){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setTime(x.getTime()+Math.round((t[n[0]]+((C.off||{})[n[0]]||0)/60)*60)*60000);if(x>now)return{n:(n[0]==='dhuhr'&&x.getDay()===5?'Joumou\'a':n[1]),t:String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'),p:C.place,k}}}return null}
+function nextPrayer(){const C=Object.assign({place:'Villeurbanne',lat:45.7719,lng:4.8902,fa:12,ia:12,asr:1,off:{}},get('perso.priere',{}));const N=[['fajr','Fajr'],['dhuhr','Dhohr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Icha']];const now=new Date();for(let k=0;k<2;k++){const d=new Date(now);d.setDate(d.getDate()+k);const t=times(d,C.lat,C.lng,C.fa,C.ia,C.asr);for(const n of N){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setTime(x.getTime()+Math.round((t[n[0]]+((C.off||{})[n[0]]||0)/60)*60)*60000);const jm=String(C.jum||'').match(/^(\d{1,2})\s*[:hH]\s*(\d{2})$/);if(n[0]==='dhuhr'&&x.getDay()===5&&jm)x.setHours(+jm[1],+jm[2],0,0);if(x>now)return{n:(n[0]==='dhuhr'&&x.getDay()===5?'Joumou\'a':n[1]),t:String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'),p:C.place,k}}}return null}
 function rep(){const r=get('reprise.v1',null);if(!r||!r.prof)return null;const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));const a=ds(m);const wk=(r.hist||[]).filter(x=>x.d>=a&&'XYP'.indexOf(x.ty)<0).length;const rot=ROT[r.prof.j]||ROT[3];const nx=rot[(r.ri||0)%rot.length];const f=(r.food||{})[today()]||[];return{wk,j:r.prof.j,nx:RN[nx]||nx,kc:f.reduce((s,x)=>s+(x[1]||0),0),pr:f.reduce((s,x)=>s+(x[2]||0),0),done:(r.hist||[]).some(x=>x.d===today()&&'XY'.indexOf(x.ty)<0)}}
 function crs(k){const r=get(k,null);if(!r)return null;const t=today();return{done:Object.keys(r.done||{}).length,due:Object.values(r.cards||{}).filter(c=>c.d<=t).length}}
 function streak(){const p=get('perso.plan',{});let n=0;const d=new Date();const full=x=>(p[ds(x)]||[]).length>=3;if(!full(d))d.setDate(d.getDate()-1);while(full(d)){n++;d.setDate(d.getDate()-1)}return n}
@@ -310,7 +310,7 @@ function home(){
   $('#bk_f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(String(r.result));r.readAsText(f)});
   on('bk_r',()=>restore($('#bk_t').value));
 }
-try{TAB=sessionStorage.getItem('perso.tab')||'home';FOC=JSON.parse(sessionStorage.getItem('perso.foc')||'null')}catch(e){}
+try{TAB=sessionStorage.getItem('perso.tab')||'home';FOC=JSON.parse(sessionStorage.getItem('perso.foc')||'null');if(FOC&&new Date(FOC.t0).toDateString()!==new Date().toDateString())FOC=null}catch(e){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 window.addEventListener('pageshow',e=>{if(e.persisted&&ok()&&stored())home()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ok()&&stored()&&FOC)home()});
