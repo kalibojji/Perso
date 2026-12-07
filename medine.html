@@ -719,7 +719,7 @@ function hFeat(){
   {k:'voc',t:'Mes cartes',s:due?due+' à réviser':'À jour',a:'trdue',i:'cards',w:'cartes dues revision repetition espacee'},
   {k:'voc',t:'Révision sur mesure',s:'Tes mots fragiles',a:'tradapt',i:'loop',w:'seance adaptee revision niveau points faibles'},
   {k:'voc',t:'Quiz de mots',s:'Arabe ↔ français',a:'trwords',i:'cards',w:'mots vocabulaire quiz traduire'},
-  {k:'voc',t:'Écrire les mots',s:'Au clavier arabe',a:'trwrite',i:'pen',w:'ecrire clavier arabe taper orthographe'},
+  {k:'voc',t:'Écrire les mots',s:'Au clavier arabe',a:'trwrite',i:'pen',w:'ecrire clavier arabe taper orthographe'},   {k:'voc',t:'Dictée audio',s:'Écoute le mot, écris-le en arabe',a:'trdict',i:'pen',w:'dictee ecoute audio oreille ecrire orthographe'},
   {k:'voc',t:'Dictionnaire',s:'Tous les mots du livre',a:'lib',i:'lib',w:'bibliotheque mots themes dictionnaire lexique'},
   {k:'voc',t:'Mots du quotidien',s:'Phrases utiles',a:'xhome',i:'chat',w:'quotidien phrases courantes salutations'},
   {k:'gra',t:'Quiz de règles',s:'Vérifie la grammaire',a:'trrules',i:'rule',w:'regles grammaire quiz'},
@@ -2805,7 +2805,8 @@ function sessionV(){
   h+='<div class="flash">';
   if(dir==='fa'){
     const kb=ses.write&&!S.wpad;
-    h+='<span class="label">'+(kb?'Écris le mot en arabe au clavier':ses.write?'Écris à la main avec ton doigt':'Français → arabe')+'</span><div class="fr-big">'+esc(word.fr)+'</div>';
+    if(ses.dict){h+='<span class="label">Dictée : écoute, puis écris le mot en arabe</span><button class="btn primary" style="margin:6px auto 10px;max-width:240px" data-act="speak" data-t="'+esc(p.main)+'">'+SPK+' Réécouter</button>'+(ses.revealed?'<div class="fr-big">'+esc(word.fr)+'</div>':'');if(!ses.revealed&&ses.spk!==ses.done){ses.spk=ses.done;setTimeout(()=>speak(p.main),350)}}
+    else h+='<span class="label">'+(kb?'Écris le mot en arabe au clavier':ses.write?'Écris à la main avec ton doigt':'Français → arabe')+'</span><div class="fr-big">'+esc(word.fr)+'</div>';
     if(kb){if(!ses.revealed)h+=typeBox(null,'','stype');else if(ses.tv!=null)h+=typeBox(ses.tok?1:0,ses.tv||'—','stype')}
     else if(ses.write)h+=padHtml(ses.revealed);
     if(ses.revealed){h+='<div class="divider"></div><div class="ar-big">'+esc(p.main)+'</div>'+(p.note?'<div class="note">'+esc(p.note)+'</div>':'')+(word.pl?'<div class="note">pluriel : <span class="ar" style="font-size:22px">'+esc(word.pl)+'</span></div>':'')+spkBtn(word.ar)}
@@ -4177,6 +4178,7 @@ app.addEventListener('click',e=>{
   else if(a==='trr'){trSet(Number(b.dataset.a),Number(b.dataset.b));const y=window.scrollY;render();window.scrollTo(0,y)}
   else if(a==='tradapt'){const ad=trAdaptive();if(ad.ids.length)startTest(ad.ids,ad.write)}
   else if(a==='trwords')startTest(shuffle(trIds(trLessons())).slice(0,40));
+  else if(a==='trdict'){if(!hasAr){toast('Voix arabe absente','Ajoute une voix arabe dans Réglages > Accessibilité > Contenu énoncé > Voix.');return}const ids=shuffle(trIds(trLessons()).filter(x=>{if(!/\.fa$/.test(x))return false;const t=x.split('.');const w=DATA[+t[0]-1]&&DATA[+t[0]-1].words[+t[1]];return w&&!/^ـ/.test(parseAr(w.ar).main)})).slice(0,20);if(!ids.length)return;startTest(ids,true);ses.dict=true;render()}
   else if(a==='trwrite')startTest(shuffle(trIds(trLessons())).slice(0,30),true);
   else if(a==='trrules'){const pool=[];trLessons().forEach(l=>RULES[l].c.forEach(c=>pool.push(c)));startQuiz('Règles · leçons '+trGet().a+' à '+trGet().b,shuffle(pool).slice(0,12).map(rItem),{back:'train'})}
   else if(a==='trsent'){scfg.l=new Set(trLessons().filter(l=>SENT.some(x=>x.l===l)));go({n:'sentsetup'})}

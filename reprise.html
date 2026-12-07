@@ -667,7 +667,7 @@ V.play=()=>{
     body='<span class="chip q-e">Intervalle '+P.rnd+'/'+s.n+'</span><p class="pname">'+(P.ph==='rest'?'Récupère':E[mv][0])+'</p><div class="ptarget">'+(P.ph==='rest'?'Ensuite : '+E[s.mv[(P.rnd-1)%s.mv.length]][0]:s.w+' s d\'effort soutenu')+'</div>'+(P.ph==='idle'?'<p class="note">'+s.n+' tours : '+s.w+' s d\'effort, '+s.r+' s de récupération. Effort fort mais tenable jusqu\'au dernier tour.</p>':ring(P.ph==='prep'?'prépare-toi':P.ph==='rest'?'récup':'effort'))+(P.ph!=='rest'?cues(mv):'');
     acts=P.ph==='idle'?'<button class="btn primary" data-a="go">Démarrer</button>':'<div class="row2">'+pauseB+'<button class="btn primary" data-a="skip">Passer</button></div>';
   }
-  return'<div class="wrap full player q-'+q+'"><div class="ptop"><button class="link" data-a="quit">'+(conf==='quit'?'Confirmer ?':'Quitter')+'</button><div class="bar"><i style="width:'+(P.i/tot*100)+'%"></i></div><span class="muted" style="font-size:13px">'+(P.i+1)+'/'+tot+'</span><button class="link" data-a="painopen" style="color:var(--bad)">Douleur</button></div><div class="pcard">'+body+'</div><div class="pact">'+acts+'</div></div>';
+  return'<div class="wrap full player q-'+q+'"><div class="ptop"><button class="link" data-a="quit">'+(conf==='quit'?'Confirmer ?':'Quitter')+'</button><div class="bar"><i style="width:'+(P.i/tot*100)+'%"></i></div><span class="muted" style="font-size:13px">'+(P.i+1)+'/'+tot+'</span><button class="link" data-a="voice" aria-label="'+(S.voice?'Couper':'Activer')+' les annonces vocales" aria-pressed="'+S.voice+'" style="min-width:36px;opacity:'+(S.voice?1:.45)+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(S.voice?'<path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg></button><button class="link" data-a="painopen" style="color:var(--bad)">Douleur</button></div><div class="pcard">'+body+'</div><div class="pact">'+acts+'</div></div>';
 };
 function nxName(x){return x.k==='ex'||x.k==='fl'?E[x.id][0]:x.k==='cd'?cardioName():'Intervalles'}
 V.done=()=>{
@@ -698,7 +698,7 @@ function enter(){
   announce(s);
   if(s.k==='fl'){s.sec_label=({m:'Mobilité',s:'Souplesse'})[E[s.id][1]]||'Échauffement';P.ph='prep';P.dur=5;P.end=Date.now()+5000;P.bp=99}else P.ph='idle';
 }
-function announce(s){if(s.k==='ex'){const e=E[s.id];say(e[0]+'. '+s.sets+' séries, '+(e[2]==='s'?s.hi+' secondes':s.lo+' à '+s.hi+' répétitions')+(e[3]?' par côté':''))}else if(s.k==='fl')say(E[s.id][0]);else if(s.k==='cd')say(cardioName()+', '+(s.min+s.warm)+' minutes');else if(s.k==='iv')say('Intervalles. '+s.n+' tours')}
+function announce(s){if(s.k==='ex'){const e=E[s.id],cu=(e[4]||'').split('|')[0];say(e[0]+'. '+s.sets+' séries, '+(e[2]==='s'?s.hi+' secondes':s.lo+' à '+s.hi+' répétitions')+(e[3]?' par côté':'')+'.'+(cu?' Point clé : '+cu.replace(/<[^>]+>/g,''):''))}else if(s.k==='fl')say(E[s.id][0]);else if(s.k==='cd')say(cardioName()+', '+(s.min+s.warm)+' minutes');else if(s.k==='iv')say('Intervalles. '+s.n+' tours')}
 function next(){P.i++;if(P.i>=P.steps.length){finish();return}enter();render()}
 function onEnd(){
   const s=P.steps[P.i];P.end=0;
@@ -712,25 +712,26 @@ function onEnd(){
     const e=E[s.id];
     if(P.ph==='work'){if(e[3]&&P.side===1){beep(660,.3);buzz(200);say('Change de côté');P.side=2;timer(5,'sw');return}beep(990,.4);buzz([120,80,120]);logSet(s.hi);return}
     if(P.ph==='sw'){beep(880,.25);timer(s.hi,'work');return}
-    if(P.ph==='rest'){beep(990,.4);buzz([120,80,120]);if(P.set<s.sets){P.set++;P.side=1;P.ph='idle';say('Série '+P.set);render()}else next();return}
+    if(P.ph==='rest'){beep(990,.4);buzz([120,80,120]);if(P.set<s.sets){P.set++;P.side=1;P.ph='idle';say(P.set===s.sets?'Dernière série, c\'est parti':'Série '+P.set+', c\'est parti');render()}else next();return}
   }
   if(s.k==='iv'){
     if(P.ph==='prep'||P.ph==='rest'){beep(990,.35);buzz(200);say(E[s.mv[(P.rnd-1)%s.mv.length]][0]);timer(s.w,'work');return}
     if(P.ph==='work'){if(P.rnd>=s.n){beep(990,.6);buzz([200,100,200]);next();return}beep(660,.3);buzz(150);P.rnd++;say('Récupère');timer(s.r,'rest');return}
   }
 }
-function logSet(v){const s=P.steps[P.i];(P.log[P.i]=P.log[P.i]||[])[P.set-1]=v;timer(s.rest,'rest')}
+function logSet(v){const s=P.steps[P.i];(P.log[P.i]=P.log[P.i]||[])[P.set-1]=v;say('Repos, '+s.rest+' secondes');timer(s.rest,'rest')}
 function tick(first){
   if(view.n!=='play'||!P)return;
   const s=P.steps[P.i],tm=$('#tm'),rg=$('#rg');if(!tm)return;
-  if(s.k==='cd'&&P.ph==='work'){const el=P.paused?P.cs:P.cs+(Date.now()-P.st)/1000;const tgt=(s.min+s.warm)*60;tm.textContent=Math.floor(el/60)+':'+pad(Math.floor(el%60));rg.style.strokeDashoffset=339.3*(1-Math.min(1,el/tgt));if(el>=tgt&&!P.hit){P.hit=1;beep(990,.6);buzz([200,100,200]);$('#lb').textContent='objectif atteint'}return}
+  if(s.k==='cd'&&P.ph==='work'){const el=P.paused?P.cs:P.cs+(Date.now()-P.st)/1000;const tgt=(s.min+s.warm)*60;tm.textContent=Math.floor(el/60)+':'+pad(Math.floor(el%60));rg.style.strokeDashoffset=339.3*(1-Math.min(1,el/tgt));if(el>=tgt&&!P.hit){P.hit=1;beep(990,.6);buzz([200,100,200]);say('Objectif atteint, bravo');$('#lb').textContent='objectif atteint'}const mm=Math.floor(el/60);if(!P.paused&&mm>0&&mm%5===0&&el<tgt&&P.vc!==mm){P.vc=mm;say(mm+' minutes. Encore '+Math.ceil((tgt-el)/60)+' minutes')}return}
   if(!P.end&&!P.paused)return;
   const rem=P.paused?P.rem:Math.max(0,(P.end-Date.now())/1000);const c=Math.ceil(rem);
   tm.textContent=c>=60?Math.floor(c/60)+':'+pad(c%60):c;rg.style.strokeDashoffset=339.3*(1-rem/P.dur);
+  if(!P.paused&&!first&&P.ph==='rest'&&s.k==='ex'&&P.dur>15&&rem<=10.5&&rem>8&&P.v10!==P.i+'.'+P.set){P.v10=P.i+'.'+P.set;const nx=P.steps[P.i+1];say('Plus que 10 secondes. '+(P.set<s.sets?'Prépare la série '+(P.set+1):nx?'Ensuite, '+nxName(nx):'Dernier effort terminé'))}
   if(!P.paused&&!first){if(c<=3&&c>0&&c<P.bp){P.bp=c;beep(660,.12)}if(rem<=0)onEnd()}
 }
 function finish(){
-  lock(false);
+  lock(false);say('Séance terminée. Bravo, tu as tenu bon.');
   const real=(Date.now()-P.t0)/60000,qs={f:0,s:0,m:0,e:0,p:0};let tot=0,kr=0;
   P.steps.forEach((s,i)=>{const sec=s.k==='cd'?(P.cdMin||0)*60:stepSec(s);qs[stepQ(s)]+=sec;tot+=sec;kr+=sec*met(s)});
   const scale=tot?real*60/tot:0,q={};for(const k in qs)q[k]=Math.round(qs[k]*scale/60*10)/10;
