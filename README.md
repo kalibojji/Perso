@@ -18,6 +18,7 @@ Mes applis personnelles, protégées par un code à l'ouverture :
 - `finance.html` : liberté financière sans riba (règles, commerce, méthode, zakât)
 - `panne.html` : simulateur de dépannage CVC
 - `histoires.html` : la Sîra en 30 épisodes, 17 prophètes, 10 Compagnons, avec écoute
+- `offre.html` : réponse personnalisée à un message de recruteur (IA), profil, envies, doutes, suivi
 - `chantier.html` : simulateur GTB d'une CTA, 6 pannes à diagnostiquer, modèles de documents de chantier
 - `conversation.html` : conversation orale avec l'IA en arabe, anglais ou allemand
 - `quiz.html` : quiz du jour mélangé
