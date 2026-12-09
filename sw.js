@@ -1,4 +1,4 @@
-const V='perso-31';
+const V='perso-34';
 const CORE=['./','index.html','medine.html','english.html','reprise.html','pro.html','savoir.html','assistant.html','entretien.html','priere.html','enfant.html','cap.html','famille.html','deutsch.html','foi.html','carriere.html','sante.html','projets.html','ecoute.html','quiz.html','arene.html','finance.html','panne.html','histoires.html','conversation.html','chantier.html','offre.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^perso-/.test(x)&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
