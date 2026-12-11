@@ -25,3 +25,7 @@ Mes applis personnelles, protégées par un code à l'ouverture :
 - `sante.html` : sommeil, respiration, pauses bureau, séance à l'hôtel
 
 Toutes les données restent dans le navigateur de l'appareil. Polices sous SIL Open Font License.
+
+
+## Pack audio
+Le dossier `audio/` (créé avec l'Outil pack voix sur PC) contient les voix naturelles des leçons. Ne pas le supprimer lors d'une mise à jour du site.
