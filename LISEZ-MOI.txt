@@ -1,0 +1,69 @@
+PERSO : LIVRAISON FINALE (V25 À V34 + FINALISATION, VERSION perso-44)
+
+Contenu du dossier
+- perso/ : le site complet, prêt à copier dans ton dépôt local.
+- docs/ : AUDIT-V25.md, ARCHITECTURE.md, CHANGELOG-V25.md, CHANGELOG-V26.md, CHANGELOG-V27-V34.md, CHANGELOG-FINALISATION.md, CHANGELOG-V35.md.
+  Le dépôt est public : si tu ajoutes ces documents dans le dépôt, l'audit de sécurité sera lisible par tout le monde. Garde-les plutôt à côté.
+
+AVANT DE REMPLACER (important)
+1. Sur l'iPhone, ouvre Perso depuis l'icône de l'écran d'accueil.
+   Va dans Réglages, puis Sauvegarde, puis Télécharger.
+   Enregistre le fichier dans Fichiers ou iCloud Drive.
+2. Dans GitHub Desktop, vérifie qu'il n'y a aucune modification en attente : Fetch origin, puis Pull si besoin.
+
+REMPLACEMENT
+3. Copie tout le contenu du dossier perso/ dans le dossier de ton dépôt local,
+   y compris le dossier core/ ET son sous-dossier polices/ : sans eux, les voix, l'IA et les polices ne marchent plus.
+   Accepte de remplacer les fichiers existants.
+4. NE SUPPRIME PAS index.json ni les fichiers p-xx-....bin : c'est ton pack audio.
+   Tu peux supprimer le fichier vide nommé "download".
+5. Dans GitHub Desktop, vérifie la liste des changements. Tu dois voir :
+   - les 26 pages .html modifiées ;
+   - sw.js modifié ;
+   - le dossier core/ ajouté : 10 fichiers .js, polices/ (3 polices), data/ (1 fichier) et pdf/ (3 fichiers) ;
+   - le dossier outils/ ajouté (générateurs et tests ; le site n'en a pas besoin pour fonctionner) ;
+   - aucun fichier .bin ni index.json supprimé.
+   Ensuite : Commit to main, puis Push origin.
+
+APRÈS LA PUBLICATION
+6. Sur l'iPhone, ferme et rouvre Perso 2 ou 3 fois.
+   L'ancienne version peut s'afficher à la première ouverture.
+7. Va dans Réglages, puis « Sauvegarde et restauration ». Tu dois voir :
+   - un point de restauration « Premier lancement » ;
+   - l'état du stockage.
+   Si un bandeau « Nouvelle version de Perso installée » apparaît, appuie sur Recharger.
+8. Ouvre une fois Médine, English, Deutsch, Pro et Savoir. Leurs cartes rejoignent alors
+   la carte « Révisions communes » de l'accueil.
+9. Fais un export, et garde le fichier hors du téléphone.
+
+EN CAS DE PROBLÈME
+- Réglages, puis Points de restauration, puis Voir, puis Restaurer :
+  un point « avant restauration » permet de revenir en arrière.
+- Ou bien : Restaurer depuis un fichier, avec la sauvegarde faite à l'étape 1.
+- Envoie-moi le Journal des erreurs (Réglages, puis Copier le journal).
+
+CONTRÔLE RAPIDE SUR IPHONE (5 MINUTES)
+[ ] L'accueil s'ouvre, tes données sont là.
+[ ] Médine, English, Reprise et Pro s'ouvrent, avec ta progression intacte.
+[ ] Réglages : l'export ouvre la feuille de partage, et « Enregistrer dans Fichiers » fonctionne.
+[ ] « Restaurer depuis un fichier » permet de choisir ce fichier ; l'aperçu indique « contrôle d'intégrité : valide ». Appuie sur Annuler, il n'y a pas besoin de restaurer.
+[ ] Valide une leçon : les confettis s'affichent.
+[ ] Les textes arabes s'affichent avec la police arabe (Médine, Prière).
+[ ] Accueil : « Révisions communes », lance une session et réponds à 3 cartes.
+[ ] Rouvre Médine : ta progression y est toujours, et les cartes revues ne sont plus à revoir.
+[ ] Médine, Coran : une sourate déjà téléchargée s'affiche hors ligne.
+[ ] Accueil : choisis 5 min puis « Mes 5 minutes » ; la session enchaîne révisions et leçon.
+[ ] Accueil, Ajuster, « Ajouter au calendrier » : le rappel s'ajoute à Calendrier.
+[ ] Médine, Parcours guidé : ouvre « Atelier 1 » et fais quelques exercices.
+[ ] Médine, atelier, lecture : « Lire et faire vérifier » (autorise le micro ; la dictée doit être activée).
+[ ] English : choisis le parcours Professional.
+[ ] Reprise, Progrès, Tableau de bord : ajoute une course (durée et distance).
+[ ] Accueil, Progrès : le tableau de bord s'affiche.
+[ ] Accueil, Révisions communes : « Mettre à jour depuis mes applis » (environ 20 secondes).
+[ ] Médine, Autres livres : les tomes 2 et 3 s'affichent.
+[ ] Entretien : importer un CV en PDF fonctionne.
+[ ] Reprise, Tableau de bord, Plan de course : choisis « Courir 30 minutes (vers 5 km) », lance la séance guidée 1 minute, puis Quitter (le micro et la voix doivent marcher, l'écran reste allumé).
+[ ] English, parcours Professional : « Mises en situation chantier », fais-en une.
+[ ] Médine, Atelier : un exercice « Lecture et compréhension » apparaît.
+[ ] En mode avion, l'accueil et une appli s'ouvrent.
+Dis-moi ce qui ne passe pas.

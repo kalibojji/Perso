@@ -1,0 +1,136 @@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);if(v==null)return d;const x=JSON.parse(v);if(d!==null&&typeof d==='object'){if(x===null||typeof x!=='object'||Array.isArray(d)!==Array.isArray(x))return d}else if(typeof d==='number'&&typeof x!=='number')return d;return x}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ds(d)};
+const monday=s=>{const d=new Date((s||today())+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
+const fdate=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fx=o=>{try{window.persoFx&&window.persoFx.confetti(o||{})}catch(e){}};
+const K='perso.cap';
+const blank=()=>({rw:{},vals:[],y:'',q:{},al:{},hb:[],hl:{},jr:{},qr:{pos:1,goal:2,log:{},kh:0},bk:[]});
+const L=()=>Object.assign(blank(),get(K,{}));
+const S=d=>set(K,d);
+const VSUG=['Foi','Famille','Santé','Savoir','Excellence au travail','Discipline','Honnêteté','Transmission','Patience','Générosité'];
+const HSUG=[['Prières à l\'heure','au moins une prière à l\'heure exacte'],['Une page de Coran','lire un seul verset'],['Marcher 20 minutes','marcher 2 minutes dehors'],['Coucher avant 23 h','poser le téléphone à 22 h 30'],['Pas de téléphone au lit','téléphone hors de la chambre'],['Lire 10 pages','lire une page'],['Boire 1,5 l d\'eau','un grand verre au réveil'],['Temps sans écran avec ma famille','5 minutes entièrement présent']];
+const Q4=()=>{const d=new Date();return d.getFullYear()+'-T'+(Math.floor(d.getMonth()/3)+1)};
+const qEnd=()=>{const d=new Date();return new Date(d.getFullYear(),Math.floor(d.getMonth()/3)*3+3,0)};
+let tab=(()=>{const h=(location.hash||'').replace('#','');return['cap','hb','jr','lec'].indexOf(h)>=0?h:'cap'})(),edit=null,idea=null;
+
+function hero(t,b,p,bar){return'<div class="hero"><span class="eyebrow">'+t+'</span><b>'+b+'</b>'+(p?'<p>'+p+'</p>':'')+(bar!=null?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,bar))+'%"></i></div>':'')+'</div>'}
+
+const RW=['Foi','Famille','Santé','Travail','Finances','Savoir','Langues','Repos et loisirs'];
+function ym(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function radar(cur,prev){const n=RW.length,cx=150,cy=150,R0=110,pt=(v,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,rr=R0*(v||0)/10;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]},poly=o=>RW.map((_,i)=>pt(o[i],i).map(x=>x.toFixed(1)).join(',')).join(' ');
+  let g='<svg viewBox="-40 -10 380 320" style="width:100%;max-width:360px;display:block;margin:0 auto" role="img" aria-label="Roue de la vie">';[2,4,6,8,10].forEach(k=>{g+='<polygon points="'+poly(RW.map(()=>k))+'" fill="none" stroke="var(--line)" stroke-width="1"/>'});
+  RW.forEach((t,i)=>{const e=pt(10,i),l=pt(12.6,i);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="var(--line)"/><text x="'+l[0].toFixed(1)+'" y="'+l[1].toFixed(1)+'" font-size="10.5" font-weight="700" fill="var(--muted)" text-anchor="middle" dominant-baseline="middle">'+t+'</text>'});
+  if(prev)g+='<polygon points="'+poly(prev)+'" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>';
+  g+='<polygon points="'+poly(cur)+'" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="2"/></svg>';return g}
+function wheelV(d){const k=ym(),cur=d.rw[k]||{},ks=Object.keys(d.rw).sort(),pk=ks.filter(x=>x<k).pop(),prev=pk?d.rw[pk]:null,done=RW.filter((_,i)=>cur[i]!=null).length;
+  let h='<h2>Ma roue de la vie · '+new Date().toLocaleDateString('fr-FR',{month:'long'})+'</h2><div class="card">'+radar(RW.map((_,i)=>cur[i]),prev?RW.map((_,i)=>prev[i]):null)+(prev?'<p class="note" style="text-align:center">En pointillés : le mois précédent.</p>':'')+'<p class="note" style="margin-top:8px">Une fois par mois, note chaque domaine de 0 à 10. Le but n\'est pas d\'avoir 10 partout, mais de voir où mettre ton énergie le mois suivant.</p>'+RW.map((t,i)=>'<div style="margin-top:10px"><b>'+t+(prev&&prev[i]!=null&&cur[i]!=null?' <small class="muted">('+(cur[i]-prev[i]>=0?'+':'')+(cur[i]-prev[i])+')</small>':'')+'</b><div class="rate">'+Array.from({length:11},(_,v)=>'<button class="'+(cur[i]===v?'on':'')+'" data-a="rw" data-k="'+i+'" data-v="'+v+'">'+v+'</button>').join('')+'</div></div>').join('')+(done===RW.length?(()=>{const lo=RW.map((t,i)=>[t,cur[i]]).sort((a,b)=>a[1]-b[1])[0];return'<div class="alert">Domaine le plus faible ce mois-ci : <b>'+lo[0]+'</b>. Une seule action concrète pour lui ce mois, et ce sera déjà un progrès.</div>'})():'')+'</div>';return h}
+function bilanV(d){const t=today(),mo=t.slice(0,7),now=new Date(),dn=now.getDate(),mn=now.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  let hp=0,hn=0;for(let i=0;i<dn;i++){const k=addD(t,-i);d.hb.forEach(x=>{if(x.c<=k){hn++;if((d.hl[k]||{})[x.id])hp++}})}
+  const jn=Object.keys(d.jr).filter(k=>k.slice(0,7)===mo).length;
+  const fo=get('perso.foi',{}),pr=fo.pr||{};let ph=0,pt=0;Object.keys(pr).filter(k=>k.slice(0,7)===mo).forEach(k=>Object.values(pr[k]).forEach(v=>{if(v){pt++;if(v==='h')ph++}}));
+  const sa=get('perso.sante',{}),sp=Object.values(sa.pg||{}).filter(v=>String(v).slice(0,7)===mo).length;
+  const R=[['Habitudes tenues',hn?Math.round(hp/hn*100)+' %':'—'],['Jours de journal',jn+' / '+dn],['Prières notées',pt?pt+(ph?' dont '+ph+' à l\'heure':''):'—'],['Séances du programme',String(sp)]];
+  const best=hn&&hp/hn>=.8?'Très beau mois pour tes habitudes : garde le rythme.':hn&&hp/hn<.5?'Tes habitudes ont souffert ce mois-ci : garde seulement les 2 plus importantes et utilise leur version 2 minutes.':'';
+  return'<h2>Bilan de '+esc(mn)+'</h2><div class="card stack"><div class="kpi" style="grid-template-columns:1fr 1fr">'+R.map(r=>'<div><b>'+r[1]+'</b><span>'+r[0]+'</span></div>').join('')+'</div>'+(best?'<p class="note">'+best+'</p>':'')+'<p class="note">Trois questions pour ce mois : qu\'est-ce qui a le mieux marché ? Qu\'est-ce que j\'arrête ? Quelle seule chose je change le mois prochain ?</p></div>'}
+function capV(d){
+  const q=d.q[Q4()]||{},left=Math.max(0,Math.ceil((qEnd()-new Date())/864e5)),ms=(q.ms||[]),msd=ms.filter(x=>x.ok).length;
+  let h='<span class="eyebrow">Mon cap</span><h1>Cap et valeurs</h1><p class="sub">Ce qui compte pour toi, et si tes semaines vont dans ce sens.</p>';
+  if(q.t&&edit!=='q')h+=hero('Mon chantier du trimestre · '+left+' jours restants',esc(q.t),q.w?esc(q.w):'',ms.length?msd/ms.length*100:null);
+  else if(edit!=='q')h+=hero('Un seul gros chantier par trimestre','Choisis ton chantier','Le reste passe en simple entretien. Une priorité claire avance, cinq priorités stagnent.');
+  if(edit==='q'){h+='<h2>Chantier du trimestre</h2><div class="card stack"><label class="f">Le chantier<input class="inp" id="qt" value="'+esc(q.t||'')+'" placeholder="Ex. Anglais pro prêt pour Dresde" maxlength="80"></label><label class="f">Pourquoi c\'est important<input class="inp" id="qw" value="'+esc(q.w||'')+'" maxlength="140"></label><label class="f">Étapes (une par ligne)<textarea class="inp" id="qm" placeholder="Pitch de 2 min fluide&#10;10 simulations d\'entretien&#10;Glossaire CVC maîtrisé">'+esc(ms.map(x=>x.t).join('\n'))+'</textarea></label><button class="btn primary" data-a="qsave">Enregistrer</button></div>'}
+  else if(q.t){h+='<div class="card" style="margin-top:12px;padding:4px 16px">'+(ms.length?ms.map((x,i)=>'<div class="li"><button class="ck'+(x.ok?' on':'')+'" data-a="qms" data-v="'+i+'" aria-pressed="'+!!x.ok+'" aria-label="Étape faite">'+(x.ok?'✓':'')+'</button><b>'+esc(x.t)+'</b><span></span></div>').join(''):'<p class="note" style="padding:12px 0">Ajoute 3 à 5 étapes concrètes.</p>')+'</div><button class="btn sm" style="margin-top:10px" data-a="qedit">Modifier le chantier</button>'}
+  else h+='<button class="btn primary" style="margin-top:12px" data-a="qedit">Choisir mon chantier</button>';
+  h+='<h2>Mes valeurs</h2>';
+  h+='<div class="card">'+(d.vals.length?d.vals.map(v=>'<div class="li"><span class="chip" style="--ks:var(--accent-soft);--k:var(--accent);margin:0">'+esc(v.t.slice(0,1))+'</span><div><b>'+esc(v.t)+'</b>'+(v.d?'<small>'+esc(v.d)+'</small>':'')+'</div><button class="x" data-a="vdel" data-v="'+v.id+'" aria-label="Retirer">×</button></div>').join(''):'<p class="note">Choisis 3 à 5 valeurs. Ce sont elles qui guident tes choix quand tu hésites.</p>')+'</div>';
+  if(d.vals.length<7){h+='<div style="margin-top:10px">'+VSUG.filter(x=>!d.vals.some(v=>v.t===x)).map(x=>'<button class="pill" data-a="vsug" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div><div class="card stack" style="margin-top:4px"><label class="f">Une autre valeur<input class="inp" id="vt" maxlength="40" placeholder="Nom de la valeur"></label><label class="f">Ce qu\'elle veut dire pour toi (facultatif)<input class="inp" id="vd" maxlength="120" placeholder="Ex. être présent le soir pour ma famille"></label><button class="btn sm" data-a="vadd">Ajouter</button></div>'}
+  if(d.vals.length){
+    const w=monday(),cur=d.al[w]||{},wk=[];for(let i=7;i>=0;i--)wk.push(addD(w,-7*i));
+    const avg=k=>{const o=d.al[k];if(!o)return null;const v=d.vals.map(x=>o[x.id]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+    h+='<h2>Alignement de la semaine</h2><div class="card"><p class="note" style="margin-bottom:8px">Note de 0 à 10 : cette semaine, est-ce que tes actes ont suivi chaque valeur ? Fais-le le dimanche, avec ta revue de la semaine.</p>'+d.vals.map(v=>'<div style="margin-top:12px"><b>'+esc(v.t)+'</b><div class="rate">'+Array.from({length:11},(_,i)=>'<button class="'+(cur[v.id]===i?'on':'')+'" data-a="al" data-k="'+v.id+'" data-v="'+i+'">'+i+'</button>').join('')+'</div></div>').join('')+'<div class="spark" aria-label="Moyenne des 8 dernières semaines">'+wk.map(k=>{const a=avg(k);return'<i class="'+(a==null?'no':'')+'" style="height:'+(a==null?6:Math.max(6,a*10))+'%"></i>'}).join('')+'</div><p class="note" style="margin-top:6px">Moyenne des 8 dernières semaines. Cette semaine : <b>'+(avg(w)==null?'à noter':avg(w).toFixed(1)+'/10')+'</b></p>';
+    const low=d.vals.filter(v=>cur[v.id]!=null&&cur[v.id]<=5);if(low.length)h+='<div class="alert">Valeur la plus en retard : <b>'+esc(low.sort((a,b)=>cur[a.id]-cur[b.id])[0].t)+'</b>. Choisis une seule action concrète pour elle la semaine prochaine, et mets-la dans les priorités de ta revue.</div>';
+    h+='</div>'}
+  const RM=Object.assign({ec:'07:30',qz:'12:45',jr:'21:30'},d.rm||{});
+  h+='<h2>Mes rappels quotidiens</h2><div class="card stack"><p class="note">Un rappel chaque jour dans le calendrier de ton iPhone, avec un lien direct vers l\'appli.</p><div class="two"><label class="f">Écoute (trajet)<input class="inp" type="time" id="rm_ec" value="'+RM.ec+'"></label><label class="f">Quiz du jour<input class="inp" type="time" id="rm_qz" value="'+RM.qz+'"></label></div><label class="f">Journal du soir<input class="inp" type="time" id="rm_jr" value="'+RM.jr+'"></label><button class="btn primary" data-a="rmics">Ajouter les 3 rappels au calendrier</button></div>';
+  h+=wheelV(d);
+  h+='<h2>Mes objectifs à 1 an</h2><div class="card stack"><textarea class="inp" id="yo" placeholder="Une ligne par objectif. Ex. lire le Tome de Médine 1 en entier, tenir 20 tractions, être à l\'aise en réunion en anglais">'+esc(d.y)+'</textarea><button class="btn sm" data-a="ysave">Enregistrer</button></div>';
+  h+='<div class="card" style="margin-top:12px"><b>Le lien avec le reste</b><p class="note" style="margin-top:4px">Valeurs → objectifs à 1 an → chantier du trimestre → priorités de la semaine (revue dans l\'onglet Progrès de l\'accueil) → objectifs du jour.</p></div>';
+  h+=bilanV(d);
+  return h}
+
+function hstreak(d,id){let n=0,k=today();if(!(d.hl[k]||{})[id])k=addD(k,-1);while((d.hl[k]||{})[id]){n++;k=addD(k,-1)}return n}
+function hbV(d){
+  const t=today(),y=addD(t,-1),done=d.hb.filter(x=>(d.hl[t]||{})[x.id]).length;
+  let h='<span class="eyebrow">Peu d\'habitudes, tenues longtemps</span><h1>Habitudes</h1>';
+  h+=hero('Aujourd\'hui',done+' / '+d.hb.length+' habitude'+(d.hb.length>1?'s':''),'Règle d\'or : ne jamais rater deux jours de suite. Un jour sans, c\'est un accident. Deux, c\'est le début d\'une nouvelle habitude.',d.hb.length?done/d.hb.length*100:0);
+  const miss=d.hb.filter(x=>!(d.hl[y]||{})[x.id]&&!(d.hl[t]||{})[x.id]&&x.c<y);
+  if(miss.length)h+='<div class="alert">Ratée hier : <b>'+miss.map(x=>esc(x.t)).join(', ')+'</b>. Aujourd\'hui, fais au moins la version 2 minutes.</div>';
+  h+='<h2>Aujourd\'hui</h2><div class="card" style="padding:4px 16px">'+(d.hb.length?d.hb.map(x=>{const on=!!(d.hl[t]||{})[x.id],s=hstreak(d,x.id);const days=[];for(let i=6;i>=0;i--)days.push(addD(t,-i));return'<div class="li" style="align-items:start"><button class="ck'+(on?' on':'')+'" data-a="hck" data-v="'+x.id+'" aria-pressed="'+on+'" aria-label="Fait aujourd\'hui">'+(on?'✓':'')+'</button><div><b>'+esc(x.t)+'</b>'+(x.m?'<small>Version 2 minutes : '+esc(x.m)+'</small><br>':'')+'<small>'+(s?'Série : '+s+' jour'+(s>1?'s':''):'Pas encore de série')+'</small><div class="grid7">'+days.map(k=>'<i class="'+((d.hl[k]||{})[x.id]?'on':'')+(k===t?' td':'')+'">'+new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'narrow'})+'</i>').join('')+'</div></div><button class="x" data-a="hdel" data-v="'+x.id+'" aria-label="Supprimer">×</button></div>'}).join(''):'<p class="note" style="padding:12px 0">Commence avec 2 ou 3 habitudes au maximum.</p>')+'</div>';
+  if(d.hb.length<8){h+='<h2>Ajouter une habitude</h2><div>'+HSUG.filter(x=>!d.hb.some(v=>v.t===x[0])).map((x,i)=>'<button class="pill" data-a="hsug" data-v="'+HSUG.indexOf(x)+'">+ '+esc(x[0])+'</button>').join('')+'</div><div class="card stack" style="margin-top:4px"><label class="f">Habitude<input class="inp" id="ht" maxlength="50" placeholder="Ex. 10 pompes après Fajr"></label><label class="f">Sa version 2 minutes, pour les mauvais jours<input class="inp" id="hm" maxlength="80" placeholder="Ex. 2 pompes"></label><button class="btn sm" data-a="hadd">Ajouter</button></div>'}
+  h+='<h2>Pour qu\'elles tiennent</h2><div class="card" style="padding:4px 16px">'+[['Accroche-la à une habitude existante','« Après la prière du Fajr, je… », « Après avoir garé la voiture, je… ».'],['Rends-la évidente','Le livre sur l\'oreiller, les baskets devant la porte, le Coran sur la table.'],['Rends-la facile','La version 2 minutes compte. Le but est d\'abord de ne pas casser la chaîne.'],['Rends le contraire difficile','Le téléphone qui charge dans une autre pièce la nuit.'],['Une seule nouvelle à la fois','Ajoute la suivante quand la première tient depuis 3 semaines.']].map((p,i)=>'<div class="pr"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div></div>').join('')+'</div>';
+  return h}
+
+function jstreak(d){let n=0,k=today();if(!d.jr[k])k=addD(k,-1);while(d.jr[k]){n++;k=addD(k,-1)}return n}
+function jrV(d){
+  const t=today(),c=d.jr[t]||{},ks=Object.keys(d.jr).sort().reverse(),s=jstreak(d);
+  let h='<span class="eyebrow">3 lignes, 2 minutes</span><h1>Journal</h1>';
+  h+='<div class="kpi"><div><b>'+s+'</b><span>jours de suite</span></div><div><b>'+ks.length+'</b><span>jours écrits</span></div><div><b>'+ks.filter(k=>k>=addD(t,-29)).length+'</b><span>sur 30 jours</span></div></div>';
+  h+='<h2>'+esc(fdate(t))+'</h2><div class="card stack"><label class="f">Une chose pour laquelle je suis reconnaissant<input class="inp" id="jg" value="'+esc(c.g||'')+'" maxlength="200"></label><label class="f">Ce que j\'ai appris aujourd\'hui<input class="inp" id="jl" value="'+esc(c.l||'')+'" maxlength="200"></label><label class="f">Ce que je ferai mieux demain<input class="inp" id="ja" value="'+esc(c.a||'')+'" maxlength="200"></label><button class="btn primary" data-a="jsave">'+(d.jr[t]?'Mettre à jour':'Enregistrer')+'</button></div>';
+  const old=ks.filter(k=>k!==t);
+  if(old.length){const r=old[Math.floor(Math.random()*Math.min(old.length,90))];h+='<h2>Souvenir au hasard</h2><div class="card"><small class="muted">'+esc(fdate(r))+'</small>'+jrItem(d.jr[r])+'</div>'}
+  h+='<h2>Les jours précédents</h2>'+(old.length?old.slice(0,30).map(k=>'<details class="card" style="margin-bottom:8px"><summary>'+esc(fdate(k))+'</summary>'+jrItem(d.jr[k])+'<button class="btn sm" style="margin-top:8px" data-a="jdel" data-v="'+k+'">Supprimer</button></details>').join(''):'<p class="note">Rien pour l\'instant. Le meilleur moment : le soir, juste avant de dormir.</p>');
+  return h}
+function jrItem(e){return[['Reconnaissant','g'],['Appris','l'],['Demain','a']].filter(x=>e[x[1]]).map(x=>'<p style="margin:6px 0 0"><b>'+x[0]+' :</b> '+esc(e[x[1]])+'</p>').join('')}
+
+function lecV(d){
+  const q=d.qr,t=today(),tp=+(q.log[t]||0),pct=(q.pos-1)/604*100,left=604-q.pos+1,days=q.goal?Math.ceil(left/q.goal):0,fin=days?new Date(Date.now()+days*864e5).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'',wk=[];for(let i=6;i>=0;i--)wk.push(+(q.log[addD(t,-i)]||0));
+  let h='<span class="eyebrow">Coran et livres</span><h1>Lecture</h1>';
+  h+=hero('Lecture du Coran'+(q.kh?' · '+q.kh+' khatm terminé'+(q.kh>1?'s':''):''),'Page '+q.pos+' sur 604',tp?tp+' page'+(tp>1?'s':'')+' lue'+(tp>1?'s':'')+' aujourd\'hui.':'Pas encore lu aujourd\'hui.',pct);
+  h+='<div class="card" style="margin-top:12px"><b>J\'ai lu aujourd\'hui</b><div class="seg" style="margin-top:8px">'+[1,2,4,5,10,20].map(n=>'<button class="segb" data-a="qadd" data-v="'+n+'">+ '+n+' p.</button>').join('')+'</div>'+(tp?'<button class="btn sm" style="margin-top:8px" data-a="qadd" data-v="-1">Retirer 1 page</button>':'')+'<div class="spark" aria-label="Pages lues sur 7 jours">'+wk.map(n=>'<i class="'+(n?'':'no')+'" style="height:'+(n?Math.min(100,n/Math.max(...wk,1)*100):6)+'%"></i>').join('')+'</div><p class="note" style="margin-top:6px">7 derniers jours : '+wk.reduce((a,b)=>a+b,0)+' pages.</p></div>';
+  h+='<div class="card stack" style="margin-top:12px"><label class="f">Objectif par jour<div class="seg">'+[1,2,4,5,10,20].map(n=>'<button class="segb'+(q.goal===n?' on':'')+'" data-a="qgoal" data-v="'+n+'">'+n+' p.</button>').join('')+'</div></label><p class="note">'+(q.goal===20?'Un juz par jour : khatm en un mois.':'À ce rythme, tu termines vers <b>'+esc(fin)+'</b>.')+(q.goal<=2?' Même petit, un rythme tenu tous les jours bat un grand effort de temps en temps.':'')+'</p><label class="f">Je suis à la page<input class="inp" id="qp" type="number" min="1" max="604" inputmode="numeric" value="'+q.pos+'"></label><button class="btn sm" data-a="qpos">Corriger ma page</button></div>';
+  h+='<h2>Mes livres</h2>';
+  const st={a:'À lire',e:'En cours',l:'Lu'};
+  ['e','a','l'].forEach(k=>{const L2=d.bk.filter(b=>b.s===k);if(!L2.length)return;h+='<p class="note" style="margin:12px 0 6px;font-weight:700">'+st[k]+'</p><div class="stack">'+L2.map(b=>'<details class="card"'+(edit===b.id?' open':'')+'><summary><div class="row2"><div><b>'+esc(b.t)+'</b>'+(b.a?'<br><small class="muted">'+esc(b.a)+'</small>':'')+'</div><small class="muted">'+(b.i||[]).filter(Boolean).length+'/5 idées</small></div></summary><div class="seg" style="margin-top:10px">'+Object.keys(st).map(x=>'<button class="segb'+(b.s===x?' on':'')+'" data-a="bst" data-k="'+b.id+'" data-v="'+x+'">'+st[x]+'</button>').join('')+'</div><p class="note" style="margin-top:10px">Les 5 idées que tu veux garder, avec tes mots :</p><div class="stack" style="margin-top:6px">'+[0,1,2,3,4].map(i=>'<input class="inp" data-bi="'+b.id+'" data-i="'+i+'" value="'+esc((b.i||[])[i]||'')+'" placeholder="Idée '+(i+1)+'" maxlength="200">').join('')+'</div><div class="two" style="margin-top:10px"><button class="btn sm" data-a="bsave" data-v="'+b.id+'">Enregistrer</button><button class="btn sm" data-a="bdel" data-v="'+b.id+'">Supprimer</button></div></details>').join('')+'</div>'});
+  const all=[];d.bk.forEach(b=>(b.i||[]).forEach(x=>{if(x)all.push([b.t,x])}));
+  if(all.length){h+='<h2>Réviser mes idées</h2><div class="card flash">'+(idea!=null&&all[idea]?'<div class="muted" style="font-weight:700">'+esc(all[idea][0])+'</div><div class="tr">'+esc(all[idea][1])+'</div><p class="hint">Comment l\'appliquer cette semaine ?</p>':'<p class="note">'+all.length+' idées notées. Les relire de temps en temps les fait passer dans ta vie.</p>')+'<button class="btn primary" style="margin-top:14px" data-a="idea">Une idée au hasard</button></div>'}
+  h+='<div class="card stack" style="margin-top:12px"><b>Ajouter un livre</b><input class="inp" id="bt" placeholder="Titre" maxlength="100"><input class="inp" id="ba" placeholder="Auteur (facultatif)" maxlength="60"><button class="btn sm" data-a="badd">Ajouter</button></div>';
+  return h}
+
+function tabbar(){return'<nav class="tabbar" aria-label="Sections">'+[['cap','Cap'],['hb','Habitudes'],['jr','Journal'],['lec','Lecture']].map(o=>'<button class="tb'+(tab===o[0]?' on':'')+'" data-t="'+o[0]+'"'+(tab===o[0]?' aria-current="page"':'')+'>'+o[1]+'</button>').join('')+'</nav>'}
+function render(){const d=L();const h=tab==='hb'?hbV(d):tab==='jr'?jrV(d):tab==='lec'?lecV(d):capV(d);$('#app').innerHTML='<div class="wrap">'+h+'</div>'+tabbar()}
+function toast(t){let e=document.getElementById('tst');if(!e){e=document.createElement('div');e.id='tst';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;transition:opacity .3s';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=L(),a=b.dataset.a,v=b.dataset.v,t=today();
+  if(b.dataset.t){tab=b.dataset.t;edit=null;try{history.replaceState(null,'','#'+tab)}catch(e){}render();window.scrollTo(0,0);return}
+  if(!a)return;
+  if(a==='qedit'){edit='q';render();return}
+  if(a==='qsave'){const tt=$('#qt').value.trim();const old=(d.q[Q4()]||{}).ms||[];d.q[Q4()]={t:tt,w:$('#qw').value.trim(),ms:$('#qm').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>({t:x,ok:!!(old.find(o=>o.t===x)||{}).ok}))};S(d);edit=null;render();toast('Chantier enregistré');return}
+  if(a==='qms'){const q=d.q[Q4()];q.ms[+v].ok=!q.ms[+v].ok;S(d);render();if(q.ms.every(x=>x.ok))fx({big:true});return}
+  if(a==='vsug'||a==='vadd'){const tt=a==='vsug'?v:$('#vt').value.trim();if(!tt)return;if(d.vals.some(x=>x.t.toLowerCase()===tt.toLowerCase()))return;d.vals.push({id:uid(),t:tt.slice(0,40),d:a==='vadd'?$('#vd').value.trim().slice(0,120):''});S(d);render();return}
+  if(a==='vdel'){if(!confirm('Retirer cette valeur ?'))return;d.vals=d.vals.filter(x=>x.id!==v);S(d);render();return}
+  if(a==='al'){const w=monday();d.al[w]=d.al[w]||{};d.al[w][b.dataset.k]=+v;const ks=Object.keys(d.al).sort();ks.slice(0,-104).forEach(k=>delete d.al[k]);S(d);render();return}
+  if(a==='rmics'){const RM={ec:$('#rm_ec').value||'07:30',qz:$('#rm_qz').value||'12:45',jr:$('#rm_jr').value||'21:30'};d.rm=RM;S(d);const base=location.href.split('#')[0].replace(/[^/]*$/,''),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),dt=today().replace(/-/g,'');const ev=(id,tm,sum,url)=>['BEGIN:VEVENT','UID:perso-'+id+'@perso','DTSTAMP:'+st,'DTSTART:'+dt+'T'+tm.replace(':','')+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:'+sum,'URL:'+base+url,'DESCRIPTION:'+base+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum,'TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n');const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Perso//FR',ev('ec',RM.ec,'Écoute : 15 min de langue','ecoute.html'),ev('qz',RM.qz,'Quiz du jour : 2 minutes','quiz.html'),ev('jr',RM.jr,'Journal : 3 lignes','cap.html#jr'),'END:VCALENDAR'].join('\r\n');const el=document.createElement('a');el.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);el.download='rappels-perso.ics';document.body.appendChild(el);el.click();el.remove();toast('Valide l\'ajout au calendrier');return}
+  if(a==='rw'){const k=ym();d.rw[k]=d.rw[k]||{};d.rw[k][b.dataset.k]=+v;Object.keys(d.rw).sort().slice(0,-36).forEach(x=>delete d.rw[x]);S(d);render();if(RW.every((_,i)=>d.rw[k][i]!=null)&&Object.keys(d.rw[k]).length===RW.length&&+b.dataset.k===RW.length-1)fx({});return}
+  if(a==='ysave'){d.y=$('#yo').value.slice(0,2000);S(d);toast('Objectifs enregistrés');return}
+  if(a==='hck'){d.hl[t]=d.hl[t]||{};d.hl[t][v]=!d.hl[t][v];if(!d.hl[t][v])delete d.hl[t][v];Object.keys(d.hl).sort().slice(0,-400).forEach(k=>delete d.hl[k]);S(d);render();if(d.hb.length&&d.hb.every(x=>(d.hl[t]||{})[x.id]))fx({big:true});return}
+  if(a==='hsug'){const x=HSUG[+v];d.hb.push({id:uid(),t:x[0],m:x[1],c:t});S(d);render();return}
+  if(a==='hadd'){const tt=$('#ht').value.trim();if(!tt)return;d.hb.push({id:uid(),t:tt.slice(0,50),m:$('#hm').value.trim().slice(0,80),c:t});S(d);render();return}
+  if(a==='hdel'){if(!confirm('Supprimer cette habitude et son historique ?'))return;d.hb=d.hb.filter(x=>x.id!==v);Object.keys(d.hl).forEach(k=>delete d.hl[k][v]);S(d);render();return}
+  if(a==='jsave'){const e={g:$('#jg').value.trim(),l:$('#jl').value.trim(),a:$('#ja').value.trim()};if(!e.g&&!e.l&&!e.a){toast('Écris au moins une ligne');return}const first=!d.jr[t];d.jr[t]=e;S(d);render();toast('Journal enregistré');if(first)fx({});return}
+  if(a==='jdel'){if(!confirm('Supprimer cette journée ?'))return;delete d.jr[v];S(d);render();return}
+  if(a==='qadd'){const n=+v,q=d.qr;q.log[t]=Math.max(0,(+q.log[t]||0)+n);if(!q.log[t])delete q.log[t];let p=q.pos+n;if(p>604){p-=604;q.kh=(q.kh||0)+1;fx({big:true});toast('Khatm terminé, mabrouk !')}if(p<1)p=1;q.pos=p;Object.keys(q.log).sort().slice(0,-400).forEach(k=>delete q.log[k]);S(d);render();return}
+  if(a==='qgoal'){d.qr.goal=+v;S(d);render();return}
+  if(a==='qpos'){const p=Math.round(+$('#qp').value);if(p>=1&&p<=604){d.qr.pos=p;S(d);render();toast('Page corrigée')}return}
+  if(a==='badd'){const tt=$('#bt').value.trim();if(!tt)return;d.bk.unshift({id:uid(),t:tt.slice(0,100),a:$('#ba').value.trim().slice(0,60),s:'a',i:[]});S(d);render();return}
+  if(a==='bst'){const bk=d.bk.find(x=>x.id===b.dataset.k);if(bk){bk.s=v;if(v==='l')bk.f=t;S(d);edit=bk.id;render();if(v==='l')fx({})}return}
+  if(a==='bsave'){const bk=d.bk.find(x=>x.id===v);if(!bk)return;bk.i=[0,1,2,3,4].map(i=>(document.querySelector('[data-bi="'+v+'"][data-i="'+i+'"]')||{}).value||'').map(x=>x.trim());S(d);edit=v;render();toast('Idées enregistrées');return}
+  if(a==='bdel'){if(!confirm('Supprimer ce livre ?'))return;d.bk=d.bk.filter(x=>x.id!==v);S(d);render();return}
+  if(a==='idea'){const n=[];d.bk.forEach(bk=>(bk.i||[]).forEach(x=>{if(x)n.push(1)}));let r=Math.floor(Math.random()*n.length);if(n.length>1&&r===idea)r=(r+1)%n.length;idea=r;render();return}
+});
+render();
