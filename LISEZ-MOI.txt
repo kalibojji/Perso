@@ -1,39 +1,39 @@
-PERSO : LIVRAISON FINALE (V25 À V34 + FINALISATION, VERSION perso-44)
+PERSO : VERSION perso-49 (SITE À PLAT)
 
-Contenu du dossier
-- perso/ : le site complet, prêt à copier dans ton dépôt local.
-- docs/ : AUDIT-V25.md, ARCHITECTURE.md, CHANGELOG-V25.md, CHANGELOG-V26.md, CHANGELOG-V27-V34.md, CHANGELOG-FINALISATION.md, CHANGELOG-V35.md.
-  Le dépôt est public : si tu ajoutes ces documents dans le dépôt, l'audit de sécurité sera lisible par tout le monde. Garde-les plutôt à côté.
+Le site tient maintenant en 44 fichiers, tous au même niveau, sans aucun dossier.
 
-AVANT DE REMPLACER (important)
-1. Sur l'iPhone, ouvre Perso depuis l'icône de l'écran d'accueil.
-   Va dans Réglages, puis Sauvegarde, puis Télécharger.
-   Enregistre le fichier dans Fichiers ou iCloud Drive.
-2. Dans GitHub Desktop, vérifie qu'il n'y a aucune modification en attente : Fetch origin, puis Pull si besoin.
+Contenu du zip
+- Perso/ : les 44 fichiers du site. C'est tout ce qui va sur GitHub.
+- docs/ : les comptes rendus des versions (ne pas mettre sur GitHub : le dépôt est public).
+Les outils de reconstruction des pages sont dans un zip à part (Perso-outils.zip) :
+ils ne vont pas sur GitHub.
 
-REMPLACEMENT
-3. Copie tout le contenu du dossier perso/ dans le dossier de ton dépôt local,
-   y compris le dossier core/ ET son sous-dossier polices/ : sans eux, les voix, l'IA et les polices ne marchent plus.
-   Accepte de remplacer les fichiers existants.
-4. NE SUPPRIME PAS index.json ni les fichiers p-xx-....bin : c'est ton pack audio.
-   Tu peux supprimer le fichier vide nommé "download".
-5. Dans GitHub Desktop, vérifie la liste des changements. Tu dois voir :
-   - les 26 pages .html modifiées ;
-   - sw.js modifié ;
-   - le dossier core/ ajouté : 10 fichiers .js, polices/ (3 polices), data/ (1 fichier) et pdf/ (3 fichiers) ;
-   - le dossier outils/ ajouté (générateurs et tests ; le site n'en a pas besoin pour fonctionner) ;
-   - aucun fichier .bin ni index.json supprimé.
-   Ensuite : Commit to main, puis Push origin.
+AVANT
+1. Sur l'iPhone, ouvre Perso, Réglages, Sauvegarde, Télécharger.
+   Garde le fichier dans Fichiers ou iCloud Drive.
+
+METTRE À JOUR DEPUIS L'IPHONE
+2. Dans l'app Fichiers, touche le zip : il se décompresse.
+3. Dans Safari, ouvre github.com, ton dépôt Perso, puis Add file > Upload files.
+   Si ce bouton n'apparaît pas, passe Safari en version ordinateur
+   (bouton aA dans la barre d'adresse, puis « Site pour ordinateur »).
+4. Touche « choose your files », va dans le dossier Perso décompressé,
+   touche « Sélectionner », sélectionne tous les fichiers, puis « Ouvrir ».
+   GitHub ne garde que les fichiers qui ont changé.
+5. Touche Commit changes.
+6. Une seule fois, pour faire le ménage (facultatif) :
+   - si ton dépôt contient un dossier « core » ou « outils », il ne sert plus ;
+   - le fichier vide « download » ne sert à rien.
+   NE SUPPRIME PAS index.json ni les fichiers p-....bin : c'est ton pack audio.
+
+Avec GitHub Desktop sur le PC, c'est pareil : copie les 44 fichiers dans le dossier
+du dépôt, puis Commit to main et Push origin.
 
 APRÈS LA PUBLICATION
-6. Sur l'iPhone, ferme et rouvre Perso 2 ou 3 fois.
-   L'ancienne version peut s'afficher à la première ouverture.
-7. Va dans Réglages, puis « Sauvegarde et restauration ». Tu dois voir :
-   - un point de restauration « Premier lancement » ;
-   - l'état du stockage.
-   Si un bandeau « Nouvelle version de Perso installée » apparaît, appuie sur Recharger.
-8. Ouvre une fois Médine, English, Deutsch, Pro et Savoir. Leurs cartes rejoignent alors
-   la carte « Révisions communes » de l'accueil.
+7. Sur l'iPhone, ferme et rouvre Perso 2 ou 3 fois. Si le bandeau
+   « Nouvelle version de Perso installée » apparaît, appuie sur Recharger.
+8. Réglages, Voix des leçons : « Pack audio : Installé » doit toujours apparaître.
+   Écoute un mot dans Médine pour vérifier.
 9. Fais un export, et garde le fichier hors du téléphone.
 
 EN CAS DE PROBLÈME
@@ -65,5 +65,11 @@ CONTRÔLE RAPIDE SUR IPHONE (5 MINUTES)
 [ ] Reprise, Tableau de bord, Plan de course : choisis « Courir 30 minutes (vers 5 km) », lance la séance guidée 1 minute, puis Quitter (le micro et la voix doivent marcher, l'écran reste allumé).
 [ ] English, parcours Professional : « Mises en situation chantier », fais-en une.
 [ ] Médine, Atelier : un exercice « Lecture et compréhension » apparaît.
+[ ] Dans Médine et dans English, le bouton en haut à droite : la liste des applis défile jusqu'au bouton Fermer.
+[ ] Lecteur audio : enregistre une vidéo depuis TikTok (Partager, Enregistrer la vidéo), importe-la depuis Photothèque, lance la lecture puis verrouille le téléphone. Le son doit continuer, avec les commandes sur l'écran verrouillé.
+[ ] Si le son s'arrête au verrouillage : « Garder l'audio seul » sous la vidéo, puis réessaie. Dis-moi lequel des deux marche.
+[ ] Lecteur audio, Outils d'écoute : place A puis B sur une phrase, choisis 3 fois. La phrase se répète 3 fois, puis la lecture continue.
+[ ] Accueil : l'accès rapide en haut, « Tout » ouvre la grille, la recherche trouve une leçon (ex. « tension »).
+[ ] Médine : l'arabe s'affiche dans la police du livre (lettres plus fines et plus calligraphiées qu'avant).
 [ ] En mode avion, l'accueil et une appli s'ouvrent.
 Dis-moi ce qui ne passe pas.

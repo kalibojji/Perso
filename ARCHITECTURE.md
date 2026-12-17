@@ -182,3 +182,5 @@ perso/core/
 - Reprise : plan de course `RP` (`c5` : 0 à 5 km, 9 semaines ; `c10` : 5 à 10 km, 8 semaines) dans `S.rplan`. Vue minuteur guidée `V.rprun` (voix, vibration, Wake Lock). Une séance terminée est enregistrée dans `S.libre`. Source : `outils/core_src/reprise_plan.js`.
 - English : 8 mises en situation chantier `CHS`, résultats dans `S.chant`. Source : `outils/core_src/english_chant.js`.
 - Médine : contenu de lecture `MX` par leçon (texte, 2 questions, dialogue). Il alimente le type d'exercice `tx` (lecture et compréhension), les exercices de compréhension `co`, de lecture `le` et de traduction. Source : `outils/core_src/medine_mx.py` et `medine_mx.js`.
+
+- Lecteur audio (`lecteur.html`, source `outils/sources/lecteur.js`) : élément `Audio` unique et Media Session, comme le lecteur du Coran de Médine. Fichiers dans IndexedDB `perso-lecteur`/`f` (clé : identifiant), liste dans `perso.lecteur` = `{it:[{id,n,ty,k,sz,du,po,dn,ad,u,cv}],rate,auto,cur}`.
