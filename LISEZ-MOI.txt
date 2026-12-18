@@ -1,4 +1,4 @@
-PERSO : VERSION perso-49 (SITE À PLAT)
+PERSO : VERSION perso-52 (SITE À PLAT)
 
 Le site tient maintenant en 44 fichiers, tous au même niveau, sans aucun dossier.
 
@@ -34,7 +34,19 @@ APRÈS LA PUBLICATION
    « Nouvelle version de Perso installée » apparaît, appuie sur Recharger.
 8. Réglages, Voix des leçons : « Pack audio : Installé » doit toujours apparaître.
    Écoute un mot dans Médine pour vérifier.
+   Pour l'hors ligne : en Wi-Fi, écran allumé, touche « Tout télécharger ».
+   S'il s'arrête, la ligne « Hors ligne : X fichiers sur Y » le dit : touche
+   « Continuer le téléchargement », seuls les fichiers manquants sont repris.
 9. Fais un export, et garde le fichier hors du téléphone.
+
+LECTEUR AUDIO (nouveau)
+[ ] Deux fichiers : écoute le premier quelques secondes, passe au second. Il démarre à 0:00.
+[ ] « Organiser », coche des fichiers, « Ranger dans… » une nouvelle playlist, puis « ▶ Lire ».
+[ ] Une récitation : touche son titre, « Coran : sourate… », « Détecter avec l'IA » (clé Gemini).
+    Vérifie la sourate et les versets proposés, puis Enregistrer.
+[ ] « Coran : ajouter une récitation » : choisis un récitateur et une sourate, coche Télécharger.
+[ ] Lance-la : « Texte et traduction » affiche les versets. « Synchroniser à la main »,
+    puis « Mémoriser ×3 » : chaque verset est répété 3 fois.
 
 EN CAS DE PROBLÈME
 - Réglages, puis Points de restauration, puis Voir, puis Restaurer :
