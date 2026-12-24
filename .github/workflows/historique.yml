@@ -1,0 +1,19 @@
+name: Effacer historique
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  historique:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f exemples.json && test -f perso.js && test $(ls p-*.bin | wc -l) -ge 85
+          git config user.name perso
+          git config user.email perso@localhost
+          git checkout --orphan propre
+          git commit -q -m "Perso"
+          git push -f origin propre:main && exit 0
+          git rm -rq .github
+          git commit -q --amend -m "Perso"
+          git push -f origin propre:main

@@ -1,0 +1,16 @@
+name: Nettoyage
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  nettoyage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f exemples.json || { echo "Envoie d'abord les fichiers de Perso.zip"; exit 1; }
+          git rm -q --ignore-unmatch -- '*.js' '*.py' '*.md' '*.woff' download LISEZ-MOI.txt panne.html ':!perso.js' ':!sw.js'
+          git config user.name nettoyage
+          git config user.email nettoyage@localhost
+          git commit -m "Nettoyage"
+          git push

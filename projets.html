@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script>try{if(localStorage.getItem('perso.pin')&&sessionStorage.getItem('perso.ok')!=='1')location.replace('./?r='+encodeURIComponent(location.pathname))}catch(e){}</script><script src="perso.js"></script>
+<meta charset="utf-8"><link rel="icon" href="icon-192.png" sizes="192x192"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c2577a">
+<meta name="color-scheme" content="light dark">
+<title>Projets de vie</title>
+<style>@view-transition{navigation:auto}[tabindex="-1"]:focus{outline:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+@font-face{font-family:'Figtree';src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}@font-face{font-family:'Scheherazade New';src:url(scheherazadenew.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Scheherazade New';src:url(scheherazadenew-2.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}[lang=ar],[dir=rtl]{font-family:'Scheherazade New',serif}
+:root{--bg:#f6f0ee;--surface:#fff;--fg:#221a1c;--muted:#6b5c60;--line:#ecdfdb;--accent:#b4456b;--accent-soft:#fbe4ec;--good:#1f7a4a;--glow:#fdfaf9;--shadow:0 1px 2px rgb(0 0 0/6%),0 8px 24px rgb(0 0 0/7%)}
+@media (prefers-color-scheme:dark){:root{--bg:#171113;--surface:#22191c;--fg:#f1e8ea;--muted:#b9a7ac;--line:#3a2b30;--accent:#ff8fb5;--accent-soft:#40202c;--good:#62d092;--glow:#1e1518;--shadow:0 1px 2px rgb(0 0 0/30%),0 8px 24px rgb(0 0 0/30%);color-scheme:dark}}
+.d1{--k:#2a66c8;--ks:#e4edfc}.d2{--k:#a8500b;--ks:#fcebdc}.d3{--k:#7a4bd1;--ks:#ede5fb}.d4{--k:#177540;--ks:#ddf2e5}.d5{--k:#b4456b;--ks:#fbe4ec}
+@media (prefers-color-scheme:dark){.d1{--k:#82abf5;--ks:#1c2b46}.d2{--k:#f4a35c;--ks:#3d2915}.d3{--k:#b89af6;--ks:#2c2343}.d4{--k:#62d293;--ks:#173527}.d5{--k:#ff8fb5;--ks:#40202c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 55% at 50% 0%,var(--glow),var(--bg) 62%) fixed;background-color:var(--bg);min-height:100vh;color:var(--fg);font:16px/1.5 'Figtree',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:620px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+.eyebrow{display:block;font-size:12px;color:var(--muted);font-weight:700}
+h1{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:2px 0 0;line-height:1.1;padding-right:46px}
+h2{font-size:13px;margin:26px 0 10px;color:var(--muted);font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+.hero{margin-top:16px;border-radius:24px;padding:20px;background:linear-gradient(150deg,#d4688c,#8d2f52);color:#fff;box-shadow:0 14px 34px rgb(141 47 82/26%)}
+.hero .eyebrow{color:rgb(255 255 255/78%)}
+.hero b{font-size:24px;display:block;line-height:1.2;margin-top:4px}
+.hero p{margin:6px 0 0;color:rgb(255 255 255/88%);font-size:14.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.stack{display:grid;gap:12px}
+.act{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.act .ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-weight:800;color:#fff}
+.act .ck.on{background:var(--good);border-color:var(--good)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ks);color:var(--k);margin-bottom:6px}
+.act b{display:block;font-size:16.5px;line-height:1.3}
+.act p{margin:4px 0 0;font-size:15px}
+.act .why{color:var(--muted);font-size:13.5px;margin-top:6px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.seg::-webkit-scrollbar{display:none}
+.segb{flex:0 0 auto;min-height:42px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer}
+.segb.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;padding:12px 18px;cursor:pointer}
+.btn.primary{border:0;background:linear-gradient(180deg,#bc5077,#9b3459);color:#fff}
+.btn.sm{min-height:42px;width:auto;font-size:14px;padding:8px 14px}
+.btn:focus-visible,.segb:focus-visible,.ck:focus-visible,.tb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.inp{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;padding:10px 12px}
+label.f{display:grid;gap:4px;font-size:12.5px;color:var(--muted);font-weight:700}
+.pr{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:14px}
+.pr b{display:block}
+.pr span{font-size:14.5px;color:var(--muted)}
+.jr{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px}
+.jr:last-child{border-bottom:0}
+.jr small{color:var(--muted)}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+.tabbar{position:fixed;z-index:20;display:flex;left:50%;transform:translateX(-50%);width:min(576px,calc(100% - 24px));bottom:max(10px,env(safe-area-inset-bottom));border-radius:22px;background:var(--surface);box-shadow:0 12px 32px rgb(60 20 32/16%);padding:6px}
+.tb{flex:1;min-height:52px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;border-radius:16px}
+.tb.on{background:var(--accent);color:var(--on-accent,#fff)}
+@media (prefers-color-scheme:dark){.tb.on{color:var(--bg)}}
+.bar{height:8px;border-radius:99px;background:rgb(255 255 255/22%);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:#fff}
+:root{--accent:#8a5a2b;--accent-soft:#f3e6d8;--bg:#f5f1ec;--glow:#fcfaf7;--line:#e7ddd2}
+.hero{background:linear-gradient(150deg,#8a5a2b,#4f3014);box-shadow:0 14px 34px rgb(79 48 20/28%)}
+.btn.primary{background:linear-gradient(180deg,#8a5a2b,#4f3014)}
+.tabbar{box-shadow:0 12px 32px rgb(0 0 0/14%)}
+:root{--muted:#5d6470;--fg:#1d2024}
+@media (prefers-color-scheme:dark){:root{--accent:#e0b07a;--accent-soft:#33251a;--bg:#15110d;--glow:#1c1712;--line:#362b20;--fg:#eceef1;--muted:#a4abb5;--surface:#1e1812;--shadow:0 1px 2px rgb(0 0 0/30%),0 8px 24px rgb(0 0 0/30%)}}
+.tabbar .tb{padding:0 2px;letter-spacing:-.01em}@media (max-width:380px){.tabbar .tb{font-size:11.5px}}@media (max-width:340px){.tabbar .tb{font-size:12px}.tabbar:has(.tb:nth-child(6)) .tb{font-size:11px}}
+
+textarea.inp{min-height:92px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li b{display:block;line-height:1.3}
+.li small{color:var(--muted);font-size:13px}
+.ck{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-weight:800;color:#fff;padding:0}
+.ck.on{background:var(--good);border-color:var(--good)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 8px 0}
+.pill.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.grid7 i.on{background:var(--good);color:#fff}
+.grid7 i.td{outline:2px solid var(--accent);outline-offset:1px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted);font-weight:700}
+.rate{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.rate button{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;cursor:pointer;padding:0}
+.rate button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.spark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:10px}
+.spark i{flex:1;background:var(--accent);opacity:.85;border-radius:5px 5px 2px 2px;min-height:3px}
+.spark i.no{background:var(--line);opacity:1}
+.alert{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:12px}
+.flash{text-align:center;padding:26px 18px}
+.flash .big{font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.25}
+.flash .tr{font-size:19px;margin-top:14px;color:var(--fg)}
+.flash .hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer}
+.spk svg{width:18px;height:18px;fill:currentColor}
+.ph{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.ph:last-child{border-bottom:0}
+.ph b{display:block;font-size:16.5px}
+.ph span{font-size:14px;color:var(--muted)}
+details.card summary{cursor:pointer;font-weight:700;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.chips span{min-width:34px;padding:4px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:22px;font-weight:700}
+.big-n{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);if(v==null)return d;const x=JSON.parse(v);if(d!==null&&typeof d==='object'){if(x===null||typeof x!=='object'||Array.isArray(d)!==Array.isArray(x))return d}else if(typeof d==='number'&&typeof x!=='number')return d;return x}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fx=o=>{try{window.persoFx&&window.persoFx.confetti(o||{})}catch(e){}};
+const K='perso.projets';
+const TPL=[
+['omra','Omra','Le petit pèlerinage, possible toute l\'année',['Choisir la période (éviter le Ramadan si tu veux moins de monde)','Vérifier la validité des passeports (au moins 6 mois)','Choisir une agence agréée ou organiser seul avec le visa électronique','Réserver vols et hôtel, près du Haram si possible','Faire les vaccins recommandés (vérifier les exigences du moment)','Apprendre les étapes : ihram, tawaf, sa\'y, taqsir','Apprendre les invocations essentielles','Préparer les vêtements d\'ihram et une petite pharmacie','Prévoir la visite de Médine','Régler les affaires en cours avant de partir']],
+['hajj','Hajj','Le pilier, à préparer longtemps à l\'avance',['Se renseigner sur l\'inscription (quotas, agences agréées en France)','Mettre de côté régulièrement pour le coût','Apprendre les rites jour par jour (du 8 au 13 Dhou al-hijja)','Préparer le corps : marche quotidienne, plusieurs kilomètres','Faire une omra avant si possible, pour l\'expérience','Rembourser ses dettes et régler ses affaires','Demander pardon aux proches','Préparer la famille à l\'absence']],
+['dresde','Partir travailler à Dresde','Une mission à l\'étranger, avec la famille ou seul',['Clarifier le contrat : durée, détachement ou expatriation, prise en charge du logement et des trajets','Vérifier la protection sociale et la mutuelle à l\'étranger (carte européenne d\'assurance maladie)','Décider : partir en famille ou en allers-retours','Chercher un logement (Warmmiete ou Kaltmiete, caution)','Faire la déclaration de domicile (Anmeldung) dans les 14 jours','Ouvrir un compte bancaire si nécessaire','Trouver une mosquée et une boucherie halal','Repérer médecin, pédiatre et pharmacie','Apprendre les bases d\'allemand (appli Allemand de survie)','Prévoir les impôts : se renseigner sur la convention fiscale France-Allemagne']],
+['logement','Acheter un logement','Les étapes, sans se perdre',['Définir les besoins : nombre de pièces, quartier, écoles, trajet','Fixer une limite réaliste et la vérifier auprès d\'un conseiller','Se renseigner sur les modes de financement compatibles avec tes convictions','Visiter plusieurs biens, avec une grille de critères','Faire vérifier l\'état : diagnostics, toiture, chauffage, électricité','Faire une offre écrite','Signer le compromis (délai de rétractation de 10 jours)','Préparer le déménagement','Signer l\'acte chez le notaire']],
+['voyage','Un voyage en famille','Préparer sans stress avec un bébé',['Choisir la destination et les dates','Vérifier papiers d\'identité de toute la famille (bébé compris)','Réserver transport et logement','Préparer la pharmacie de bébé et les papiers de santé','Prévoir le rythme de bébé : siestes, repas, poussette ou porte-bébé','Lister les activités adaptées','Préparer la maison avant le départ']],
+['anniv','Préparer un anniversaire important','Pour marquer le coup, sans stress de dernière minute',['Fixer la date et le budget','Choisir la formule : dîner, sortie, week-end, surprise à la maison','Noter ses envies du moment, entendues au fil des conversations','Réserver tôt (restaurant, hôtel, garde de bébé)','Prévoir un cadeau personnel et un mot écrit','Prévenir la famille ou les amies si c\'est une surprise','La veille : tout vérifier, préparer la tenue et les détails']],
+['formation','Lancer mon offre de formation','Transformer ton expertise CVC et automatisme en revenu',['Choisir un public précis (metteurs au point, électriciens, techniciens de maintenance)','Choisir un sujet que tu maîtrises (essais point à point, Modbus, consignation, régulation d\'une CTA)','Vérifier ce que ton contrat de travail autorise','Écrire le programme : objectifs, durée, contenu, exercices','Préparer les supports (diaporama, cas pratiques, quiz)','Fixer un prix et un format (une journée, en ligne, en entreprise)','Faire une première session test avec 2 ou 3 personnes','Recueillir les avis et améliorer','Créer le statut (micro-entreprise) si tu factures']],
+['permis','Un objectif personnel','Un modèle vide à remplir',['Définir le résultat précis et la date','Lister les étapes','Bloquer un créneau par semaine dans l\'agenda','Faire le point chaque dimanche']]];
+const L=()=>Object.assign({p:[]},get(K,{}));
+const S=d=>set(K,d);
+let open=null;
+function hero(t,b,p,bar){return'<div class="hero"><span class="eyebrow">'+t+'</span><b>'+b+'</b>'+(p?'<p>'+p+'</p>':'')+(bar!=null?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,bar))+'%"></i></div>':'')+'</div>'}
+function pct(p){return p.st.length?p.st.filter(x=>x.ok).length/p.st.length*100:0}
+function render(){const d=L();let h;
+  const p=open&&d.p.find(x=>x.id===open);
+  if(p){const n=p.st.filter(x=>x.ok).length,nx=p.st.find(x=>!x.ok);
+    h='<button class="btn sm" data-a="back" style="margin-bottom:12px">‹ Mes projets</button><span class="eyebrow">'+(p.dt?'Objectif : '+esc(new Date(p.dt+'T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'})):'Projet')+'</span><h1>'+esc(p.t)+'</h1>';
+    h+=hero(n+' / '+p.st.length+' étapes',nx?'Prochaine étape : '+esc(nx.t):'Projet terminé !',p.why?esc(p.why):'',pct(p));
+    h+='<h2>Les étapes</h2><div class="card" style="padding:4px 16px">'+p.st.map((s,i)=>'<div class="li"><button class="ck'+(s.ok?' on':'')+'" data-a="ck" data-v="'+i+'" aria-pressed="'+!!s.ok+'" aria-label="Fait">'+(s.ok?'✓':'')+'</button><b style="font-weight:600;'+(s.ok?'text-decoration:line-through;opacity:.6':'')+'">'+esc(s.t)+'</b><button class="x" data-a="sdel" data-v="'+i+'" aria-label="Retirer">×</button></div>').join('')+'</div>';
+    h+='<div class="card stack" style="margin-top:12px"><label class="f">Ajouter une étape<input class="inp" id="ns" maxlength="140"></label><button class="btn sm" data-a="sadd">Ajouter</button></div>';
+    h+='<h2>Réglages du projet</h2><div class="card stack"><label class="f">Pourquoi ce projet compte<input class="inp" id="pw" value="'+esc(p.why||'')+'" maxlength="160"></label><label class="f">Date visée<input class="inp" id="pd" type="date" value="'+esc(p.dt||'')+'"></label><label class="f">Notes<textarea class="inp" id="pn">'+esc(p.n||'')+'</textarea></label><button class="btn sm" data-a="psave">Enregistrer</button><button class="btn sm" data-a="pdel">Supprimer le projet</button></div>'}
+  else{const act=d.p.filter(x=>pct(x)<100),dn=d.p.filter(x=>pct(x)>=100&&x.st.length);
+    h='<span class="eyebrow">Ce que tu veux réaliser</span><h1>Projets de vie</h1>';
+    h+=hero('En cours',act.length+' projet'+(act.length>1?'s':''),'Un grand projet devient simple quand on voit toujours la prochaine étape.');
+    if(act.length)h+='<h2>Mes projets</h2><div class="stack">'+act.map(x=>{const nx=x.st.find(s=>!s.ok);return'<button class="card" data-a="op" data-v="'+x.id+'" style="text-align:left;cursor:pointer;width:100%"><div class="row2"><b style="font-size:17px">'+esc(x.t)+'</b><small class="muted">'+Math.round(pct(x))+' %</small></div>'+(nx?'<small class="muted">Prochaine étape : '+esc(nx.t)+'</small>':'')+'<div class="bar" style="background:var(--line)"><i style="background:var(--accent);width:'+pct(x)+'%"></i></div></button>'}).join('')+'</div>';
+    h+='<h2>Démarrer un projet</h2><div class="stack">'+TPL.map(t=>'<div class="card"><b>'+esc(t[1])+'</b><p class="note" style="margin-top:2px">'+esc(t[2])+' · '+t[3].length+' étapes proposées</p><button class="btn sm" style="margin-top:8px" data-a="tpl" data-v="'+t[0]+'">Créer ce projet</button></div>').join('')+'</div>';
+    h+='<div class="card stack" style="margin-top:12px"><label class="f">Ou un projet libre<input class="inp" id="nt" maxlength="60" placeholder="Ex. Passer le permis moto"></label><button class="btn sm" data-a="new">Créer</button></div>';
+    if(dn.length)h+='<h2>Réalisés</h2><div class="card" style="padding:4px 16px">'+dn.map(x=>'<div class="li"><span class="chip" style="--ks:var(--accent-soft);--k:var(--accent);margin:0">✓</span><b>'+esc(x.t)+'</b><button class="btn sm" data-a="op" data-v="'+x.id+'">Voir</button></div>').join('')+'</div>';
+    h+='<p class="note" style="margin-top:14px">Les étapes proposées sont des points de départ : vérifie toujours les règles officielles du moment (visas, administration, fiscalité).</p>'}
+  $('#app').innerHTML='<div class="wrap">'+h+'</div>'}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,v=b.dataset.v;if(!a)return;const d=L(),p=open&&d.p.find(x=>x.id===open);
+  if(a==='back'){open=null;render();window.scrollTo(0,0);return}
+  if(a==='op'){open=v;render();window.scrollTo(0,0);return}
+  if(a==='tpl'){const t=TPL.find(x=>x[0]===v);const np={id:uid(),t:t[1],why:'',dt:'',n:'',st:t[3].map(s=>({t:s,ok:false})),c:today()};d.p.unshift(np);S(d);open=np.id;render();window.scrollTo(0,0);return}
+  if(a==='new'){const t=$('#nt').value.trim();if(!t){$('#nt').focus();return}const np={id:uid(),t:t.slice(0,60),why:'',dt:'',n:'',st:[],c:today()};d.p.unshift(np);S(d);open=np.id;render();return}
+  if(!p)return;
+  if(a==='ck'){p.st[+v].ok=!p.st[+v].ok;S(d);render();if(p.st.every(x=>x.ok))fx({big:true});else if(p.st[+v].ok)fx({});return}
+  if(a==='sdel'){p.st.splice(+v,1);S(d);render();return}
+  if(a==='sadd'){const t=$('#ns').value.trim();if(!t)return;p.st.push({t:t.slice(0,140),ok:false});S(d);render();return}
+  if(a==='psave'){p.why=$('#pw').value.trim().slice(0,160);p.dt=$('#pd').value;p.n=$('#pn').value.slice(0,3000);S(d);render();return}
+  if(a==='pdel'){if(!confirm('Supprimer ce projet ?'))return;d.p=d.p.filter(x=>x.id!==p.id);S(d);open=null;render();return}
+});
+render();
+
+}
+</script>
+<button type="button" class="persohome" aria-label="Changer d'appli" aria-haspopup="dialog" onclick="document.getElementById('persosw').hidden=false"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><div id="persosw" hidden role="dialog" aria-label="Changer d'appli" onclick="if(event.target===this)this.hidden=true"><div class="ps-sheet"><div class="ps-grab"></div><div class="ps-t">Mes applis</div><button type="button" class="ps-r ps-help" onclick="document.getElementById('persosw').hidden=true;var h=document.getElementById('p6h');if(h)h.click()"><span class="ps-i" style="background:#4b5563;color:#fff;font:800 18px system-ui">?</span><span>Aide et outils de cette page</span></button><a class="ps-r" data-ps="./" href="./"><span class="ps-i" style="background:#0d6b62"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Accueil</span></a><div class="ps-g">Coran et foi</div><div class="ps-gl"><a class="ps-r" data-ps="medine.html" href="medine.html"><span class="ps-i" style="background:#14917f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2M8 8h6M8 12h4"/></svg></span><span>Arabe</span></a><a class="ps-r" data-ps="lecteur.html" href="lecteur.html"><span class="ps-i" style="background:#0e7490"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Lecteur audio</span></a><a class="ps-r" data-ps="foi.html" href="foi.html"><span class="ps-i" style="background:#12806a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 1 1-7-9z"/></svg></span><span>Foi au quotidien</span></a><a class="ps-r" data-ps="priere.html" href="priere.html"><span class="ps-i" style="background:#b8860b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 1 1-7-9z"/></svg></span><span>Horaires de prière</span></a><a class="ps-r" data-ps="histoires.html" href="histoires.html"><span class="ps-i" style="background:#9a6b12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg></span><span>Histoires</span></a></div><div class="ps-g">Langues</div><div class="ps-gl"><a class="ps-r" data-ps="english.html" href="english.html"><span class="ps-i" style="background:#3b78e0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM9 10h6"/></svg></span><span>Anglais</span></a><a class="ps-r" data-ps="entretien.html" href="entretien.html"><span class="ps-i" style="background:#3b78e0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Entretien en anglais</span></a><a class="ps-r" data-ps="deutsch.html" href="deutsch.html"><span class="ps-i" style="background:#c8352b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span>Allemand de survie</span></a><a class="ps-r" data-ps="conversation.html" href="conversation.html"><span class="ps-i" style="background:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4z"/><path d="M19 9h1a1 1 0 0 1 1 1v8l-3-2h-6"/></svg></span><span>Conversation</span></a><a class="ps-r" data-ps="ecoute.html" href="ecoute.html"><span class="ps-i" style="background:#6b46c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span><span>Écoute</span></a></div><div class="ps-g">Travail</div><div class="ps-gl"><a class="ps-r" data-ps="pro.html" href="pro.html"><span class="ps-i" style="background:#e07a1f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span>Pro CVC et élec</span></a><a class="ps-r" data-ps="chantier.html" href="chantier.html"><span class="ps-i" style="background:#475569"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M9 11h6"/></svg></span><span>Chantier</span></a><a class="ps-r" data-ps="carriere.html" href="carriere.html"><span class="ps-i" style="background:#2f6f9f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span>Carrière</span></a><a class="ps-r" data-ps="offre.html" href="offre.html"><span class="ps-i" style="background:#6d28d9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/><path d="M15 17l2 2 4-4"/></svg></span><span>Offres</span></a><a class="ps-r" data-ps="assistant.html" href="assistant.html"><span class="ps-i" style="background:#1aa3b5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Assistant photo</span></a></div><div class="ps-g">Corps et énergie</div><div class="ps-gl"><a class="ps-r" data-ps="reprise.html" href="reprise.html"><span class="ps-i" style="background:#22a35c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span>Sport et nutrition</span></a><a class="ps-r" data-ps="sante.html" href="sante.html"><span class="ps-i" style="background:#0e9aa7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5 8.8 10.4 8.8 10.4s8.8-5.4 8.8-10.4z"/></svg></span><span>Santé et énergie</span></a></div><div class="ps-g">Famille et vie</div><div class="ps-gl"><a class="ps-r" data-ps="famille.html" href="famille.html"><span class="ps-i" style="background:#d07a22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></span><span>Famille et maison</span></a><a class="ps-r" data-ps="enfant.html" href="enfant.html"><span class="ps-i" style="background:#c2577a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M10 13c1 1 3 1 4 0M7 21c1-3 3-5 5-5s4 2 5 5"/></svg></span><span>Éveil de bébé</span></a><a class="ps-r" data-ps="projets.html" href="projets.html"><span class="ps-i" style="background:#8a5a2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg></span><span>Projets de vie</span></a><a class="ps-r" data-ps="finance.html" href="finance.html"><span class="ps-i" style="background:#1f7a4d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Liberté financière</span></a><a class="ps-r" data-ps="cap.html" href="cap.html"><span class="ps-i" style="background:#4f55d6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Cap et valeurs</span></a></div><div class="ps-g">Esprit et jeux</div><div class="ps-gl"><a class="ps-r" data-ps="savoir.html" href="savoir.html"><span class="ps-i" style="background:#8d5fe6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg></span><span>Savoir et mémoire</span></a><a class="ps-r" data-ps="quiz.html" href="quiz.html"><span class="ps-i" style="background:#d6336c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span>Quiz du jour</span></a><a class="ps-r" data-ps="arene.html" href="arene.html"><span class="ps-i" style="background:#374151"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg></span><span>Arène</span></a><a class="ps-r" data-ps="lecteur.html#studio" href="lecteur.html#studio"><span class="ps-i" style="background:#7c3aed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></span><span>Studio photo et vidéo</span></a></div><button type="button" class="ps-x" onclick="document.getElementById('persosw').hidden=true">Fermer</button></div></div><style>.persohome{position:fixed;z-index:999;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:36px;height:36px;border-radius:12px;border:0;padding:0;background:rgba(13,107,98,.9);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;-webkit-tap-highlight-color:transparent}body.playing .persohome{display:none!important}#persosw{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}html.ps-open,html.ps-open body{overflow:hidden}#persosw[hidden]{display:none}.ps-sheet{width:min(560px,100%);max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:#fff;color:#14201e;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));font:16px/1.4 Figtree,system-ui,-apple-system,sans-serif;box-shadow:0 -10px 40px rgba(0,0,0,.25)}.ps-grab{width:40px;height:5px;border-radius:9px;background:#d5d9d3;margin:0 auto 10px}.ps-t{font-size:13px;font-weight:700;color:#566864;margin:4px 4px 8px}.ps-help{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}html:has(.persohome) #p6h{display:none!important}.ps-g{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin:14px 6px 4px}.ps-gl{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}.ps-gl .ps-r{gap:10px;padding:8px 6px;font-size:14.5px;line-height:1.25;min-height:52px}.ps-gl .ps-i{width:34px;height:34px}.ps-r{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:14px;text-decoration:none;color:inherit;font-weight:700;min-height:56px}.ps-r[aria-current]{background:#dcefeb}.ps-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.ps-i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ps-x{width:100%;min-height:48px;margin-top:8px;border-radius:999px;border:1px solid #e3e6df;background:#fff;font:inherit;font-weight:700;color:inherit;cursor:pointer}@media (prefers-color-scheme:dark){.ps-sheet{background:#16211f;color:#e7efed}.ps-r[aria-current]{background:#183a35}.ps-x{background:#16211f;border-color:#26352f}.ps-grab{background:#33443f}.ps-t{color:#9bb0ab}}@media print{.persohome{display:none}}</style><script>try{var _p=location.pathname.split('/').pop()||'./';document.querySelectorAll('#persosw [data-ps]').forEach(function(a){if(a.dataset.ps===_p)a.setAttribute('aria-current','page')})}catch(e){}try{var _w=document.getElementById('persosw'),_s=_w.querySelector('.ps-sheet'),_f=function(){var o=!_w.hidden;document.documentElement.classList.toggle('ps-open',o);if(o){_s.scrollTop=0;var c=_w.querySelector('[aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'})}};new MutationObserver(_f).observe(_w,{attributes:true,attributeFilter:['hidden']});addEventListener('pageshow',function(){_w.hidden=true;_f()});addEventListener('keydown',function(e){if(e.key==='Escape')_w.hidden=true})}catch(e){}</script></body>
+</html>
