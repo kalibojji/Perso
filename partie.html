@@ -47,6 +47,10 @@ body.tcp #dit{bottom:calc(84px + env(safe-area-inset-bottom))}body.tcp .wrap{pad
 @media (prefers-color-scheme:dark){.tcm{--avb:1.9}}body.nui .tcm{--avb:1.9}
 .lgt{background:linear-gradient(160deg,var(--soft),var(--surface))}.lgt.nu .gros{filter:drop-shadow(0 0 18px #c9d4ff)}.lgt.jo{background:linear-gradient(160deg,#ffe2b8,#fff4e0);color:#3b2410;--muted:#6b4a2a}.lgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;margin:14px 0}.lgp{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:11px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:var(--fg)}.lgp:not(:disabled){border-color:var(--accent);cursor:pointer}.lgp.ch{background:var(--soft);box-shadow:0 0 0 2px var(--accent)}.lgp i{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 17px Figtree,system-ui}.lgp u{position:absolute;right:-7px;bottom:-5px;text-decoration:none;font-size:15px}.lgp b{font-size:14px;line-height:1.2;overflow-wrap:anywhere;text-align:center}.lgp small{font-size:12px;color:var(--muted);text-align:center;line-height:1.25}.lgp em{position:absolute;top:-7px;right:-5px}.lgp.mo i{filter:grayscale(1);opacity:.55}.lgp.mo b{text-decoration:line-through;color:var(--muted)}
 .lgr{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;border:0;border-radius:20px;background:linear-gradient(150deg,#3b2a6e,#1a1440);color:#fff;padding:16px;cursor:pointer;margin:12px 0}.lgr span{font-size:38px;line-height:1.2}.lgr b{font-size:20px}.lgr small{color:#d5cdf5;font-size:14px}
+.ims{display:grid;justify-items:center;gap:4px;width:100%;margin-top:12px;padding:18px 16px;border-radius:22px;border:2px dashed var(--line);background:var(--surface);cursor:pointer;text-align:center}.ims span{font-size:38px;line-height:1.1}.ims b{font-size:24px;line-height:1.2}.ims small{color:var(--muted);font-size:14px;text-wrap:balance}.ims.c,.ims.i{border:2px solid var(--accent);background:var(--soft);min-height:150px;align-content:center}
+.imq{padding:8px 14px}.imq h2{font-size:18px}.iml{display:flex;align-items:center;gap:9px;margin:0;padding:7px 0;border-top:1px solid var(--line)}.iml:first-child{border:0}.iml i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px Figtree,system-ui}.iml b{flex:none;max-width:34%;overflow:hidden;text-overflow:ellipsis}.iml span{flex:1;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.lgp.to{box-shadow:0 0 0 3px var(--accent)}.imr{animation:imr .5s cubic-bezier(.2,1.4,.4,1)}.imv{font-weight:800;font-size:19px;margin:6px 0 0;animation:imv .5s 1.3s both}.imv.ok{color:var(--ok)}.imv.ko{color:var(--bad)}@keyframes imr{from{transform:scale(.9);opacity:0}}@keyframes imv{from{transform:translateY(12px);opacity:0}}
+.qz0{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px;min-height:28px}.qzs{color:#c2410c}.qzf{display:block;font-size:72px;line-height:1.2;margin-top:8px}@media (prefers-color-scheme:dark){.qzs{color:#fdba74}}@media (prefers-reduced-motion:reduce){.imr,.imv{animation:none}}
 @media (max-width:350px){h1{font-size:26px}.gj{grid-template-columns:1fr}.pal button{width:38px}}@media (prefers-reduced-motion:reduce){.rond{animation-duration:3s}}
 </style></head>
 <body><main id="app"></main>
@@ -110,6 +114,432 @@ da:{n:()=>Array.from({length:64},(_,i)=>((i>>3)+(i&7))%2?(i<24?2:i>39?1:0):0),v:
 pc:{n:()=>Array(56).fill(0),v:b=>okB(b,56,x=>x===0||x===1||x===2),c:(s,v)=>{if(!Number.isInteger(v)||v<0||v>39||s.b[v])return null;const b=s.b.slice();b[v]=s.p;let k=0;for(let i=0;i<16;i++)if(!b[40+i]&&pcB(i).every(e=>b[e])){b[40+i]=s.p;k++}const a=b.slice(40).filter(x=>x===1).length,z=b.slice(40).filter(x=>x===2).length;return{b,p:k?s.p:3-s.p,w:a+z===16?(a>z?1:z>a?2:3):0,l:v}}},
 ot:{n:()=>{const b=Array(64).fill(0);b[27]=b[36]=2;b[28]=b[35]=1;return b},v:b=>okB(b,64,x=>x===0||x===1||x===2),c:(s,v)=>{if(!Number.isInteger(v)||v<0||v>63)return null;const f=otF(s.b,v,s.p);if(!f.length)return null;const b=s.b.slice();b[v]=s.p;f.forEach(i=>b[i]=s.p);const q=3-s.p;if(otC(b,q))return{b,p:q,w:0,l:v};if(otC(b,s.p))return{b,p:s.p,w:0,l:v,ps:1};const a=b.filter(x=>x===1).length,z=b.filter(x=>x===2).length;return{b,p:q,w:a>z?1:a<z?2:3,l:v}}}};
 const UCP=[['Chat','Chien'],['Thé','Café'],['Plage','Piscine'],['Train','Métro'],['Pomme','Poire'],['Lune','Soleil'],['Stylo','Crayon'],['Montagne','Colline'],['Avion','Hélicoptère'],['Vélo','Trottinette'],['Pizza','Tarte'],['Lait','Yaourt'],['Hiver','Automne'],['Docteur','Infirmier'],['Football','Handball'],['Livre','Magazine'],['Guitare','Violon'],['Ordinateur','Tablette'],['Chemise','Tee-shirt'],['Bougie','Lampe'],['Mer','Lac'],['Tigre','Lion'],['Fraise','Cerise'],['Couteau','Ciseaux'],['Neige','Grêle'],['Couscous','Paella'],['Dattes','Figues'],['Miel','Confiture'],['Gâteau','Biscuit'],['Parapluie','Imperméable'],['Pharmacie','Hôpital'],['Valise','Sac à dos'],['Boulanger','Pâtissier'],['Pilote','Capitaine'],['Taxi','Bus'],['Sable','Gravier'],['Fourchette','Cuillère'],['Lunettes','Lentilles'],['Montre','Réveil'],['Escalier','Ascenseur'],['Château','Palais'],['Désert','Savane'],['Dauphin','Requin'],['Abeille','Guêpe'],['Hibou','Aigle'],['Mouton','Chèvre'],['Chameau','Cheval'],['Orange','Mandarine'],['Carotte','Navet'],['Soupe','Bouillon'],['Chaussettes','Gants'],['Bonnet','Casquette'],['Radiateur','Climatiseur'],['Ventilateur','Éventail'],['Tournevis','Clé à molette'],['Marteau','Maillet'],['Mariage','Fiançailles'],['Anniversaire','Fête'],['Photo','Peinture'],['Cinéma','Théâtre'],['Professeur','Directeur'],['Cartable','Trousse'],['Bateau','Sous-marin'],['Fusée','Satellite'],['Volcan','Geyser'],['Forêt','Jungle'],['Rivière','Cascade'],['Pont','Tunnel'],['Clé','Badge'],['Savon','Shampoing'],['Brosse à dents','Dentifrice'],['Oreiller','Couverture'],['Smartphone','Talkie-walkie'],['Facture','Ticket de caisse']];
+const QBK={geo:['Géographie','🌍','#2563eb',`Quel est le plus grand pays du monde par la superficie ?|La Russie|Le Canada|La Chine|Les États-Unis|1|Environ 17 millions de km², à cheval sur l'Europe et l'Asie.
+Quel fleuve traverse Paris ?|La Seine|La Loire|Le Rhône|La Garonne|1|Elle se jette dans la Manche, près du Havre.
+Quel désert couvre une grande partie du nord de l'Afrique ?|Le Sahara|Le Gobi|Le Kalahari|L'Atacama|1|C'est le plus grand désert chaud du monde.
+Sur quel continent se trouve l'Égypte ?|L'Afrique|L'Europe|L'Océanie|L'Amérique|1|La péninsule du Sinaï, elle, est en Asie.
+Quelle est la capitale de l'Espagne ?|Madrid|Barcelone|Séville|Valence|1|Barcelone est la capitale de la Catalogne.
+Quelle est la plus haute montagne du monde au-dessus de la mer ?|L'Everest|Le K2|Le Mont Blanc|Le Kilimandjaro|1|Environ 8 849 mètres, entre le Népal et la Chine.
+Quel océan sépare l'Europe de l'Amérique ?|L'Atlantique|Le Pacifique|L'Indien|L'Arctique|1|Il s'élargit de quelques centimètres par an.
+Quel pays est surnommé le pays du Soleil-Levant ?|Le Japon|La Chine|La Corée du Sud|Le Vietnam|1|Son nom, Nihon, évoque l'origine du soleil.
+Dans quelle ville se trouve le Colisée ?|Rome|Athènes|Milan|Naples|1|Il a été inauguré vers l'an 80.
+Quelle mer borde Marseille ?|La Méditerranée|La Manche|La mer du Nord|La mer Noire|1|Elle a été fondée par des Grecs il y a environ 2 600 ans.
+Quel est le plus petit État du monde ?|Le Vatican|Monaco|Saint-Marin|Malte|2|Moins d'un demi-kilomètre carré, au cœur de Rome.
+Quel détroit sépare l'Espagne du Maroc ?|Gibraltar|Le Bosphore|Ormuz|Béring|2|Environ 14 km au plus étroit.
+Quelle est la capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver|2|Toronto est la plus grande ville du pays.
+Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya|2|Ankara est capitale depuis 1923.
+Quel pays possède le plus de fuseaux horaires avec ses territoires d'outre-mer ?|La France|La Russie|Les États-Unis|Le Royaume-Uni|3|Douze fuseaux, grâce à l'outre-mer.
+Quel pays compte le plus d'îles, selon les relevés connus ?|La Suède|L'Indonésie|Les Philippines|La Grèce|3|Plus de 200 000 îles, presque toutes inhabitées.
+Dans quel pays se trouve le Machu Picchu ?|Le Pérou|Le Mexique|Le Chili|La Bolivie|2|Une cité inca bâtie au XVe siècle.
+Quel est le plus grand lac d'Afrique ?|Le lac Victoria|Le lac Tchad|Le lac Tanganyika|Le lac Malawi|2|Il est partagé entre l'Ouganda, le Kenya et la Tanzanie.
+Quelle ville est à cheval sur l'Europe et l'Asie ?|Istanbul|Le Caire|Athènes|Bakou|1|Le Bosphore la coupe en deux.
+Quel canal relie la mer Rouge à la Méditerranée ?|Le canal de Suez|Le canal de Panama|Le canal de Corinthe|Le canal de Kiel|1|Ouvert en 1869, en Égypte.
+Quel pays a pour capitale Oslo ?|La Norvège|La Suède|Le Danemark|La Finlande|1|La Suède a Stockholm, le Danemark Copenhague.
+Quel est le lac le plus profond du monde ?|Le lac Baïkal|Le lac Supérieur|La mer Caspienne|Le lac Titicaca|3|Plus de 1 600 mètres, en Sibérie.
+Quelle est la capitale du Kazakhstan ?|Astana|Almaty|Tachkent|Bichkek|3|Elle a remplacé Almaty en 1997.
+Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|Auckland|Christchurch|Hamilton|2|Auckland est plus peuplée, mais n'est pas la capitale.
+Quel pays est entièrement entouré par l'Afrique du Sud ?|Le Lesotho|L'Eswatini|Le Botswana|La Namibie|3|Tout le pays est à plus de 1 000 mètres d'altitude.
+Combien de pays ont une frontière terrestre avec l'Allemagne ?|Neuf|Sept|Huit|Dix|3|Danemark, Pologne, Tchéquie, Autriche, Suisse, France, Luxembourg, Belgique et Pays-Bas.
+Quel fleuve arrose Vienne, Budapest et Belgrade ?|Le Danube|Le Rhin|La Volga|L'Elbe|2|Il finit dans la mer Noire.
+Dans quel pays peut-on visiter Pétra ?|La Jordanie|Le Liban|L'Égypte|Oman|2|La cité taillée dans la roche par les Nabatéens.
+Quel est le point le plus bas des terres émergées ?|Les rives de la mer Morte|La vallée de la Mort|Le lac Assal|La dépression de Tourfan|3|Plus de 430 mètres sous le niveau de la mer.
+Quel archipel a pour capitale Honolulu ?|Hawaï|Les Canaries|Les Maldives|Les Açores|1|C'est le 50e État américain.
+Quel pays africain a le portugais pour langue officielle ?|L'Angola|Le Ghana|Le Kenya|Le Sénégal|2|Comme le Mozambique ou le Cap-Vert.
+Quelle ligne imaginaire partage la Terre en deux hémisphères nord et sud ?|L'équateur|Le méridien de Greenwich|Le tropique du Cancer|Le cercle polaire|1|Elle mesure environ 40 000 km.
+Quelle ville allemande est la capitale de la Saxe ?|Dresde|Leipzig|Hambourg|Munich|3|Leipzig est plus peuplée, mais Dresde est la capitale du Land.
+Quel massif sépare la France de l'Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Vosges|1|Elles vont de l'Atlantique à la Méditerranée.`],
+his:['Histoire','🏛️','#b45309',`En quelle année a eu lieu la prise de la Bastille ?|1789|1799|1815|1770|1|Le 14 juillet 1789, au début de la Révolution.
+Quel peuple a construit les pyramides de Gizeh ?|Les Égyptiens|Les Romains|Les Grecs|Les Perses|1|Il y a environ 4 500 ans.
+Qui a peint La Joconde ?|Léonard de Vinci|Michel-Ange|Raphaël|Botticelli|1|Le tableau est au musée du Louvre.
+En quelle année a commencé la Première Guerre mondiale ?|1914|1918|1939|1905|1|Elle s'est terminée le 11 novembre 1918.
+Quel mur est tombé en novembre 1989 ?|Le mur de Berlin|La Grande Muraille|Le mur d'Hadrien|Le mur d'Antonin|1|Il coupait la ville depuis 1961.
+Quel navigateur a atteint l'Amérique en 1492 ?|Christophe Colomb|Vasco de Gama|Magellan|Jacques Cartier|1|Il cherchait une route vers l'Asie.
+Quel empereur français a perdu à Waterloo ?|Napoléon Ier|Napoléon III|Charlemagne|Louis XVIII|1|C'était le 18 juin 1815.
+Quel roi de France était appelé le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV|1|Il a régné 72 ans.
+Qui a mis au point en Europe l'imprimerie à caractères mobiles en métal ?|Gutenberg|Galilée|Copernic|Érasme|2|À Mayence, vers 1450.
+Quelle ville a été détruite par le Vésuve en l'an 79 ?|Pompéi|Carthage|Syracuse|Troie|1|Les cendres ont conservé les maisons.
+Quelle ville fut la capitale de l'Empire byzantin ?|Constantinople|Rome|Antioche|Alexandrie|2|Elle s'appelle aujourd'hui Istanbul.
+En quelle année les femmes ont-elles obtenu le droit de vote en France ?|1944|1918|1936|1958|2|Elles votent pour la première fois en 1945.
+Quel explorateur a donné son nom à un détroit au sud de l'Amérique ?|Magellan|Cook|Marco Polo|Amerigo Vespucci|2|Son expédition a fait le premier tour du monde.
+Quel pays a envoyé le premier homme dans l'espace ?|L'Union soviétique|Les États-Unis|La France|La Chine|2|Youri Gagarine, le 12 avril 1961.
+Quel traité a mis fin à la Première Guerre mondiale avec l'Allemagne ?|Le traité de Versailles|Le traité de Rome|Le traité de Vienne|Le traité de Tordesillas|2|Signé le 28 juin 1919 dans la galerie des Glaces.
+Quel sultan a pris Constantinople en 1453 ?|Mehmed II|Soliman le Magnifique|Saladin|Sélim Ier|3|Il avait 21 ans.
+Dans quelle ville a été fondée la Maison de la Sagesse, grand centre savant abbasside ?|Bagdad|Damas|Cordoue|Le Caire|2|On y traduisait des ouvrages grecs, persans et indiens.
+Quel savant est à l'origine du mot « algorithme » ?|Al-Khwarizmi|Ibn Sina|Al-Biruni|Ibn Battuta|2|Son nom latinisé, Algoritmi, a donné le mot.
+Quel voyageur né à Tanger a parcouru le monde au XIVe siècle ?|Ibn Battuta|Ibn Khaldoun|Marco Polo|Al-Idrissi|2|Son récit s'appelle la Rihla.
+Quelle civilisation a inventé l'écriture cunéiforme ?|Les Sumériens|Les Mayas|Les Phéniciens|Les Étrusques|2|En Mésopotamie, il y a plus de 5 000 ans.
+Quelle pierre a permis de déchiffrer les hiéroglyphes ?|La pierre de Rosette|La stèle d'Hammurabi|L'obélisque de Louxor|La pierre noire de Palerme|2|Champollion y est parvenu en 1822.
+Quel président américain a été élu en 1860, avant la guerre de Sécession ?|Abraham Lincoln|George Washington|Thomas Jefferson|Ulysses Grant|2|Il a aboli l'esclavage pendant la guerre.
+Quelle dynastie chinoise a donné son nom à une célèbre porcelaine bleue et blanche ?|Ming|Han|Tang|Qin|2|Elle a régné de 1368 à 1644.
+Quel État a disparu en 1990 en rejoignant son voisin ?|La RDA|La Tchécoslovaquie|La Yougoslavie|La Prusse|3|L'Allemagne est réunifiée le 3 octobre 1990.
+En quelle année a été signé l'édit de Nantes ?|1598|1515|1685|1610|3|Par Henri IV. Louis XIV l'a révoqué en 1685.
+Quel général carthaginois a traversé les Alpes avec des éléphants ?|Hannibal|Hamilcar|Scipion|Pyrrhus|2|En 218 avant notre ère, contre Rome.
+Quelle ville portuaire était la rivale de Rome pendant les guerres puniques ?|Carthage|Athènes|Tyr|Marseille|2|Ses ruines sont près de Tunis.
+Quel souverain a fait construire le Taj Mahal ?|Shah Jahan|Akbar|Babur|Aurangzeb|3|En mémoire de son épouse Mumtaz Mahal.
+Quel empire avait pour capitale Tenochtitlan ?|L'Empire aztèque|L'Empire inca|L'Empire maya|L'Empire olmèque|3|Mexico est bâtie sur ses ruines.
+Quel riche empereur du Mali est célèbre pour son pèlerinage de 1324 ?|Mansa Moussa|Soundiata Keïta|Askia Mohammed|Sonni Ali|3|Il a distribué tant d'or au Caire que son cours a baissé.
+Quel siècle correspond aux années 1701 à 1800 ?|Le XVIIIe siècle|Le XVIIe siècle|Le XIXe siècle|Le XVIe siècle|1|On ajoute un au nombre de centaines.
+Quel conflit a opposé la France et l'Angleterre de 1337 à 1453 ?|La guerre de Cent Ans|La guerre de Trente Ans|La guerre des Deux-Roses|La guerre de Sept Ans|2|Elle a donc duré 116 ans.`],
+sci:['Sciences','🔬','#0e7490',`Quel est le symbole chimique de l'or ?|Au|Or|Ag|O|2|Du latin aurum. Ag est l'argent.
+À quelle température l'eau bout-elle au niveau de la mer ?|100 °C|90 °C|120 °C|80 °C|1|En altitude, elle bout plus tôt.
+Quelle planète est surnommée la planète rouge ?|Mars|Vénus|Jupiter|Mercure|1|Sa couleur vient de l'oxyde de fer.
+Quelle est la plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Uranus|1|Plus de 1 300 Terres tiendraient dedans.
+De quoi est composée une molécule d'eau ?|Deux hydrogènes et un oxygène|Un hydrogène et deux oxygènes|Un carbone et deux oxygènes|Un azote et trois hydrogènes|1|D'où la formule H₂O.
+Quel gaz est le plus présent dans l'air ?|L'azote|L'oxygène|Le dioxyde de carbone|L'argon|2|Environ 78 %, contre 21 % d'oxygène.
+Quelle force nous retient au sol ?|La gravité|Le magnétisme|La friction|La pression|1|Elle attire toutes les masses entre elles.
+Quelle est l'unité de la résistance électrique ?|L'ohm|Le volt|L'ampère|Le watt|1|Loi d'Ohm : U = R × I.
+Combien de planètes compte le système solaire ?|Huit|Neuf|Sept|Dix|1|Pluton est une planète naine depuis 2006.
+Combien de temps la lumière du Soleil met-elle à nous parvenir ?|Environ 8 minutes|Environ 8 secondes|Environ 1 heure|Environ 1 jour|2|Elle parcourt près de 150 millions de km.
+Quel instrument mesure la pression atmosphérique ?|Le baromètre|Le thermomètre|L'hygromètre|L'anémomètre|2|L'hygromètre mesure l'humidité.
+Quel métal est liquide à température ambiante ?|Le mercure|Le plomb|L'étain|Le zinc|2|Il ne gèle qu'à −39 °C.
+Quel est l'élément chimique le plus abondant de l'univers ?|L'hydrogène|L'hélium|Le carbone|Le fer|2|Environ les trois quarts de la matière ordinaire.
+Quelle échelle de température commence au zéro absolu ?|Le kelvin|Le Celsius|Le Fahrenheit|Le Réaumur|2|0 K vaut −273,15 °C.
+Qui a formulé la théorie de la relativité générale ?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck|1|Il l'a publiée en 1915.
+Quel scientifique a reçu deux prix Nobel, en physique et en chimie ?|Marie Curie|Pierre Curie|Louis Pasteur|Ernest Rutherford|2|En 1903 et en 1911.
+Quel est le nom du passage direct de la glace à la vapeur ?|La sublimation|L'évaporation|La fusion|La condensation|2|C'est ce que fait la neige carbonique.
+Que mesure l'échelle de pH ?|L'acidité|La dureté|La salinité|La densité|2|En dessous de 7, c'est acide.
+Quelle particule a une charge négative ?|L'électron|Le proton|Le neutron|Le photon|2|Le neutron n'a pas de charge.
+Quelle couleur obtient-on en mélangeant de la lumière rouge et de la lumière verte ?|Jaune|Marron|Violet|Orange|3|La lumière s'additionne, contrairement à la peinture.
+Quel est le nom de notre galaxie ?|La Voie lactée|Andromède|Le Triangle|Orion|1|Le Soleil est à environ 26 000 années-lumière du centre.
+Quel nombre est premier ?|97|91|87|93|3|91 = 7 × 13, 87 = 3 × 29, 93 = 3 × 31.
+Combien de degrés font les angles d'un triangle plat, au total ?|180|360|90|270|1|Un quadrilatère fait 360 degrés.
+Combien de faces a un cube ?|Six|Huit|Douze|Quatre|1|Il a aussi 8 sommets et 12 arêtes.
+Quelle est la vitesse approximative de la lumière dans le vide ?|300 000 km/s|30 000 km/s|3 000 km/s|3 000 000 km/s|2|Plus précisément 299 792 km/s.
+Quel est l'ordre de grandeur de la vitesse du son dans l'air ?|340 m/s|34 m/s|3 400 m/s|1 000 m/s|2|Elle dépend de la température de l'air.
+Quel gaz produit surtout l'effet de serre naturel de l'atmosphère ?|La vapeur d'eau|L'oxygène|L'azote|L'argon|3|Le CO₂ vient ensuite, et c'est lui que nous augmentons.
+Quelle lune de Saturne possède une atmosphère épaisse ?|Titan|Europe|Encelade|Io|3|Europe et Io tournent autour de Jupiter.
+Comment s'appelle un nombre qui se lit pareil dans les deux sens ?|Un palindrome|Un factoriel|Une anagramme|Un cardinal|2|Par exemple 1221.
+Quel est le résultat de 2 puissance 10 ?|1 024|1 000|512|2 048|2|C'est pourquoi un kibioctet fait 1 024 octets.
+Quel élément a pour symbole K ?|Le potassium|Le krypton|Le calcium|Le phosphore|3|Du latin kalium.
+Quel gaz rare fait briller les vieilles enseignes en rouge orangé ?|Le néon|L'hélium|Le xénon|L'argon|2|Les autres couleurs utilisent d'autres gaz.
+Que vaut environ le nombre pi ?|3,14|3,41|2,72|1,62|1|2,72 est le nombre e, 1,62 le nombre d'or.`],
+nat:['Animaux et nature','🦁','#15803d',`Quel est l'animal terrestre le plus rapide ?|Le guépard|Le lion|L'antilope|Le lévrier|1|Plus de 100 km/h, mais sur quelques centaines de mètres.
+Combien de pattes a une araignée ?|Huit|Six|Dix|Douze|1|Les insectes, eux, en ont six.
+Comment appelle-t-on le petit du mouton ?|L'agneau|Le chevreau|Le veau|Le poulain|1|Le chevreau est le petit de la chèvre.
+Quel animal construit des barrages ?|Le castor|La loutre|Le blaireau|Le ragondin|1|Il abat des arbres avec ses dents.
+Quel est le plus grand animal terrestre ?|L'éléphant d'Afrique|Le rhinocéros blanc|La girafe|L'hippopotame|1|Un mâle peut dépasser 6 tonnes.
+Quel oiseau ne vole pas mais nage très bien ?|Le manchot|Le pélican|Le cormoran|Le goéland|1|Le pingouin de l'hémisphère nord, lui, vole.
+Combien de cœurs a une pieuvre ?|Trois|Un|Deux|Quatre|2|Son sang est bleu, à cause du cuivre.
+Quel mammifère sait vraiment voler ?|La chauve-souris|L'écureuil volant|Le lémur|Le phalanger|2|Les autres ne font que planer.
+Que mange presque uniquement le panda géant ?|Du bambou|De l'eucalyptus|Des fourmis|Des algues|1|Jusqu'à 12 heures de repas par jour.
+Et le koala, que mange-t-il ?|Des feuilles d'eucalyptus|Du bambou|Des racines|Des insectes|1|Ces feuilles sont toxiques pour beaucoup d'animaux.
+Quel arbre donne des glands ?|Le chêne|Le hêtre|Le châtaignier|L'érable|1|Le hêtre donne des faînes.
+Quel est le plus grand poisson du monde ?|Le requin-baleine|Le grand requin blanc|L'espadon|Le thon rouge|2|Il filtre du plancton. La baleine, elle, est un mammifère.
+Quel animal peut dormir debout ?|Le cheval|Le lapin|Le chien|Le hérisson|2|Un système bloque ses articulations.
+Quel insecte produit le miel ?|L'abeille|La guêpe|Le bourdon|Le frelon|1|Une ouvrière en produit moins d'une cuillère à café dans sa vie.
+Quel animal a les empreintes digitales très proches des nôtres ?|Le koala|Le raton laveur|Le panda roux|Le castor|3|On peut les confondre même au microscope.
+Quelle partie de la plante fait surtout la photosynthèse ?|Les feuilles|Les racines|Les fleurs|Les graines|1|Grâce à la chlorophylle.
+Comment s'appelle la femelle du sanglier ?|La laie|La biche|La hase|La truie|2|La hase est la femelle du lièvre.
+Comment s'appelle le cri de l'éléphant ?|Le barrissement|Le brame|Le glapissement|Le blatèrement|2|Le chameau blatère, le cerf brame.
+Quel serpent est le plus lourd du monde ?|L'anaconda vert|Le python réticulé|Le cobra royal|Le boa constricteur|3|Le python réticulé est plus long, mais plus léger.
+Quel est le seul félin qui vit en groupe organisé ?|Le lion|Le tigre|Le léopard|Le jaguar|2|On appelle ce groupe une troupe.
+Quel animal change de couleur pour communiquer ou se cacher ?|Le caméléon|La tortue|Le gecko des maisons|Le lézard vert|1|Des cristaux dans sa peau réfléchissent la lumière.
+Quelle fleur suit le soleil quand elle est jeune ?|Le tournesol|La tulipe|La rose|Le lys|1|Adulte, elle reste tournée vers l'est.
+Quel animal a la plus longue gestation parmi ceux-ci ?|L'éléphante|La baleine bleue|La jument|La girafe|3|Environ 22 mois.
+Combien de bosses a un dromadaire ?|Une|Deux|Zéro|Trois|1|Le chameau de Bactriane en a deux.
+Que stocke surtout la bosse du dromadaire ?|De la graisse|De l'eau|De l'air|Du lait|2|C'est une réserve d'énergie.
+Quel oiseau pond le plus gros œuf ?|L'autruche|L'émeu|Le condor|Le cygne|1|Environ 1,5 kg.
+Quel est l'organisme connu comme l'arbre le plus haut ?|Un séquoia à feuilles d'if|Un baobab|Un eucalyptus régnant|Un sapin de Douglas|3|Un arbre de Californie dépasse 115 mètres.
+Quelle roche vient du refroidissement de la lave ?|Le basalte|Le calcaire|Le marbre|Le grès|2|Le calcaire est une roche sédimentaire.
+Avec quoi respirent les poissons ?|Des branchies|Des poumons|La peau seule|Des nageoires|1|Elles captent l'oxygène dissous dans l'eau.
+Quel animal, minuscule, survit dans le vide spatial ?|Le tardigrade|La puce d'eau|L'acarien|Le rotifère de mare|3|Des tardigrades y ont été exposés en 2007.
+Comment appelle-t-on un animal qui mange de tout ?|Omnivore|Herbivore|Carnivore|Insectivore|1|Comme l'ours ou le sanglier.
+Quel animal dort la tête en bas ?|La chauve-souris|Le hibou|L'écureuil|Le loir|1|Ses tendons se verrouillent sans effort.`],
+cor:['Corps humain','🫀','#be123c',`Quel est le plus grand organe du corps humain ?|La peau|Le foie|Le poumon|L'intestin|2|Près de 2 m² chez un adulte.
+Combien de dents a en général un adulte, sagesse comprise ?|32|28|30|36|1|Les enfants en ont 20.
+Quel organe pompe le sang ?|Le cœur|Le foie|Le rein|Le cerveau|1|Environ 100 000 battements par jour.
+Quel est l'os le plus long du corps ?|Le fémur|Le tibia|L'humérus|Le radius|1|Il est dans la cuisse.
+Où se trouve le plus petit os du corps ?|Dans l'oreille|Dans la main|Dans le pied|Dans le nez|2|C'est l'étrier, environ 3 mm.
+Combien d'os a environ un adulte ?|206|106|306|156|2|Un bébé en a davantage : certains se soudent.
+Quel organe filtre le sang pour produire l'urine ?|Le rein|Le foie|La rate|Le pancréas|1|Nous en avons deux.
+Quelle vitamine la peau fabrique-t-elle au soleil ?|La vitamine D|La vitamine C|La vitamine B12|La vitamine K|1|Elle aide à fixer le calcium.
+Quel organe produit l'insuline ?|Le pancréas|Le foie|L'estomac|La thyroïde|2|Elle fait baisser le sucre dans le sang.
+Quelles cellules transportent l'oxygène ?|Les globules rouges|Les globules blancs|Les plaquettes|Les neurones|1|Grâce à l'hémoglobine.
+Quel sens est lié à la rétine ?|La vue|L'ouïe|L'odorat|Le toucher|1|Elle tapisse le fond de l'œil.
+Combien de chromosomes a une cellule humaine ordinaire ?|46|23|48|44|2|23 paires.
+Quel est le groupe sanguin dit donneur universel pour les globules rouges ?|O négatif|AB positif|A positif|B négatif|3|AB positif est receveur universel.
+Comment s'appelle le muscle principal de la respiration ?|Le diaphragme|Le biceps|Le psoas|Le trapèze|2|Son spasme donne le hoquet.
+Combien de côtes a en général un être humain ?|24|12|20|26|2|Douze paires.
+Quelle partie du cerveau gère surtout l'équilibre ?|Le cervelet|L'hippocampe|Le lobe occipital|L'hypothalamus|3|Il est à l'arrière, sous le cerveau.
+Quelle est la température normale moyenne du corps ?|Environ 37 °C|Environ 35 °C|Environ 39 °C|Environ 33 °C|1|Elle varie un peu dans la journée.
+Que fabrique la moelle osseuse ?|Les cellules du sang|La bile|La salive|Les hormones du stress|2|À ne pas confondre avec la moelle épinière.
+Où est produite la bile ?|Dans le foie|Dans l'estomac|Dans la vésicule|Dans le pancréas|3|La vésicule ne fait que la stocker.
+Quel numéro d'urgence fonctionne dans toute l'Union européenne ?|Le 112|Le 15|Le 911|Le 999|1|En France, le 15 est le Samu et le 114 est accessible par SMS.
+Quelle est la partie colorée de l'œil ?|L'iris|La pupille|La cornée|Le cristallin|1|La pupille est le trou au milieu.
+Quel os protège le cerveau ?|Le crâne|Le sternum|Le bassin|L'atlas|1|Il est fait de plusieurs os soudés.
+Quel tissu relie un muscle à un os ?|Le tendon|Le ligament|Le cartilage|Le nerf|2|Le ligament relie un os à un autre os.
+Quel nutriment sert surtout à construire les muscles ?|Les protéines|Les lipides|Les glucides|Les fibres|1|On en trouve dans les œufs, le poisson ou les lentilles.
+Quel est le nom savant de la rotule ?|La patella|La clavicule|La fibula|Le talus|3|La fibula est l'ancien péroné.
+Combien de litres de sang a environ un adulte ?|5 litres|2 litres|10 litres|15 litres|2|Cela dépend surtout du poids.
+Quelle articulation relie le bras à l'avant-bras ?|Le coude|L'épaule|Le poignet|Le genou|1|Il plie et permet de tourner la main.`],
+fra:['Langue française','✒️','#7c3aed',`Quel est le pluriel de « cheval » ?|Chevaux|Chevals|Chevales|Chevaus|1|Mais on dit des bals et des festivals.
+Quel est le contraire de « éphémère » ?|Durable|Léger|Rapide|Fragile|1|Éphémère veut dire : qui dure très peu.
+Que veut dire « avoir le cafard » ?|Être triste|Avoir faim|Être sale|Avoir peur|1|Le poète Baudelaire a popularisé l'image.
+Lequel est bien écrit ?|Accueil|Acceuil|Accueuil|Acueil|1|Le u vient avant le e, comme dans cercueil.
+Quel mot est bien écrit ?|Langage|Language|Langaje|Langague|1|« Language », c'est de l'anglais.
+Quel est le féminin de « bouc » ?|Chèvre|Brebis|Biche|Bouquetine|1|La brebis va avec le bélier.
+Que signifie « poser un lapin » ?|Ne pas venir à un rendez-vous|Faire un cadeau|Raconter un mensonge|Partir en vacances|1|À ne pas faire à un ami.
+Qui a écrit Les Misérables ?|Victor Hugo|Émile Zola|Gustave Flaubert|Honoré de Balzac|1|Publié en 1862.
+Qui a écrit Le Petit Prince ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Albert Camus|1|Il était aussi aviateur.
+Qui a écrit Vingt mille lieues sous les mers ?|Jules Verne|Alexandre Dumas|Victor Hugo|Jack London|1|Le capitaine Nemo y commande le Nautilus.
+Quel est le vrai pluriel de « œil » ?|Yeux|Œils|Yeuxs|Œilles|1|On dit pourtant des œils-de-bœuf.
+Combien de lettres compte l'alphabet français ?|26|24|25|28|1|Six voyelles et vingt consonnes.
+Que veut dire « perspicace » ?|Qui comprend vite et finement|Qui parle beaucoup|Qui se fâche vite|Qui oublie souvent|2|Du latin : qui voit à travers.
+Que veut dire « procrastiner » ?|Remettre au lendemain|Exagérer|Travailler vite|Se vanter|1|Du latin cras, « demain ».
+Quelle figure de style dit moins pour faire entendre plus ?|La litote|L'hyperbole|La métaphore|L'oxymore|2|« Ce n'est pas mauvais » pour « c'est très bon ».
+« Un silence assourdissant » est un exemple de quoi ?|Un oxymore|Une litote|Un pléonasme|Une anaphore|2|Deux mots opposés mis côte à côte.
+« Monter en haut » est un exemple de quoi ?|Un pléonasme|Un oxymore|Un euphémisme|Une métaphore|2|Le même sens est répété.
+Quel mot vient de l'arabe ?|Alcôve|Fenêtre|Château|Jardin|2|De al-qubba, la coupole.
+De quelle langue vient le mot « kiosque », passé par le turc ?|Le persan|Le grec|Le russe|Le basque|3|Il désignait un pavillon de jardin.
+De quelle langue vient le mot « robot » ?|Le tchèque|L'anglais|Le latin|L'allemand|3|D'une pièce de Karel Čapek, en 1920.
+Que désigne un « autodafé » à l'origine ?|Une cérémonie de l'Inquisition|Une course à cheval|Un repas de fête|Une danse|3|Aujourd'hui, on parle surtout de livres brûlés.
+Quel verbe est au subjonctif : « il faut que je… » ?|sois|suis|serai|étais|1|Le subjonctif suit « il faut que ».
+Comment écrit-on 80 en lettres ?|Quatre-vingts|Quatre-vingt|Quatres-vingts|Quatre-vingt-s|2|Le s disparaît dans quatre-vingt-un.
+Quel accent porte le premier e de « événement » ?|Aigu|Grave|Circonflexe|Aucun|1|Le deuxième peut s'écrire é ou è.
+Que veut dire « il pleut des cordes » ?|Il pleut très fort|Il fait gris|Il neige|Il pleut un peu|1|Les Anglais parlent de chats et de chiens.
+Quel est le nom d'un mot qui se lit dans les deux sens ?|Un palindrome|Un homonyme|Un synonyme|Un acronyme|2|Comme « kayak » ou « radar ».
+Quel auteur a créé Arsène Lupin ?|Maurice Leblanc|Gaston Leroux|Georges Simenon|Eugène Sue|3|Le gentleman cambrioleur est né en 1905.
+Qui a écrit les fables « Le Corbeau et le Renard » ?|Jean de La Fontaine|Molière|Charles Perrault|Voltaire|1|Il s'est souvent inspiré d'Ésope.
+Qui a écrit L'Étranger ?|Albert Camus|Jean-Paul Sartre|André Gide|Boris Vian|2|Il a reçu le prix Nobel en 1957.
+Que veut dire le mot « candide » ?|Naïf et sincère|Rusé|Généreux|Bavard|2|C'est aussi un conte de Voltaire.`],
+spo:['Sport','⚽','#0f766e',`Combien de joueurs a une équipe de basket sur le terrain ?|Cinq|Six|Sept|Onze|1|Sept, c'est au handball.
+Tous les combien d'années ont lieu les Jeux olympiques d'été ?|Quatre ans|Deux ans|Trois ans|Cinq ans|1|L'année 2020 a été décalée à 2021.
+Combien d'anneaux compte le symbole olympique ?|Cinq|Quatre|Six|Sept|1|Pour les cinq parties du monde.
+Quelle distance fait un marathon ?|42,195 km|40 km|45 km|21,1 km|1|21,1 km, c'est le semi-marathon.
+Dans quel sport marque-t-on un essai ?|Le rugby|Le football|Le hockey|Le volley|1|Il vaut 5 points à XV.
+Quel pays a gagné la Coupe du monde de football en 1998 ?|La France|Le Brésil|L'Italie|L'Allemagne|1|3 à 0 contre le Brésil, au Stade de France.
+Quel pays a gagné la Coupe du monde de football en 2022 ?|L'Argentine|La France|La Croatie|Le Brésil|1|Aux tirs au but, contre la France.
+Quel pays a gagné le plus de Coupes du monde masculines avant 2026 ?|Le Brésil|L'Allemagne|L'Italie|L'Argentine|2|Cinq titres, le dernier en 2002.
+Quelle ville a accueilli les Jeux d'été de 2024 ?|Paris|Los Angeles|Tokyo|Londres|1|Pour la troisième fois, après 1900 et 1924.
+Combien dure un match de football, sans les arrêts de jeu ?|90 minutes|80 minutes|60 minutes|100 minutes|1|Le rugby à XV dure 80 minutes.
+Dans quel sport parle-t-on de grand chelem, avec Roland-Garros ?|Le tennis|Le golf|Le judo|L'escrime|1|Avec Melbourne, Wimbledon et New York.
+Sur quelle surface joue-t-on à Roland-Garros ?|La terre battue|Le gazon|Le dur|La moquette|1|Le gazon, c'est Wimbledon.
+Quel maillot porte le premier du Tour de France ?|Le maillot jaune|Le maillot vert|Le maillot à pois|Le maillot blanc|1|Le vert récompense le classement par points.
+Quelle ceinture est la plus haute avant les grades rouges au judo ?|Noire|Marron|Bleue|Orange|1|Le judo a été créé au Japon par Jigoro Kano.
+Combien de points vaut un panier marqué derrière l'arc au basket ?|Trois|Deux|Un|Quatre|1|Un lancer franc vaut un point.
+Quel boxeur se faisait appeler The Greatest ?|Mohamed Ali|Mike Tyson|George Foreman|Joe Frazier|1|Il a battu Foreman à Kinshasa en 1974.
+Quel sprinteur a couru le 100 m en 9 s 58 ?|Usain Bolt|Carl Lewis|Tyson Gay|Yohan Blake|2|À Berlin, en 2009.
+Quel sport utilise un volant ?|Le badminton|Le squash|Le padel|Le ping-pong|1|Un vrai volant a 16 plumes.
+Combien de trous compte un parcours de golf complet ?|18|9|12|24|2|On dit birdie pour un coup sous le par.
+Dans quel sport fait-on un ippon ?|Le judo|La lutte|La boxe|Le taekwondo|2|Il arrête le combat.
+Quel pays a inventé le rugby ?|L'Angleterre|La France|La Nouvelle-Zélande|L'Irlande|1|Du nom de la ville de Rugby.
+Comment s'appelle la danse des All Blacks avant un match ?|Le haka|Le hula|Le siva tau|Le sumo|1|Elle vient des Maoris. Le siva tau est samoan.
+Combien d'épreuves compte un décathlon ?|Dix|Sept|Cinq|Douze|1|Les femmes disputent l'heptathlon : sept.
+Dans quel sport court-on dans un vélodrome ?|Le cyclisme|L'athlétisme|Le patinage|L'équitation|1|Les virages sont très inclinés.
+Combien de joueurs a une équipe de rugby à XV ?|15|13|11|7|1|Le nom le dit !
+Quel nageur a gagné 23 médailles d'or olympiques ?|Michael Phelps|Mark Spitz|Ian Thorpe|Ryan Lochte|2|28 médailles au total.
+Où ont eu lieu les premiers Jeux olympiques modernes, en 1896 ?|Athènes|Paris|Londres|Rome|2|Relancés par Pierre de Coubertin.
+Quelle est la durée d'un round de boxe professionnelle masculine ?|3 minutes|2 minutes|5 minutes|4 minutes|3|Avec une minute de repos.
+Combien de sets faut-il gagner en simple messieurs en Grand Chelem ?|Trois|Deux|Quatre|Cinq|2|Au meilleur des cinq sets.
+Quel poids a le disque lancé par les hommes ?|2 kg|1 kg|3 kg|4 kg|3|1 kg pour les femmes.`],
+tec:['Inventions','💡','#a16207',`Que veut dire « www » ?|World Wide Web|World Web Wide|Wide World Web|Web World Wide|1|Inventé au CERN par Tim Berners-Lee.
+Qui a inventé le vaccin contre la rage ?|Louis Pasteur|Alexander Fleming|Robert Koch|Edward Jenner|1|Jenner a créé celui contre la variole.
+Qui a découvert la pénicilline ?|Alexander Fleming|Louis Pasteur|Marie Curie|Joseph Lister|2|En 1928, grâce à une moisissure.
+Qui a construit la tour célèbre de Paris, achevée en 1889 ?|L'entreprise de Gustave Eiffel|Le baron Haussmann|Le Corbusier|Auguste Perret|1|Pour l'Exposition universelle.
+Quels frères ont réussi le premier vol motorisé contrôlé reconnu, en 1903 ?|Les frères Wright|Les frères Montgolfier|Les frères Lumière|Les frères Michelin|1|Le premier vol a duré 12 secondes.
+Quels frères ont fait voler le premier ballon à air chaud habité ?|Les frères Montgolfier|Les frères Wright|Les frères Lumière|Les frères Renault|1|En 1783.
+Quel appareil les frères Lumière ont-ils rendu célèbre ?|Le cinématographe|Le téléphone|Le phonographe|Le télégraphe|1|La première séance payante date de 1895.
+Quelle énergie utilise un panneau photovoltaïque ?|La lumière|Le vent|La chaleur du sol|Les marées|1|Il la transforme en électricité.
+Que mesure un kilowattheure ?|Une énergie|Une puissance|Une tension|Une intensité|2|1 kW pendant une heure.
+Quel était le métier de Gutenberg avant l'imprimerie ?|Orfèvre|Boulanger|Médecin|Marin|3|Il savait couler le métal avec précision.
+Qui a déposé en 1876 un brevet célèbre pour le téléphone ?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse|2|Morse, lui, a donné son nom à un code.
+Combien de bits y a-t-il dans un octet ?|Huit|Quatre|Dix|Seize|1|Un octet peut coder 256 valeurs.
+Que signifie GPS ?|Global Positioning System|General Power Supply|Global Phone Service|Geographic Position Search|2|Il utilise des satellites et des horloges atomiques.
+Quel pays a inventé le papier ?|La Chine|L'Égypte|La Grèce|L'Inde|2|Le papyrus égyptien n'est pas du papier.
+Quelle invention a remplacé les tubes à vide dans les ordinateurs ?|Le transistor|La pile|Le relais|Le condensateur|2|Inventé en 1947 aux laboratoires Bell.
+Qui a imaginé le premier programme pour une machine à calculer, au XIXe siècle ?|Ada Lovelace|Grace Hopper|Alan Turing|Blaise Pascal|2|Pour la machine de Charles Babbage.
+Quel Français a créé une machine à calculer en 1642 ?|Blaise Pascal|René Descartes|Pierre de Fermat|Denis Papin|3|La Pascaline, pour aider son père.
+Quel métal conduit le mieux l'électricité ?|L'argent|Le cuivre|L'or|L'aluminium|3|Le cuivre est juste derrière, et bien moins cher.
+Que transporte une fibre optique ?|De la lumière|Du courant|De l'air|Des ondes sonores|1|D'où sa très grande vitesse.
+Que veut dire « IA » ?|Intelligence artificielle|Interface automatique|Internet avancé|Information analogique|1|Le terme date de 1956.
+Quel est le nom de la station spatiale lancée en 1998 avec plusieurs pays ?|L'ISS|Mir|Skylab|Tiangong|1|Elle fait un tour de Terre en 90 minutes environ.
+Quel engin roule sur Mars depuis 2021 ?|Perseverance|Spirit|Pathfinder|Hubble|2|Il est arrivé avec un petit hélicoptère, Ingenuity.
+Dans quel sens circulent les électrons dans un circuit alimenté par une pile ?|Du moins vers le plus|Du plus vers le moins|Dans les deux sens|Ils ne bougent pas|3|Le sens conventionnel du courant est l'inverse.
+Quelle est la fréquence du courant domestique en France ?|50 Hz|60 Hz|100 Hz|230 Hz|2|60 Hz en Amérique du Nord.
+Quel savant a crié « Eurêka ! » selon la légende ?|Archimède|Galilée|Newton|Pythagore|1|En comprenant la poussée de l'eau.
+Quelle machine simple utilise une bascule sur un point d'appui ?|Le levier|La poulie|La vis|Le treuil|1|Archimède disait pouvoir soulever le monde avec.
+Quel ingénieur a donné son nom au moteur à allumage par compression ?|Rudolf Diesel|Nikolaus Otto|Karl Benz|James Watt|2|Son brevet date de 1892.
+Que faisait surtout la machine de James Watt ?|Elle utilisait la vapeur|Elle brûlait de l'essence|Elle produisait du froid|Elle imprimait|1|L'unité de puissance porte son nom.`],
+cui:['Cuisine','🍲','#c2410c',`Quel légume rend le guacamole vert ?|L'avocat|Le concombre|La courgette|Le poivron|1|En botanique, c'est un fruit.
+De quel pays vient la pizza margherita ?|L'Italie|La Grèce|L'Espagne|La France|1|De Naples, aux couleurs du drapeau.
+Quel ingrédient fait lever le pain ?|La levure|Le sel|L'huile|Le sucre|1|Elle produit du gaz carbonique.
+De quoi est fait le houmous ?|De pois chiches|De lentilles|De fèves|De haricots blancs|1|Avec du tahini, une purée de sésame.
+Quel fruit donne le raisin sec ?|Le raisin|La prune|La figue|L'abricot|1|La prune séchée devient un pruneau.
+Quelle épice est la plus chère au poids ?|Le safran|La vanille|La cardamome|Le poivre|1|Il faut environ 150 fleurs pour un gramme.
+De quoi est fait le couscous ?|De semoule de blé|De riz|De maïs|De pomme de terre|1|Il est classé au patrimoine immatériel de l'Unesco.
+Quel pays est à l'origine du sushi moderne ?|Le Japon|La Chine|La Thaïlande|La Corée|1|Le mot désigne le riz vinaigré.
+De quel fruit vient l'huile d'olive ?|De l'olive|De l'argan|Du colza|De la noix|1|On la presse à froid pour la vierge extra.
+Avec quoi fait-on du chocolat ?|Des fèves de cacao|Des grains de café|Des noisettes|De la caroube|1|Elles sont fermentées, séchées, puis torréfiées.
+Quel est l'ingrédient principal du caramel ?|Le sucre|Le beurre|La farine|Le lait|1|Il brunit au-delà de 160 °C environ.
+Quel pays produit le plus de café ?|Le Brésil|La Colombie|Le Vietnam|L'Éthiopie|2|L'Éthiopie est le berceau de l'arabica.
+Quel pays boit du thé à la menthe comme signe d'accueil ?|Le Maroc|La Norvège|Le Mexique|L'Islande|1|Comme ses voisins du Maghreb.
+Quel aliment ne se périme presque jamais ?|Le miel|Le lait|Le pain|Le yaourt|1|Trop peu d'eau pour les microbes. Interdit avant un an.
+De quelle plante vient la vanille ?|D'une orchidée|D'un palmier|D'un acacia|D'un lys|3|Sa gousse est le fruit.
+Que signifie « al dente » ?|Ferme sous la dent|Très cuit|Sans sel|Avec du fromage|1|Pour les pâtes, surtout.
+Quel fruit est surnommé la pomme d'amour dans le sud ?|La tomate|La grenade|Le coing|La cerise|2|Elle vient d'Amérique.
+Quel légume vient des Andes et a nourri l'Europe ?|La pomme de terre|La carotte|Le navet|Le chou|2|Parmentier l'a rendue populaire en France.
+Quel plat niçois mélange aubergines, courgettes et tomates ?|La ratatouille|La bouillabaisse|Le cassoulet|La tapenade|1|La bouillabaisse est une soupe de poissons.
+Qu'est-ce que le tofu ?|Du lait de soja caillé|Un fromage de chèvre|Un champignon|Une pâte de riz|2|On le presse comme un fromage.
+Quelle est la base d'une sauce béchamel ?|Beurre, farine et lait|Œuf, huile et moutarde|Tomate et oignon|Crème et citron|2|Œuf et huile, c'est la mayonnaise.
+Quel sel marin récolte-t-on à la surface des marais ?|La fleur de sel|Le gros sel gris|Le sel gemme|Le sel fumé|2|Le sel gemme vient de mines.
+Quel plat marocain mijote sous un couvercle conique ?|Le tajine|Le wok|Le paellero|Le tandoor|1|Le couvercle fait retomber la vapeur.
+Quelle réaction donne sa couleur et son goût à une viande grillée ?|La réaction de Maillard|L'osmose|La fermentation|La sublimation|3|Entre sucres et protéines, vers 140 °C.
+Quel fruit contient des graines à l'extérieur ?|La fraise|La framboise|Le kiwi|La mûre|2|Ces grains, les akènes, sont les vrais fruits.
+Quelle céréale sert à faire la polenta ?|Le maïs|Le blé|L'orge|Le seigle|2|Un plat du nord de l'Italie.
+Quel fromage italien met-on dans un tiramisu ?|Le mascarpone|La mozzarella|Le parmesan|La ricotta salée|2|Le nom veut dire « remonte-moi ».`],
+isl:['Islam','🕌','#047857',`Combien de prières obligatoires y a-t-il chaque jour ?|Cinq|Trois|Quatre|Six|1|Rapporté par al-Boukhari et Mouslim, dans le récit du voyage nocturne.
+Quelle est la première sourate du Coran ?|Al-Fatiha|Al-Baqara|Al-Ikhlas|An-Nas|1|L'Ouverture, sept versets.
+Combien de sourates compte le Coran ?|114|99|120|110|1|De al-Fatiha à an-Nas.
+Quelle est la sourate la plus longue ?|Al-Baqara|Al-Imran|An-Nisa|Al-Araf|1|286 versets.
+Quelle est la sourate la plus courte ?|Al-Kawthar|Al-Ikhlas|Al-Asr|An-Nasr|2|Trois versets très courts, sourate 108.
+Pendant quel mois jeûne-t-on ?|Ramadan|Chaabane|Mouharram|Rajab|1|Coran 2:185.
+Vers quel lieu se tourne-t-on pour prier ?|La Kaaba|Le mont Arafat|Médine|Jérusalem|1|Coran 2:144.
+Quel est le nom de l'aumône obligatoire ?|La zakat|La sadaqa|Le waqf|La kaffara|1|La sadaqa est l'aumône libre. Coran 9:60 cite ses bénéficiaires.
+Quel prophète a construit l'arche ?|Nouh|Ibrahim|Moussa|Younous|1|Coran 11:37.
+Quel prophète a été avalé par un grand poisson ?|Younous|Youssouf|Ayyoub|Zakariyya|1|Coran 37:142.
+Quel prophète a été jeté dans un puits par ses frères ?|Youssouf|Yaqoub|Ismaïl|Daoud|1|Coran 12:15.
+Quel prophète a parlé avec une fourmi dans le Coran ?|Soulayman|Daoud|Idris|Hud|2|Il entend une fourmi avertir les autres. Coran 27:18-19.
+Devant quel prophète la mer s'est-elle ouverte ?|Moussa|Nouh|Issa|Salih|1|Coran 26:63.
+Quelle nuit vaut mieux que mille mois ?|Laylat al-Qadr|La nuit du voyage|La veille de l'Aïd|La nuit de Mouharram|1|Coran 97:3.
+Dans quelle ville le Prophète ﷺ a-t-il émigré ?|Médine|Taïf|Damas|Jérusalem|1|C'est l'hégire, en 622, début du calendrier musulman.
+Quel compagnon a accompagné le Prophète ﷺ dans la grotte pendant l'hégire ?|Abou Bakr|Omar|Ali|Bilal|1|Coran 9:40 évoque « son compagnon ».
+Qui est connu comme le premier muezzin ?|Bilal ibn Rabah|Zayd ibn Haritha|Anas ibn Malik|Salman al-Farisi|1|Al-Boukhari rapporte qu'on lui a demandé d'appeler à la prière.
+Quelle femme porte son nom en titre d'une sourate ?|Maryam|Khadija|Assia|Aïcha|2|Sourate 19.
+Quelle sourate ne commence pas par la basmala ?|At-Tawba|Al-Anfal|Yunus|Al-Hijr|2|Sourate 9.
+Dans quelle sourate se trouve Ayat al-Koursi ?|Al-Baqara|Al-Imran|Al-Mulk|Yasin|2|Verset 255.
+Quel est le montant de la zakat sur l'épargne qui atteint le seuil ?|2,5 %|5 %|10 %|1 %|2|Un quarantième, après une année lunaire. Les cas particuliers se posent à un savant.
+Qu'est-ce qu'Ibrahim et Ismaïl ont élevé ensemble ?|Les assises de la Maison|Une arche|Un trône|Un puits|2|Coran 2:127.
+Quel prophète avait un bâton changé en serpent ?|Moussa|Haroun|Daoud|Ilyas|1|Coran 20:20.
+Combien de versets a la sourate al-Ikhlas ?|Quatre|Trois|Cinq|Six|2|Sourate 112.
+Quel oiseau informe Soulayman du royaume de Saba ?|La huppe|Le corbeau|Le faucon|La colombe|3|Coran 27:20-22.
+Quel animal est cité dans le nom de la deuxième sourate ?|La vache|L'abeille|L'araignée|L'éléphant|1|Les trois autres donnent aussi leur nom à des sourates : 16, 29 et 105.
+Quel métal donne son nom à la sourate 57 ?|Le fer|L'or|Le cuivre|L'argent|3|Al-Hadid.
+Qui a rassemblé le Coran en un seul recueil à la demande d'Abou Bakr ?|Zayd ibn Thabit|Abou Hourayra|Ibn Abbas|Mouadh ibn Jabal|3|Rapporté par al-Boukhari.
+Combien d'années a duré la révélation du Coran, environ ?|23 ans|10 ans|33 ans|40 ans|2|À La Mecque puis à Médine.
+Quelle parole dit-on avant de manger ?|Bismillah|Alhamdulillah|Astaghfirullah|Inna lillah|1|Rapporté par al-Boukhari et Mouslim. Alhamdulillah vient après.`]};
+const QB=[];for(const t in QBK)QBK[t][3].split('\n').forEach((l,i)=>{const p=l.split('|');QB.push({k:t+i,t,q:p[0],b:p[1],f:p.slice(2,5),n:+p[5],e:p[6]})});
+const IMW=[['Animaux','🐾','Un animal',`Éléphant:trompe,gros,savane,mémoire,défenses,gris
+Pingouin:froid,glace,noir et blanc,marche,poisson,œuf
+Requin:dents,aileron,océan,peur,nage,film
+Abeille:miel,ruche,pique,fleur,rayures,reine
+Girafe:cou,taches,haute,savane,feuilles,langue
+Hérisson:piquants,boule,jardin,nuit,petit,automne
+Chameau:désert,bosse,caravane,soif,sable,lent
+Hibou:nuit,yeux,plumes,arbre,sagesse,silence
+Tortue:carapace,lente,vieille,salade,mer,œufs
+Dauphin:intelligent,saut,mer,gentil,sonar,gris
+Coq:matin,cri,ferme,plumes,crête,réveil
+Escargot:coquille,pluie,lent,salade,bave,jardin`],
+['Nourriture','🍽️','Quelque chose à manger ou à boire',`Pizza:four,ronde,fromage,Italie,parts,livraison
+Couscous:semoule,vendredi,légumes,famille,bouillon,partage
+Glace:été,froid,cornet,fond,boules,dessert
+Miel:abeille,doré,sucré,collant,pot,gorge
+Crêpe:poêle,retourner,sucre,Bretagne,fine,goûter
+Popcorn:cinéma,maïs,saute,salé,bruit,seau
+Citron:acide,jaune,jus,grimace,vitamine,peau
+Datte:palmier,sucrée,noyau,ramadan,brune,désert
+Café:matin,noir,réveil,tasse,pause,amer
+Œuf:coquille,poule,jaune,casser,dur,boîte
+Frites:doigts,huile,sel,dorées,cornet,patate
+Pastèque:été,rouge,pépins,eau,lourde,verte`],
+['Métiers','👷','Un métier',`Pompier:feu,échelle,rouge,sirène,courage,casque
+Boulanger:pain,nuit,four,farine,croissant,tôt
+Dentiste:bouche,fauteuil,peur,fraise,blanc,masque
+Pilote:avion,ciel,uniforme,voyage,commandes,nuages
+Plombier:eau,fuite,tuyau,clé,évier,urgence
+Coiffeur:ciseaux,miroir,cheveux,fauteuil,brosse,discussion
+Professeur:classe,tableau,notes,élèves,vacances,patience
+Pêcheur:mer,filet,bateau,patience,matin,poisson
+Électricien:câble,courant,prise,danger,tableau,tournevis
+Architecte:plan,maison,crayon,maquette,dessin,mesure
+Facteur:lettres,vélo,matin,boîte,jaune,tournée
+Astronaute:espace,fusée,casque,flotter,étoiles,entraînement`],
+['Lieux','📍','Un lieu',`Plage:sable,été,serviette,vagues,soleil,parasol
+Aéroport:valise,attente,passeport,départ,portes,retard
+Hôpital:couloir,blanc,lit,visite,urgence,silence
+Bibliothèque:livres,silence,étagères,carte,lire,table
+Marché:fruits,crier,matin,panier,prix,foule
+Cinéma:écran,noir,popcorn,billet,sièges,film
+Phare:mer,lumière,haut,bateau,escalier,nuit
+Gare:quai,horloge,billet,départ,foule,voie
+Chantier:casque,grue,bruit,béton,poussière,plan
+Forêt:arbres,ombre,champignon,sentier,oiseaux,feuilles
+Désert:sable,soif,chaleur,vide,dune,étoiles
+École:cour,cloche,cahier,cantine,enfants,cartable`],
+['Objets','🔑','Un objet',`Parapluie:pluie,ouvrir,oublier,vent,manche,noir
+Clé:porte,perdre,métal,poche,serrure,trousseau
+Montre:heure,poignet,aiguilles,cadeau,retard,bracelet
+Miroir:reflet,salle de bain,visage,casser,verre,matin
+Échelle:monter,barreaux,haut,peinture,tomber,toit
+Valise:voyage,roulettes,lourde,vêtements,fermer,aéroport
+Lampe:lumière,nuit,ampoule,bureau,interrupteur,chevet
+Marteau:clou,frapper,doigt,bricoler,bruit,manche
+Lunettes:yeux,verres,nez,lire,casser,étui
+Réveil:matin,sonnerie,tôt,détester,chevet,bouton
+Bougie:flamme,cire,anniversaire,souffler,parfum,fondre
+Télécommande:canapé,boutons,piles,perdue,télé,volume`],
+['Maison','🏠','Quelque chose dans la maison',`Canapé:salon,sieste,coussins,film,mou,famille
+Réfrigérateur:froid,cuisine,aimants,lait,bruit,porte
+Douche:eau,savon,chanter,matin,vapeur,serviette
+Escalier:marches,monter,essoufflé,rampe,étage,tomber
+Aspirateur:bruit,poussière,tapis,câble,ménage,sac
+Machine à laver:linge,tourner,chaussettes,lessive,essorage,hublot
+Fenêtre:vitre,air,rideau,vue,ouvrir,volet
+Four:chaud,gâteau,minuterie,plaque,porte,cuisine
+Balcon:plantes,air,voisins,étage,barrière,été
+Lit:dormir,draps,oreiller,matin,sauter,chambre
+Tapis:sol,poussière,motifs,rouler,doux,salon
+Poubelle:sac,odeur,sortir,trier,couvercle,soir`],
+['Transports','🚀','Un moyen de se déplacer',`Vélo:pédales,casque,équilibre,roues,chaîne,piste
+Métro:souterrain,foule,station,ticket,rapide,portes
+Fusée:espace,feu,compte à rebours,étoiles,bruit,énorme
+Bateau:mer,voile,port,mal de mer,capitaine,vagues
+Trottinette:trottoir,deux roues,guidon,rapide,électrique,ville
+Avion:ailes,nuages,hublot,siège,décoller,bruit
+Tracteur:ferme,lent,champ,grosses roues,boue,moteur
+Montgolfière:air chaud,panier,lent,ciel,colorée,vent
+Ambulance:sirène,vite,hôpital,blanc,urgence,brancard
+Train:rails,gare,fenêtre,paysage,wagon,contrôleur
+Sous-marin:profond,silence,périscope,océan,métal,équipage
+Hélicoptère:pales,bruit,sauvetage,vertical,ciel,vent`],
+['Sport et loisirs','⚽','Un sport ou un loisir',`Football:ballon,but,onze,pelouse,arbitre,maillot
+Natation:eau,bonnet,longueurs,lunettes,piscine,souffle
+Échecs:roi,silence,réfléchir,plateau,cavalier,mat
+Boxe:gants,ring,round,coup,corde,cloche
+Pêche:canne,patience,rivière,ver,matin,silence
+Jardinage:terre,graines,arroser,gants,plantes,printemps
+Randonnée:sac,montagne,chaussures,carte,marcher,vue
+Peinture:couleurs,pinceau,toile,tache,musée,main
+Lecture:pages,histoire,silence,lit,marque-page,soir
+Ski:neige,froid,descente,bâtons,montagne,tomber
+Puzzle:pièces,patience,image,table,bords,boîte
+Cerf-volant:vent,fil,plage,ciel,couleurs,courir`],
+['Nature et météo','🌦️','Quelque chose dans la nature',`Volcan:lave,montagne,chaud,explosion,cendres,danger
+Arc-en-ciel:couleurs,pluie,soleil,ciel,sept,rare
+Neige:blanc,froid,bonhomme,hiver,silence,flocons
+Orage:éclair,bruit,peur,pluie,nuages,électricité
+Lune:nuit,ronde,marée,croissant,ciel,lumière
+Cascade:eau,bruit,rocher,tomber,fraîche,montagne
+Tornade:vent,tourner,danger,poussière,toit,rapide
+Étoile:nuit,brille,loin,vœu,ciel,filante
+Île:mer,palmier,seul,bateau,trésor,plage
+Grotte:sombre,humide,chauve-souris,écho,lampe,rocher
+Brouillard:gris,route,lentement,matin,cacher,humide
+Cactus:piquants,désert,vert,pot,soif,fleur`],
+['École et bureau','✏️','Quelque chose à l\'école ou au bureau',`Ordinateur:clavier,écran,souris,travail,mot de passe,lent
+Agrafeuse:papier,métal,bureau,doigt,clic,coincée
+Tableau:craie,écrire,classe,effacer,noir,prof
+Ciseaux:couper,papier,deux,pointe,pouce,tissu
+Imprimante:papier,encre,bourrage,bruit,couleurs,copie
+Cahier:pages,lignes,écrire,spirale,devoirs,cartable
+Gomme:effacer,crayon,miettes,erreur,blanche,trousse
+Réunion:table,longue,café,parler,invitation,somnoler
+Règle:droite,centimètres,trait,plastique,mesurer,casser
+Calculatrice:chiffres,maths,boutons,triche,écran,pile
+Récréation:cour,crier,cloche,ballon,goûter,amis
+Badge:porte,photo,cou,oublier,entrée,bip`]].map(c=>({n:c[0],e:c[1],i:c[2],w:c[3].split('\n').map(l=>{const p=l.split(':');return[p[0],p[1].split(',')]})}));
+const IMQ=[['Combien d\'heures dors-tu par nuit ?','Combien de cafés ou de thés bois-tu par semaine ?','6,7,7,8,8,9','3,5,7,10,12,14'],['À quel âge a-t-on son meilleur moment de vie ?','À quel âge faut-il avoir son premier téléphone ?','25,30,28,35,40,20','12,13,14,11,15,16'],['Combien de minutes mets-tu à te préparer le matin ?','Combien de minutes peux-tu attendre un ami en retard ?','15,20,30,25,45,40','15,10,20,30,25,60'],['Quel animal aimerais-tu être une journée ?','Quel animal te fait le plus peur ?','aigle,chat,dauphin,lion,cheval','araignée,serpent,requin,rat,guêpe'],['Quel plat pourrais-tu manger tous les jours ?','Quel plat prépares-tu le mieux ?','pizza,pâtes,riz,poulet,soupe','omelette,pâtes,gâteau,crêpes,salade'],['Quel pays rêves-tu de visiter ?','Quel pays a la meilleure cuisine ?','Japon,Islande,Pérou,Canada,Maroc','Italie,Liban,Japon,Maroc,Inde'],['Que ferais-tu en premier avec une journée libre ?','Que fais-tu quand tu t\'ennuies ?','dormir,marcher,voir des amis,cuisiner,partir','téléphone,manger,musique,dormir,ranger'],['Quel objet sauverais-tu si ta maison prenait l\'eau ?','Quel objet perds-tu le plus souvent ?','photos,ordinateur,téléphone,papiers,montre','clés,chaussettes,lunettes,télécommande,stylo'],['Quelle est la meilleure excuse pour un retard ?','Quelle est la meilleure excuse pour quitter une fête ?','bouchons,réveil,train,clés,pluie','fatigue,enfants,travail,mal de tête,dernier métro'],['Sur 10, quelle note donnes-tu à l\'hiver ?','Sur 10, à quel point aimes-tu les films tristes ?','3,4,6,5,7','5,2,6,4,8'],['Quel métier faisait rêver l\'enfant que tu étais ?','Quel métier est le plus difficile ?','pilote,vétérinaire,pompier,astronaute,chanteur','chirurgien,maçon,infirmier,agriculteur,parent'],['Quel bruit te calme ?','Quel bruit t\'énerve ?','pluie,vagues,oiseaux,feu,silence','perceuse,réveil,moustique,klaxon,mastication'],['Combien de personnes faut-il pour une bonne soirée ?','Combien de vrais amis peut-on avoir ?','6,8,10,5,4','3,5,4,2,8'],['Quel super-pouvoir choisirais-tu ?','Quel super-pouvoir serait le plus inutile ?','voler,invisible,téléportation,arrêter le temps,guérir','parler aux plantes,briller,sentir le sel,changer de chaussettes,être collant'],['Qu\'emportes-tu toujours en voyage ?','Que mets-tu toujours dans ton sac ?','chargeur,livre,oreiller,médicaments,écouteurs','clés,mouchoirs,bouteille,téléphone,stylo'],['Quel est ton moment préféré de la journée ?','Quel est le pire moment pour recevoir un appel ?','matin,soir,coucher du soleil,midi,nuit','nuit,repas,sieste,réunion,douche'],['Que trouve-t-on toujours au fond d\'un tiroir ?','Que trouve-t-on toujours sous un canapé ?','piles,ficelle,vieux tickets,clés,stylos','poussière,jouet,pièces,télécommande,miettes'],['Combien coûterait un bon repas au restaurant ?','Combien mettrais-tu pour un cadeau d\'ami ?','20,25,30,40,35','30,20,50,25,40'],['Quelle couleur mettrais-tu dans ton salon ?','Quelle couleur ne porterais-tu jamais ?','blanc,vert,beige,bleu,terracotta','orange,rose fluo,jaune,violet,marron'],['Quel son fait ta voiture idéale ?','Quel son fait ton ventre quand tu as faim ?','ronron,rien,vroum,souffle,sifflement','grrr,glouglou,ours,tonnerre,gargouillis'],['Quelle chose apprendrais-tu si tu avais un an ?','Quelle chose as-tu abandonnée trop vite ?','piano,langue,menuiserie,voile,cuisine','guitare,sport,régime,dessin,journal'],['Que dirais-tu à toi-même à 10 ans ?','Que dirais-tu à ton patron un jour de courage ?','courage,joue plus,travaille,écoute tes parents,souris','merci,augmentation,repos,non,bonne chance'],['Quel est le pire cadeau possible ?','Quel est le cadeau le plus facile à trouver ?','chaussettes,balance,rien,plante morte,cravate','chocolat,livre,bougie,fleurs,carte'],['Combien de kilomètres peux-tu marcher sans râler ?','Combien d\'étages montes-tu avant de t\'essouffler ?','5,8,10,3,12','4,3,6,5,2']];
+const IML=[['Hôpital','🏥','chirurgien,infirmière,patient,visiteur,ambulancier,agent d\'accueil'],['Avion en vol','✈️','pilote,hôtesse,passager malade,enfant bruyant,passager endormi,touriste'],['Chantier','🏗️','grutier,chef de chantier,électricien,architecte,livreur,maçon'],['Restaurant','🍽️','cuisinier,serveur,client pressé,critique,plongeur,patron'],['École','🏫','professeur,élève,directeur,cantinier,parent,surveillant'],['Plage','🏖️','maître-nageur,vendeur de glaces,surfeur,enfant,touriste,pêcheur'],['Bateau de croisière','🛳️','capitaine,mécanicien,cuisinier,passager,animateur,mousse'],['Station de ski','⛷️','moniteur,débutant,pisteur,loueur de skis,skieur pro,cuisinier'],['Marché','🧺','maraîcher,poissonnier,client,voleur de cerises,placier,touriste'],['Station spatiale','🛰️','commandante,scientifique,mécanicien,touriste riche,médecin,robot'],['Théâtre','🎭','acteur,metteur en scène,souffleur,spectateur,costumière,ouvreur'],['Cirque','🎪','acrobate,clown,dresseur,jongleur,spectateur,monteur'],['Garage','🔧','mécanicien,client,apprenti,dépanneur,carrossier,patron'],['Bibliothèque','📚','bibliothécaire,étudiant,lecteur endormi,enfant,écrivain,agent d\'entretien'],['Zoo','🦒','soigneur,vétérinaire,visiteur,photographe,vendeur de popcorn,enfant perdu'],['Gare','🚉','conducteur,contrôleur,voyageur en retard,vendeur de journaux,musicien,agent'],['Hôtel','🏨','réceptionniste,client,femme de chambre,groom,cuisinier,directeur'],['Désert','🏜️','guide,nomade,touriste perdu,archéologue,chauffeur,photographe'],['Ferme','🚜','fermier,vétérinaire,saisonnier,enfant,livreur,inspecteur'],['Stade','🏟️','joueur,arbitre,supporter,entraîneur,journaliste,vendeur'],['Musée','🖼️','gardien,guide,artiste,visiteur,restauratrice,élève en sortie'],['Phare','🗼','gardien,mécanicien,peintre,marin naufragé,touriste,oiseau blessé'],['Mariage','💍','mariée,marié,photographe,traiteur,oncle bavard,enfant'],['Pharmacie','💊','pharmacien,client enrhumé,livreur,préparatrice,stagiaire,vieille dame'],['Base polaire','🧊','climatologue,cuisinier,mécanicien,pilote,médecin,ours curieux'],['Studio de télé','📺','présentatrice,cadreur,invité,maquilleuse,technicien,public'],['Boulangerie','🥖','boulanger,pâtissière,vendeuse,client matinal,apprenti,livreur'],['Sous-marin','🌊','commandant,radio,cuisinier,mécanicien,plongeur,médecin']].map(l=>[l[0],l[1],l[2].split(',')]);
 const $=s=>document.querySelector(s),cl=(v,a,b)=>v<a?a:v>b?b:v,ri=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mel=L=>{L=L.slice();for(let i=L.length-1;i>0;i--){const j=ri(i+1);[L[i],L[j]]=[L[j],L[i]]}return L};
@@ -270,7 +700,56 @@ if(!x.dl||now()<x.dl)return 0;if(x.ph==='ro'||x.ph==='el')this.nuit(S);else if(x
 ca(S,i){const x=S.x;if(x.ph==='fin'||x.ph==='ro')return'g';if(!x.vi.includes(i))return'm';if(x.ph==='nu'||x.ph==='so')return x.ro[i]==='loup'&&x.ph==='nu'?'l':'';return'g'},voit(S,i,c){const x=S.x;return c==='g'||x.ph==='fin'||c==='l'&&(x.ro[i]==='loup'||!x.vi.includes(i))||c==='m'&&!x.vi.includes(i)},mu(S,i){const x=S.x;return x.ph==='nu'||x.ph==='so'||x.ph!=='fin'&&x.ph!=='ro'&&!x.vi.includes(i)?1:0},
 v(S,i){const x=S.x,r=x.ro[i],vi=x.vi.includes(i),tout=x.ph==='fin'||!vi&&x.ph!=='ro',lo=r==='loup';return{ph:x.ph,n:x.n,me:r,vi:x.vi,ok:x.ph==='ro'?x.ok:[],txt:x.txt||'',me2:lo?Object.keys(x.ro).filter(k=>x.ro[k]==='loup').map(Number):[],lv:lo&&x.ph==='nu'?x.lv:null,vq:r==='voy'?x.vq:null,vu:r==='voy'?x.vu:null,gg:r==='gar'?x.gg:-1,gp:r==='gar'?x.gp:-1,vic:r==='sor'&&vi&&x.ph==='so'?x.vic:-1,pv:r==='sor'?x.pv:0,pm:r==='sor'?x.pm:0,sv:r==='sor'?x.sv:0,sm:r==='sor'?x.sm:-1,mo:['jo','vo','ch'].includes(x.ph)?x.mo:[],ch:x.ph==='ch'?x.ch:-1,tc:x.tc||null,vo:x.ph==='vo'||x.ph==='el'?x.vo:{},el:x.ph==='el'?x.el:null,ro:tout?x.ro:null,g:x.g||'',hs:x.ph==='fin'?x.hs:x.hs.map(h=>h),cp:lgComp(Object.keys(x.ro).length)}}};
 const CH={max:60,ca(S,i){return S.co&&GM[S.g].ca?GM[S.g].ca(S,i):'g'},voit(S,i,c){return S.co&&GM[S.g].voit?GM[S.g].voit(S,i,c):c==='g'},ok(S,i,t){const x=S.x;if(!S.co)return'';if(S.g==='des'&&x.ph==='dessin'&&nz(t).includes(nz(DW[x.m])))return i===x.d?'Ne donne pas le mot':'Écris ta réponse dans la case du jeu';if(S.g==='uc'&&x.ph!=='fin'&&nz(t).includes(nz(GM.uc.mo(x,i))))return'Ne dis pas ton mot secret';return''}};
-const ORD=['ar','lg','ru','mp','des','qz','bac','uc','qui','p4','mo','da','ot','pc'];
+const imDit=(t,w)=>!!w&&(String(t).split(/[\s'’.,!?;:-]+/).map(nz).includes(nz(w))||nz(w).length>4&&nz(t).includes(nz(w))),IMV=['courant','classique','ça dépend','tout le monde connaît','souvenir','simple','utile','agréable','parfois','moderne','ancien','surprenant'],IMD=[0,1,4,6,8],IMT2=2;
+GM.im={n:'L\'Imposteur',d:'Un mot, une question ou un dessin : une personne fait semblant. Aussi seul contre des robots',mi:3,ma:10,rb:1,ot:'Façon de jouer',o:[['m','Le mot'],['q','La question'],['d','Le dessin'],['x','Mélangé']],
+i(S){const PN=mel(['Aubin','Séline','Brann','Oren','Maëlle','Elio','Iris','Lino','Tao','Zélie']);S.J.forEach(j=>{j.s=0;if(j.bot&&/^Robot/.test(j.n))j.n=PN.find(n=>!S.J.some(z=>z.n===n))||j.n});const x={r:0,R:act(S).length>6?3:4,vus:[],du:{}};S.x=x;this.man(S);return x},
+va(x,ph,s){x.ph=ph;x.dl=s?now()+s*1e3:0;x.tq=now()},
+man(S){const x=S.x,A=act(S);x.r++;let mo=S.o==='x'?['m','q','d'][(x.r-1)%3]:S.o||'m';if(mo==='d'&&S.J.some(j=>j.bot&&!j.x))mo='m';const n=A.length,P=mel(A).sort((a,b)=>(x.du[a]||0)-(x.du[b]||0)+(ri(3)-1)*.9);x.U=P.slice(0,n>6?2:1);x.U.forEach(i=>x.du[i]=(x.du[i]||0)+1);Object.assign(x,{mo,pr:[],or:mel(A),k:0,tr:1,ind:[],rep:{},tra:[],vo:{},pv:[],el:-2,tro:[],vi:A,dit:[],bal:null,gs:null,pts:{},fav:{},opt:null});
+if(mo==='q'){let q;do q=ri(IMQ.length);while(x.vus.includes('q'+q)&&x.vus.length<IMQ.length);x.vus.push('q'+q);x.qi=[q,ri(2)];this.va(x,'rep',75);return}
+let c,w,t=0;do{c=mo==='d'?IMD[ri(IMD.length)]:ri(IMW.length);w=ri(IMW[c].w.length)}while(x.vus.includes(c+'.'+w)&&t++<60);x.vus.push(c+'.'+w);x.c=c;x.w=w;this.va(x,'mot',40)},
+mot:x=>x.mo==='q'?'':IMW[x.c].w[x.w][0],
+qu:(x,imp)=>IMQ[x.qi[0]][x.qi[1]?1-imp:imp],
+jeu(S){const x=S.x;x.k=0;this.va(x,x.mo==='d'?'des':'ind',x.mo==='d'?40:50)},
+suiv(S){const x=S.x;x.k++;if(x.k>=x.or.length){x.k=0;x.tr++;if(x.tr>IMT2){this.deb(S);return}}this.va(x,x.ph,x.mo==='d'?40:50)},
+deb(S){const x=S.x;x.pv=[];this.va(x,'deb',90)},
+voter(S){const x=S.x;x.vo={};this.va(x,'vote',40)},
+clore(S){const x=S.x,c={};Object.values(x.vo).forEach(t=>c[t]=(c[t]||0)+1);const m=Math.max(0,...Object.values(c)),L=Object.keys(c).filter(t=>c[t]===m).map(Number);x.cp=c;if(L.length>1&&!x.bal&&Object.keys(c).length){x.bal=L;x.vi=L;x.vo={};this.va(x,'vote',30);return}x.bal=null;x.el=L.length===1?L[0]:-1;if(x.el>=0&&x.U.includes(x.el)){x.tro.push(x.el);Object.keys(x.vo).forEach(k=>{if(x.vo[k]===x.el&&!x.U.includes(+k))x.fav[k]=1})}this.va(x,'rev',7)},
+apres(S){const x=S.x,bon=x.el>=0&&x.U.includes(x.el);if(!bon){this.fin(S,0);return}if(x.tro.length<x.U.length){x.vi=act(S).filter(i=>!x.tro.includes(i));this.voter(S);return}if(x.mo==='q'){this.fin(S,1);return}const W=IMW[x.c].w.map(w=>w[0]),b=this.mot(x);x.opt=mel(mel(W.filter(w=>w!==b)).slice(0,7).concat(b));this.va(x,'dev',25)},
+fin(S,pris){const x=S.x,p=x.pts={},A=act(S);A.forEach(i=>{const u=x.U.includes(i);let v=0;if(pris){if(u)v=x.gs&&x.gs[1]?3:0;else v=(x.gs&&x.gs[1]?1:2)+(x.fav[i]?1:0)}else v=u?(x.tro.includes(i)?1:4):x.fav[i]?1:0;p[i]=v;S.J[i].s+=v});x.g=pris?'c':'u';this.va(x,'res',20)},
+suite(S){const x=S.x;if(x.r>=x.R){this.va(x,'fin',0);return}this.man(S)},
+a(S,i,a){const x=S.x,h=i===0,A=la(S);
+if(a.t==='ok'&&x.ph==='mot'){if(!x.pr.includes(i))x.pr.push(i);if(A.every(k=>S.J[k].bot||x.pr.includes(k)))this.jeu(S);return 1}
+if(a.t==='i'&&x.ph==='ind'&&x.or[x.k]===i){const t=txt(a.v,30);if(!t||x.ind.some(l=>nz(l[1])===nz(t))||!x.U.includes(i)&&imDit(t,this.mot(x)))return 0;x.ind.push([i,t,x.tr]);this.suiv(S);return 1}
+if(a.t==='q'&&x.ph==='rep'){const t=txt(a.v,60);if(!t)return 0;x.rep[i]=t;if(A.every(k=>x.rep[k]))this.deb(S);return 1}
+if(a.t==='tr'&&x.ph==='des'&&x.or[x.k]===i&&Array.isArray(a.p)&&a.p.length>3&&a.p.length<=160&&a.p.length%2===0&&a.p.every(v=>typeof v==='number'&&v>=0&&v<=1)){x.tra.push([i,a.p]);this.suiv(S);return 1}
+if(a.t==='pv'&&x.ph==='deb'){if(!x.pv.includes(i))x.pv.push(i);const H0=A.filter(k=>!S.J[k].bot);if(x.pv.length*2>H0.length)this.voter(S);return 1}
+if(a.t==='v'&&x.ph==='vote'&&act(S).includes(i)&&x.vi.includes(a.v)&&a.v!==i){x.vo[i]=a.v;if(A.every(k=>x.vo[k]!=null))this.clore(S);return 1}
+if(a.t==='g'&&x.ph==='dev'&&i===x.el&&x.opt[a.v]){x.gs=[x.opt[a.v],x.opt[a.v]===this.mot(x)?1:0];this.fin(S,1);return 1}
+if(a.t==='s'&&h&&x.ph==='res'){this.suite(S);return 1}
+if(a.t==='pa'&&h&&['mot','ind','rep','des','deb','vote'].includes(x.ph)){x.dl=1;return this.tick(S)}
+if(a.t==='r'&&h&&x.ph==='fin'){this.i(S);return 1}return 0},
+bs(x,j){const L=x.ind.filter(l=>l[0]===j);if(x.mo==='q'){const q=IMQ[x.qi[0]],V=q[2+x.qi[1]].split(',').map(nz),r=nz(x.rep[j]||'');return V.includes(r)?-1:/^[0-9]+$/.test(r)&&V.every(v=>/^[0-9]+$/.test(v))?(+r<Math.min(...V)*.6||+r>Math.max(...V)*1.5?1:-.4):.4}const W=IMW[x.c].w[x.w][1].map(nz);return L.reduce((s,l)=>{const t=nz(l[1]);return s+(W.includes(t)?-1:IMV.some(v=>nz(v)===t)?.35:IMW[x.c].w.some(w=>w[1].some(z=>nz(z)===t))?1.1:Math.random()*1.3-.95)},0)},
+soup(S,i){const x=S.x,N=x.vi.filter(k=>k!==i);if(!N.length)return i;if(x.U.includes(i)){const c={};x.dit.forEach(d=>c[d[1]]=(c[d[1]]||0)+1);Object.values(x.vo).forEach(k=>c[k]=(c[k]||0)+2);const V=N.filter(k=>!x.U.includes(k));return(V.length?V:N).sort((a,b)=>(c[b]||0)-(c[a]||0)+(Math.random()-.5)*1.2)[0]}return N.map(k=>[k,this.bs(x,k)+(Math.random()-.5)*1.7]).sort((a,b)=>b[1]-a[1])[0][0]},
+dv(x){const D=x.ind.map(l=>nz(l[1]));return IMW[x.c].w.map((w,k)=>[k,w[1].filter(c=>D.includes(nz(c))).length+Math.random()*.6]).sort((a,b)=>b[1]-a[1])},
+indice(S,i){const x=S.x,D=x.ind.map(l=>nz(l[1])),li=L=>L.filter(c=>!D.includes(nz(c))),C=IMW[x.c].w;let L=[];if(!x.U.includes(i))L=Math.random()<.12?[]:li(C[x.w][1]);else{const b=this.dv(x)[0];L=b[1]>=1&&Math.random()<(x.tr>1?.6:.4)?li(C[b[0]][1]):Math.random()<.35?[]:li(C[ri(C.length)][1])}if(!L.length)L=li(IMV);if(!L.length)L=li(C.flatMap(w=>w[1]));return L[ri(L.length)]||'mystère'},
+tick(S){const x=S.x;if(x.ph==='fin')return 0;const at=now()-x.tq,bot=i=>S.J[i]&&S.J[i].bot,B=act(S).filter(bot);let c=0;
+if(x.ph==='ind'&&bot(x.or[x.k])&&at>2200){const i=x.or[x.k];x.ind.push([i,this.indice(S,i),x.tr]);this.suiv(S);return 1}
+if(x.ph==='des'&&bot(x.or[x.k])&&at>1800){const p=[];let a=Math.random()*6.3,u=.25+Math.random()*.5,v=.25+Math.random()*.5;for(let k=0;k<14;k++){p.push(cl(u,0,1),cl(v,0,1));u+=Math.cos(a)*.03;v+=Math.sin(a)*.03;a+=.25}x.tra.push([x.or[x.k],p]);this.suiv(S);return 1}
+if(x.ph==='rep'){B.forEach((i,k)=>{if(!x.rep[i]&&at>4000+k*1700){const q=IMQ[x.qi[0]],u=x.U.includes(i)?1:0,L=q[2+(x.qi[1]?1-u:u)].split(',');x.rep[i]=L[ri(L.length)];c=1}});if(c&&la(S).every(k=>x.rep[k]))this.deb(S)}
+if(x.ph==='deb')B.forEach((i,k)=>{if(!x.dit.some(d=>d[0]===i)&&at>2500+k*2300){x.dit.push([i,this.soup(S,i),ri(4)]);c=1}});
+if(x.ph==='vote'){B.forEach((i,k)=>{if(x.vo[i]==null&&x.vi.some(k=>k!==i)&&at>2000+k*900){const d=x.dit.find(d=>d[0]===i);x.vo[i]=d&&x.vi.includes(d[1])&&Math.random()<.7?d[1]:this.soup(S,i);c=1}});if(c&&la(S).every(k=>x.vo[k]!=null)){this.clore(S);return 1}}
+if(x.ph==='dev'&&bot(x.el)&&at>4200){const o=Math.random()<.42?this.dv(x).map(d=>IMW[x.c].w[d[0]][0]).find(w=>x.opt.includes(w)):x.opt[ri(x.opt.length)];x.gs=[o,o===this.mot(x)?1:0];this.fin(S,1);return 1}
+if(c)return 1;if(!x.dl||now()<x.dl)return 0;
+if(x.ph==='mot')this.jeu(S);else if(x.ph==='ind'){x.ind.push([x.or[x.k],'…',x.tr]);this.suiv(S)}else if(x.ph==='des')this.suiv(S);else if(x.ph==='rep'){act(S).forEach(k=>{if(!x.rep[k])x.rep[k]='(rien)'});this.deb(S)}else if(x.ph==='deb')this.voter(S);else if(x.ph==='vote')this.clore(S);else if(x.ph==='rev')this.apres(S);else if(x.ph==='dev'){x.gs=['',0];this.fin(S,1)}else if(x.ph==='res'){if(S.J.length&&H&&H.solo){x.dl=0;return 0}this.suite(S)}return 1},
+v(S,i){const x=S.x,u=x.U.includes(i)?1:0,f=x.ph==='res'||x.ph==='fin',ap=!['mot','rep'].includes(x.ph),q=x.mo==='q',C=q?null:IMW[x.c],re=x.ph==='rev'||f;return{ph:x.ph,r:x.r,R:x.R,mo:x.mo,me:!act(S).includes(i)?'':q&&!ap?'?':u?'i':'c',m:!q&&(!u||f)?this.mot(x):'',ct:C?[C.n,C.e,C.i]:null,qu:q?this.qu(x,u):'',q1:q&&ap?this.qu(x,0):'',q2:q&&f?this.qu(x,1):'',co:u&&!(q&&!ap)?x.U.filter(k=>k!==i):[],pr:x.pr,q:x.ph==='ind'||x.ph==='des'?x.or[x.k]:-1,tr:x.tr,or:x.or,ind:x.ind,rep:q&&ap?x.rep:{},rf:x.ph==='rep'?Object.keys(x.rep).map(Number):[],mr:x.rep[i]||'',tra:x.tra,vi:x.vi,ba:x.bal?1:0,pv:x.pv,dit:x.dit,vf:Object.keys(x.vo).map(Number),mv:x.vo[i]==null?-1:x.vo[i],vo:re?x.vo:null,el:re||x.ph==='dev'?x.el:-2,ei:(re||x.ph==='dev')&&x.el>=0?(x.U.includes(x.el)?1:0):0,rs:x.U.length-x.tro.length,nu:x.U.length,opt:x.ph==='dev'&&i===x.el?x.opt:null,U:f?x.U:null,gs:f?x.gs:null,pts:f?x.pts:null,g:x.g||''}}};
+{const ok0=CH.ok;CH.ok=(S,i,t)=>S.co&&S.g==='im'&&!['res','fin'].includes(S.x.ph)&&S.x.mo!=='q'&&!S.x.U.includes(i)&&imDit(t,GM.im.mot(S.x))?'Ne dis pas le mot secret':ok0(S,i,t);const Q=GM.qz;Object.assign(Q,{d:'Dix thèmes, séries et question double. Aussi seul contre des robots',rb:1,ot:'Le thème',o:[['m','Mélangé']].concat(Object.keys(QBK).map(k=>[k,QBK[k][1]+' '+QBK[k][0]]),[['c','🏙️ Capitales'],['d','🚩 Drapeaux'],['k','🧮 Calcul']]),qa:Q.q,
+q(t){const P=Q.P||[];if(t==='k')return this.qa('k');if(t==='c'&&P.length>20)return this.qa('c');if(t==='d'&&P.length>20&&Q.C){const L=mel(Q.C).slice(0,4),b=L[0],M=mel(L);return{t:'À quel pays appartient ce drapeau ? '+b[1],gr:1,c:M.map(z=>z[0]),b:M.indexOf(b),n:2,e:''}}if(t==='m'){const z=ri(10);if(z===0)return this.qa('k');if(z<3&&P.length>20)return this.qa('c')}const T=QBK[t]?t:t==='c'||t==='d'?'geo':'',L=T?QB.filter(q=>q.t===T):QB,q=L[ri(L.length)],c=mel([q.b].concat(q.f));return{t:q.q,c,b:c.indexOf(q.b),n:q.n,e:q.e,th:QBK[q.t][1]+' '+QBK[q.t][0]}},
+i(S){S.J.forEach(j=>j.s=0);const L=[],V=new Set();for(let k=0;L.length<10&&k<400;k++){const q=this.q(S.o||'m');if(!V.has(q.t)){V.add(q.t);L.push(q)}}L.sort((a,b)=>(a.n||1)-(b.n||1));return{i:0,q:L,ph:'q',dl:now()+18e3,re:{},se:{},tq:now()}},
+fin(S){const x=S.x,b=x.q[x.i].b,D=x.i>=x.q.length-1?2:1;x.ph='r';x.dl=now()+7e3;act(S).forEach(k=>{const r=x.re[k];if(r&&r[0]===b){x.se[k]=(x.se[k]||0)+1;r[2]=(50+Math.round(50*cl(1-r[1]/18e3,0,1))+10*Math.min(5,x.se[k]-1))*D;S.J[k].s+=r[2]}else x.se[k]=0})},
+a(S,i,a){const x=S.x;if(a.t==='q'&&x.ph==='q'&&!x.re[i]&&Number.isInteger(a.v)&&a.v>=0&&a.v<4){x.re[i]=[a.v,18e3-(x.dl-now()),0];if(la(S).every(k=>x.re[k]))this.fin(S);return 1}if(a.t==='s'&&x.ph==='r'&&i===0){x.dl=1;return this.tick(S)}if(a.t==='r'&&x.ph==='fin'&&i===0){S.x=this.i(S);return 1}return 0},
+tick(S){const x=S.x;if(!x.dl)return 0;if(x.ph==='q'){const at=18e3-(x.dl-now());let c=0;act(S).filter(i=>S.J[i].bot&&!x.re[i]).forEach((i,k)=>{if(at<3200+((x.i*7+i*5)%9)*900)return;const q=x.q[x.i],ok=Math.random()<[.82,.8,.6,.42][q.n||1];x.re[i]=[ok?q.b:(q.b+1+ri(3))%4,at,0];c=1});if(c&&la(S).every(k=>x.re[k]))this.fin(S);if(c)return 1}if(now()<x.dl)return 0;if(x.ph==='q')this.fin(S);else if(x.ph==='r'){if(x.i>=x.q.length-1){x.ph='fin';x.dl=0}else{x.i++;x.ph='q';x.re={};x.dl=now()+18e3}}else return 0;return 1},
+v(S,i){const x=S.x,q=x.q[x.i];return{ph:x.ph,i:x.i,N:x.q.length,t:q.t,c:q.c,th:q.th||'',b:x.ph==='r'?q.b:-1,e:x.ph==='r'?q.e||'':'',m:x.re[i]?x.re[i][0]:-1,g:x.ph==='r'&&x.re[i]?x.re[i][2]:0,se:x.se[i]||0,f:Object.keys(x.re).map(Number),mu:0}}});const pr=Q.pre;Q.pre=async()=>{await pr();if(!Q.C&&Q.P&&Q.P.length)try{const j=await(await fetch('plus.json')).json(),D=new Intl.DisplayNames(['fr'],{type:'region'});Q.C=j.pays.map(p=>[D.of(p[0]),String.fromCodePoint(...[...p[0]].map(c=>127397+c.charCodeAt(0)))]).filter(p=>p[0])}catch(e){}}}
+const ORD=['ar','im','qz','lg','ru','mp','des','bac','uc','qui','p4','mo','da','ot','pc'];
 
 let H=null,I=null,V=null,VT=0,ERR='',ONG={g:'ar',o:'foot',n:2,d:120,b:2},NOM='',TR=[],TRr=-1,SEL=-1,CO1=0,GOM=0,QRon=0;
 NOM=(()=>{const o=lire(localStorage,KN);return o?txt(o.n,16):''})();
@@ -420,6 +899,26 @@ const lireSon=()=>{const o=lire(localStorage,'perso.inv.p');return o&&o.s===0?0:
 const spMaj=()=>{if(!V||!V.co){LK='';return}const x=V.x,g=V.g,mo=V.moi,k=g+x.ph+(x.n||x.r||x.i||''),t=x.p===mo+1||x.q0===mo||x.q===mo,k2=k+(t?1:0)+(x.c==null?'':x.c);if(k2===LK)return;const av=LK;LK=k2;if(!av)return;if(g==='lg')conte(x);if(x.ph==='fin'||x.w&&!av.includes('w'+x.w)&&GJ[g])sp('fin');else if(g==='lg'){if(x.ph==='nu')sp('nuit');else if(x.ph==='jo')sp(x.mo.length?'mort':'jour');else if(x.ph==='el')sp(x.el?'mort':'clic');else sp('tour')}else if(g==='mp'&&x.d&&x.d[0]&&x.mv&&x.mv.n===x.c-1)sp('de');else if(t&&!av.startsWith(k+'1'))sp('tour');else sp('clic')};
 let DIT='';const conte=x=>{try{if(lireSon()===0||VX.on||!window.speechSynthesis||document.visibilityState!=='visible')return;const t={nu:x.txt+' C\'est la nuit '+x.n+'.',jo:x.txt+(x.mo.length?' '+x.mo.map(m=>V.J[m[0]].n+', '+RL[m[1]][0]).join(', et ')+(x.mo.length>1?', ont disparu.':', a disparu.'):''),vo:'Il est temps de voter.',ch:'La dernière flèche du chasseur cherche une cible.',el:x.el?V.J[x.el[0]].n+' est éliminé. C\'était : '+RL[x.el[1]][0]+'.':'Le village est partagé. Personne n\'est éliminé.',fin:x.g==='l'?'Valombre appartient à la nuit. Les loups ont gagné.':'Le dernier loup est démasqué. Le village a gagné.'}[x.ph];if(!t||t===DIT)return;DIT=t;const S=window.speechSynthesis,u=new SpeechSynthesisUtterance(t),v=S.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.lang='fr-FR';u.rate=.93;u.pitch=.82;S.cancel();S.speak(u)}catch(e){}};
 const XC={lgr:()=>{LR=LR?0:1;maj()},cho:()=>{CO0=CO0?0:1;CNL=0;chMaj();if(CO0){const n=$('#cht');n&&n.focus({preventScroll:true})}},chq:v=>chDit(v),vjo:()=>vxJoin(),vqu:()=>vxQuit(),vmu:()=>{if(VX.on!==2)return;VX.mute=VX.mute?0:1;vxEtat();chMaj()},psn:()=>{const s=lireSon()?0:1;ecrire(localStorage,'perso.inv.p',{s});if(s)sp('oui');maj()}};
+let IMR=-1,IMP=null;const imD=['J\'ai un doute sur ','Je ne sens pas ','Pour moi, c\'est ','Tout le monde a entendu '],imCol=i=>AV[i%12],imJ=(o)=>'<div class="lgg">'+V.J.map((j,i)=>{const x=V.x;if(j.x)return'';const vi=x.vi.includes(i),ok=o.a&&vi&&i!==V.moi,nb=x.vo?Object.values(x.vo).filter(t=>t===i).length:0,u=x.U&&x.U.includes(i);return'<button class="lgp'+(vi||x.U||x.ph!=='vote'?'':' mo')+(o.s===i?' ch':'')+(x.q===i?' to':'')+'"'+(ok?' data-a="x" data-v="'+esc(JSON.stringify({t:o.a,v:i}))+'"':' disabled')+' aria-label="'+esc(j.n)+'"><i style="background:'+imCol(i)+'">'+(u?'🕵️':ini(j.n))+(j.vo?'<u>'+(j.vo>1?'🎙':'🎧')+'</u>':'')+'</i><b>'+esc(j.n)+(i===V.moi?' (toi)':'')+'</b><small>'+j.s+' pt'+(j.s>1?'s':'')+(x.pts&&x.pts[i]?' · +'+x.pts[i]:'')+'</small>'+(nb?'<em>'+nb+'</em>':(o.f||[]).includes(i)?'<em>✓</em>':'')+'</button>'}).join('')+'</div>';
+const imTr=()=>'<div class="tl"><canvas id="cvi" width="640" height="640" role="img" aria-label="Le dessin commun"'+(V.x.q===V.moi&&V.x.ph==='des'?' style="touch-action:none"':'')+'></canvas></div>';
+const imI=()=>{const x=V.x;if(x.mo==='q'){const K=Object.keys(x.rep);return K.length?'<div class="card imq"><small class="muted">La vraie question</small><h2>'+esc(x.q1)+'</h2>'+(x.q2?'<p class="note">L\'imposteur avait : '+esc(x.q2)+'</p>':'')+K.map(k=>'<p class="iml"><i style="background:'+imCol(+k)+'">'+ini(V.J[k].n)+'</i><b>'+nm(+k)+'</b><span>'+esc(x.rep[k])+'</span></p>').join('')+'</div>':''}if(x.mo==='d')return x.tra.length||x.ph==='des'?imTr():'';if(!x.ind.length)return'';const P={};x.ind.forEach(l=>(P[l[0]]=P[l[0]]||[]).push(l[1]));return'<div class="card imq">'+x.or.filter(i=>P[i]).map(i=>'<p class="iml"><i style="background:'+imCol(i)+'">'+ini(V.J[i].n)+'</i><b>'+nm(i)+'</b><span>'+P[i].map(esc).join(' · ')+'</span></p>').join('')+'</div>'};
+UI.im=()=>{const x=V.x,m=V.moi,h0=m===0,q=x.mo==='q';if(x.ph==='fin')return podium();if(IMR!==x.r){IMR=x.r;IMP=null;OE=H&&H.solo?1:0}let h='<p class="note c">Manche '+x.r+' sur '+x.R+' · '+({m:'Le mot',q:'La question',d:'Le dessin'}[x.mo])+(x.nu>1?' · 2 imposteurs':'')+'</p>';const pa=t=>h0?bt('x','{"t":"pa"}',t,'sm'):'';
+const sec=!x.me||q?'':'<button class="ims'+(OE?' '+x.me:'')+'" data-a="oeil" aria-label="Voir ou cacher mon secret">'+(OE?x.me==='i'?'<span>🕵️</span><b>Tu es l\'imposteur</b><small>Indice : '+esc(x.ct[2].toLowerCase())+(x.co.length?'. Ton complice : '+x.co.map(nm).join(', '):'')+'</small>':'<span>'+x.ct[1]+'</span><b>'+esc(x.m)+'</b><small>L\'imposteur ne connaît que le thème : '+esc(x.ct[0].toLowerCase())+'</small>':'<span>🂠</span><b>Mon secret</b><small>Touche pour voir, sans qu\'on te regarde</small>')+'</button>';
+if(x.ph==='mot')return h+sec+temps(4e4)+(x.pr.includes(m)?'<p class="tr">On attend les autres…</p>':bt('x','{"t":"ok"}','C\'est vu','primary gd'))+imJ({f:x.pr})+pa('Commencer sans attendre');
+if(x.ph==='rep')return h+'<div class="card c"><small class="muted">Ta question</small><h2>'+esc(x.qu)+'</h2></div>'+temps(75e3)+(x.mr?'<p class="tr">Ta réponse : '+esc(x.mr)+'</p><p class="note c">Une personne a reçu une autre question, et elle ne le sait pas encore.</p>':'<form class="fo" data-f="im"><input class="inp" id="iq" maxlength="60" autocomplete="off" placeholder="Réponse courte" aria-label="Ta réponse"><button class="btn primary">OK</button></form>')+imJ({f:x.rf})+pa('Clore les réponses');
+if(x.ph==='ind')return h+sec+(x.q===m?'<p class="tr m">À toi : un indice, un seul mot</p><form class="fo" data-f="im"><input class="inp" id="ii" maxlength="30" autocomplete="off" placeholder="'+(x.me==='i'?'Bluffe…':'Ni trop clair, ni trop vague')+'" aria-label="Ton indice"><button class="btn primary">OK</button></form>':'<p class="tr">'+nm(x.q)+' cherche un indice…</p>')+temps(5e4)+imI()+imJ({})+pa('Passer ce joueur');
+if(x.ph==='des')return h+sec+'<p class="tr'+(x.q===m?' m">À toi : un seul trait':'">'+nm(x.q)+' dessine…')+' <small class="muted">tour '+x.tr+' sur 2</small></p>'+imTr()+(x.q===m?'<div class="li2">'+bt('imx','1','Refaire')+bt('imv','1','Valider mon trait','primary')+'</div>':'')+temps(4e4)+imJ({})+pa('Passer ce joueur');
+if(x.ph==='deb')return h+sec+'<p class="tr m">Qui fait semblant ?</p>'+(q&&x.me==='i'?'<div class="alert">Ta question était différente ! Trouve vite une explication à ta réponse.</div>':'')+temps(9e4)+imI()+(x.dit.length?'<div class="lg" aria-live="polite">'+x.dit.map(d=>'<p><b>'+nm(d[0])+'</b> '+esc(imD[d[2]])+(d[1]===m?'toi':esc(V.J[d[1]].n))+(d[2]===3?' hésiter':'')+'.</p>').join('')+'</div>':'')+imJ({f:x.pv})+(x.pv.includes(m)?'<p class="tr">On attend les autres pour voter…</p>':bt('x','{"t":"pv"}','Je suis prêt à voter','primary'))+(H&&H.solo?'':pa('Passer au vote'));
+if(x.ph==='vote')return h+'<p class="tr m">'+(x.ba?'Égalité ! On départage':x.rs<x.nu?'Il en reste un ! Qui est le deuxième ?':'Vote : qui est l\'imposteur ?')+'</p>'+temps(4e4)+imJ({v:1,a:x.me?'v':'',s:x.mv,f:x.vf})+imI()+sec+pa('Clore le vote');
+if(x.ph==='rev')return h+'<div class="card c imr"><small class="muted">'+(x.el<0?'Le groupe est partagé':'Le groupe accuse')+'</small><h2>'+(x.el<0?'Égalité, personne n\'est accusé':nm(x.el))+'</h2>'+(x.el>=0?'<p class="imv '+(x.ei?'ok':'ko')+'">'+(x.ei?'🕵️ C\'était un imposteur !':'😬 Innocent… l\'imposteur respire')+'</p>':'')+'</div>'+imJ({})+imI();
+if(x.ph==='dev')return h+'<div class="card c"><div class="gros">🎯</div><h2>'+(x.el===m?'Dernière chance : quel était le mot ?':nm(x.el)+' tente de deviner le mot')+'</h2></div>'+temps(25e3)+(x.opt?'<div class="qz">'+x.opt.map((o,i)=>bt('x',JSON.stringify({t:'g',v:i}),esc(o))).join('')+'</div>':'')+imI();
+const w=x.g==='c';return h+'<div class="card c imr"><div class="gros">'+(w?x.gs&&x.gs[1]?'😱':'🎉':'🕵️')+'</div><h2>'+(w?x.gs&&x.gs[1]?'Démasqué, mais il a trouvé le mot !':x.nu>1?'Les imposteurs sont démasqués !':'L\'imposteur est démasqué !':x.nu>1?'Les imposteurs s\'en sortent !':'L\'imposteur s\'en sort !')+'</h2><p class="sub">'+x.U.map(nm).join(' et ')+(x.m?'<br>Le mot : <b>'+esc(x.m)+'</b>':'')+(x.gs&&x.gs[0]&&!x.gs[1]?'<br>Sa réponse : '+esc(x.gs[0]):'')+'</p></div>'+imJ({})+imI()+(h0?bt('x','{"t":"s"}',x.r>=x.R?'Voir le classement':'Manche suivante','primary gd'):'<p class="note c">La suite arrive.</p>')};
+const imEnvoi=(i,v)=>{const x=V.x;if(!v.trim())return;if(x.ph==='rep'){i.value='';agir({t:'q',v});return}if(x.me==='c'&&imDit(v,x.m)){dire('Interdit de dire le mot');return}if(x.ind.some(l=>nz(l[1])===nz(v))){dire('Cet indice a déjà été donné');return}i.value='';agir({t:'i',v})};
+const imPeint=()=>{const c=$('#cvi');if(!c||!V||V.g!=='im')return;const x=c.getContext('2d'),w=c.width,f=V.x.U;x.fillStyle='#fff';x.fillRect(0,0,w,w);x.lineCap=x.lineJoin='round';const t=(p,co,l,a)=>{if(!p||p.length<2)return;x.globalAlpha=a;x.strokeStyle=co;x.lineWidth=l;x.beginPath();x.moveTo(p[0]*w,p[1]*w);for(let i=2;i<p.length;i+=2)x.lineTo(p[i]*w,p[i+1]*w);x.stroke();x.globalAlpha=1};V.x.tra.forEach(z=>{const u=f&&f.includes(z[0]);if(u)t(z[1],'#fde047',22,1);t(z[1],imCol(z[0]),9,f&&!u?.35:1)});if(IMP)t(IMP,imCol(V.moi),9,1)};
+let IMO=null;const imToile=()=>{const c=$('#cvi');if(!c)return;if(V.x.q!==V.moi||V.x.ph!=='des')IMP=null;imPeint();if(c._o)return;c._o=1;const pt=e=>{const r=c.getBoundingClientRect(),q=v=>Math.round(cl(v,0,1)*1000)/1000;return[q((e.clientX-r.left)/r.width),q((e.clientY-r.top)/r.height)]};
+c.addEventListener('pointerdown',e=>{if(!V||V.g!=='im'||V.x.ph!=='des'||V.x.q!==V.moi||IMO!=null)return;if(IMP&&IMP.length>3){dire('Un seul trait : valide-le ou refais-le');return}e.preventDefault();IMO=e.pointerId;IMP=pt(e);try{c.setPointerCapture(e.pointerId)}catch(z){}});c.addEventListener('pointermove',e=>{if(e.pointerId!==IMO||!IMP)return;const p=pt(e),n=IMP.length;if(Math.hypot(p[0]-IMP[n-2],p[1]-IMP[n-1])<.006)return;IMP.push(...p);imPeint()});const up=e=>{if(e.pointerId===IMO)IMO=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)};
+const XD={imx:()=>{IMP=null;imPeint()},imv:()=>{if(!IMP||IMP.length<4){dire('Trace d\'abord ton trait');return}let p=IMP;while(p.length>160){const q=[];for(let i=0;i<p.length;i+=2)if((i/2)%2===0||i===p.length-2)q.push(p[i],p[i+1]);p=q}IMP=null;agir({t:'tr',p})}};
+UI.qz=()=>{const x=V.x,D=x.i>=x.N-1;if(x.ph==='fin')return podium();return'<div class="qz0"><span>Question '+(x.i+1)+' sur '+x.N+(x.th?' · '+esc(x.th):'')+'</span>'+(x.se>1?'<b class="qzs">🔥 Série de '+x.se+'</b>':'')+'</div>'+(D?'<div class="alert c"><b>Dernière question : points doublés !</b></div>':'')+'<div class="card c"><h2>'+(/ \p{RI}\p{RI}$/u.test(x.t)?esc(x.t.replace(/ \S+$/,''))+'<span class="qzf">'+esc(x.t.split(' ').pop())+'</span>':esc(x.t))+'</h2></div>'+(x.ph==='q'?temps(18e3):'<p class="tr '+(x.m===x.b?'m':'')+'" role="status">'+(x.m<0?'Pas de réponse':x.m===x.b?'Bravo, +'+x.g:'Raté')+'</p>')+'<div class="qz">'+x.c.map((c,i)=>'<button class="btn q'+i+(x.b===i?' bon':x.b>=0&&x.m===i?' mal':x.m===i?' ch':'')+'" data-a="x" data-v="'+esc(JSON.stringify({t:'q',v:i}))+'"'+(x.m>=0||x.ph!=='q'?' disabled':'')+'>'+esc(c)+'</button>').join('')+'</div>'+(x.e?'<div class="alert">'+esc(x.e)+'</div>':'')+(x.ph==='r'&&V.moi===0?bt('x','{"t":"s"}','Continuer','sm'):'')+joueurs({f:x.f})};
 let OE=0,BD=null,BT=0;const envoieBac=f=>{clearTimeout(BT);BT=0;if(BD&&V&&V.g==='bac'&&V.co&&V.x.ph==='e')if(H)agirH(0,{t:'b',v:BD.v});else if(I&&I.h)T.envoi(I.h,{k:'a',x:{t:'b',v:BD.v},i:rnd(6)})};
 
 const accueil=()=>{const g=GM[ONG.g];ONG.n=cl(ONG.n,g.mi-1,g.ma-1);const ch=(a,L,v)=>'<div class="seg" role="group">'+L.map(o=>'<button class="segb'+(String(v)===String(o[0])?' on':'')+'" data-a="'+a+'" data-v="'+o[0]+'" aria-pressed="'+(String(v)===String(o[0]))+'">'+o[1]+'</button>').join('')+'</div>';return(proprio()?'<a class="link" href="arene.html">‹ Arène</a>':'')+'<h1>Jouer</h1><p class="sub">Invite des amis avec un lien et un code valables pour une seule partie. Chacun peut écrire et parler pendant la partie.</p>'+(ERR?'<div class="alert" role="status">'+esc(ERR)+'</div>':'')+'<label class="f">Ton prénom<input class="inp" id="nm" maxlength="16" autocomplete="given-name" value="'+esc(NOM)+'"></label><h2>Le jeu</h2><div class="gj">'+ORD.map(k=>'<button class="jb'+(ONG.g===k?' on':'')+'" data-a="og" data-v="'+k+'" aria-pressed="'+(ONG.g===k)+'"><b>'+GM[k].n+'</b><small>'+GM[k].d+'</small><em>'+(GM[k].ma===2?'2 joueurs':GM[k].mi+' à '+GM[k].ma+' joueurs')+'</em></button>').join('')+'</div>'+(g.o?'<h2>'+(g.ot||'Questions')+'</h2>'+ch('oo',g.o,ONG.o):'')+(g.rb?'<h2>Seul contre des robots</h2>'+ch('ob',Array.from({length:g.ma-1},(_,i)=>[i+1,i+1]),cl(ONG.b,1,g.ma-1))+(lire(localStorage,KH+'.s.'+ONG.g)?bt('srep','1','Reprendre ma partie','primary')+bt('solo','1','Nouvelle partie contre '+cl(ONG.b,1,g.ma-1)):bt('solo','1','Jouer contre '+cl(ONG.b,1,g.ma-1)+' robot'+(cl(ONG.b,1,g.ma-1)>1?'s':''),'primary'))+'<h2 style="margin-top:30px">Avec des amis</h2><p class="note">Crée une invitation. Tu pourras aussi compléter avec des robots.</p>':'')+(g.ma>2?'<h2>Invités au plus</h2>'+ch('on',Array.from({length:g.ma-g.mi+1},(_,i)=>[i+g.mi-1,i+g.mi-1]),ONG.n):'')+'<h2>Le code reste valable</h2>'+ch('od',[[30,'30 min'],[120,'2 h'],[720,'12 h']],ONG.d)+bt('creer','1','Créer l\'invitation','primary gd')+'<h2>J\'ai reçu un code</h2><form class="fo" data-f="code"><input class="inp" id="cd" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE FGHJK" aria-label="Code de la partie"><button class="btn">Rejoindre</button></form>'};
@@ -432,8 +931,8 @@ const cherche=()=>'<div class="card c"><div class="rond" aria-hidden="true"></di
 const fini=()=>'<div class="card c"><div class="gros">👋</div><h1 style="font-size:24px">Partie terminée</h1><p class="sub">'+esc(ERR)+'</p><p class="note">Tu peux fermer cette page. Pour rejouer, demande une nouvelle invitation.</p></div>'+(proprio()?'<a class="link" href="arene.html">‹ Arène</a>':'');
 const vxCut=()=>{if(!VX.mic)return;if(!V){vxQuit();return}const o=VX.on===2&&!VX.mute&&!V.mu;VX.mic.getAudioTracks().forEach(t=>{if(t.enabled!==o)t.enabled=o})};
 const morphN=(a,b)=>{if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}if(a.outerHTML===b.outerHTML)return;for(const t of[...a.attributes])if(!b.hasAttribute(t.name)&&t.name!=='value')a.removeAttribute(t.name);for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);morphC(a,b)},morphC=(a,b)=>{const O=[...a.childNodes],N=[...b.childNodes];N.forEach((n,i)=>{const o=O[i];if(!o)a.appendChild(n);else if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.id||'')!==(n.id||'')||o.dataset&&n.dataset&&(o.dataset.a||'')!==(n.dataset.a||''))o.replaceWith(n);else morphN(o,n)});O.slice(N.length).forEach(o=>o.remove())},morph=(e,h)=>{const t=document.createElement(e.nodeName);t.innerHTML=h;morphC(e,t)};
-let MJ=0;function maj(){if(RD||DP!=null&&maMain()){MJ=1;return}const ap=$('#app'),K=V&&V.co?V.g+(V.x.ph||'')+(V.x.r||'')+(V.x.i==null?'':V.x.i)+(V.x.q==null?'':V.x.q)+(V.g==='ar'?'a'+(V.x.rd||0):''):H?'h':I?'i':'a',s={},f=document.activeElement,fi=f&&f.id&&ap.contains(f)?f.id:'',po=fi&&f.selectionStart!=null?f.selectionStart:null;if(ap.dataset.k===K)ap.querySelectorAll('input[id]').forEach(e=>s[e.id]=e.value);let h='';if(V)h=V.co?partie():attente();else if(I)h=I.st==='inv'?invite():cherche();else h=FINI?fini():accueil();if(V&&V.co&&V.g==='des'&&V.x.ph!=='res'&&(TRr!==V.x.r||V.x.ph==='choix')){if(TRr!==V.x.r&&V.x.ph!=='choix'&&I&&I.rl)I.rl=0;if(V.x.ph==='choix'){TR=[];TRr=V.x.r;if(H)H.S.x.tr=TR}}if(V&&V.co&&V.g==='des'&&H&&H.S.x.tr)TR=H.S.x.tr;const cv=$('#cv');const meme=ap.dataset.k===K;if(meme)morph(ap,'<div class="wrap">'+h+'</div>');else ap.innerHTML='<div class="wrap">'+h+'</div>';ap.dataset.k=K;Object.keys(s).forEach(i=>{const e=document.getElementById(i);if(e&&e.value!==s[i])e.value=s[i]});if(fi&&document.activeElement!==document.getElementById(fi)){const e=document.getElementById(fi);if(e){e.focus({preventScroll:true});try{if(po!=null)e.setSelectionRange(po,po)}catch(z){}}}if(V&&V.g==='bac'&&V.co&&V.x.ph==='e'&&(!BD||BD.r!==V.x.r)){BD={r:V.x.r,v:[0,1,2,3,4].map(i=>V.x.mi[i]||'')}}toile();mAnime();chMaj();vxCut();spMaj();horloge();arOuvre();document.title=V?GM[V.g].n:'Partie'}
-const XA={aro:()=>{ARO='';arOuvre()},re:()=>{ERR='';return hoteOuvre()},ob:v=>{ONG.b=+v;garderN();maj()},og:v=>{ONG.g=v;ONG.o=GM[v].o?GM[v].o[0][0]:'m';ONG.d=GM[v].lg?720:120;garderN();maj()},oo:v=>{ONG.o=v;garderN();maj()},on:v=>{ONG.n=+v;garderN();maj()},od:v=>{ONG.d=+v;garderN();maj()},creer:()=>{garderN();return creer()},
+let MJ=0;function maj(){if(RD||DP!=null&&maMain()){MJ=1;return}const ap=$('#app'),K=V&&V.co?V.g+(V.x.ph||'')+(V.x.r||'')+(V.x.i==null?'':V.x.i)+(V.x.q==null?'':V.x.q)+(V.g==='ar'?'a'+(V.x.rd||0):''):H?'h':I?'i':'a',s={},f=document.activeElement,fi=f&&f.id&&ap.contains(f)?f.id:'',po=fi&&f.selectionStart!=null?f.selectionStart:null;if(ap.dataset.k===K)ap.querySelectorAll('input[id]').forEach(e=>s[e.id]=e.value);let h='';if(V)h=V.co?partie():attente();else if(I)h=I.st==='inv'?invite():cherche();else h=FINI?fini():accueil();if(V&&V.co&&V.g==='des'&&V.x.ph!=='res'&&(TRr!==V.x.r||V.x.ph==='choix')){if(TRr!==V.x.r&&V.x.ph!=='choix'&&I&&I.rl)I.rl=0;if(V.x.ph==='choix'){TR=[];TRr=V.x.r;if(H)H.S.x.tr=TR}}if(V&&V.co&&V.g==='des'&&H&&H.S.x.tr)TR=H.S.x.tr;const cv=$('#cv');const meme=ap.dataset.k===K;if(meme)morph(ap,'<div class="wrap">'+h+'</div>');else ap.innerHTML='<div class="wrap">'+h+'</div>';ap.dataset.k=K;Object.keys(s).forEach(i=>{const e=document.getElementById(i);if(e&&e.value!==s[i])e.value=s[i]});if(fi&&document.activeElement!==document.getElementById(fi)){const e=document.getElementById(fi);if(e){e.focus({preventScroll:true});try{if(po!=null)e.setSelectionRange(po,po)}catch(z){}}}if(V&&V.g==='bac'&&V.co&&V.x.ph==='e'&&(!BD||BD.r!==V.x.r)){BD={r:V.x.r,v:[0,1,2,3,4].map(i=>V.x.mi[i]||'')}}toile();imToile();mAnime();chMaj();vxCut();spMaj();horloge();arOuvre();document.title=V?GM[V.g].n:'Partie'}
+const XA={aro:()=>{ARO='';arOuvre()},re:()=>{ERR='';return hoteOuvre()},ob:v=>{ONG.b=+v;garderN();maj()},og:v=>{ONG.g=v;if(GM[v].pre)GM[v].pre();ONG.o=GM[v].o?GM[v].o[0][0]:'m';ONG.d=GM[v].lg?720:120;garderN();maj()},oo:v=>{ONG.o=v;garderN();maj()},on:v=>{ONG.n=+v;garderN();maj()},od:v=>{ONG.d=+v;garderN();maj()},creer:()=>{garderN();return creer()},
 env:async()=>{const t='On joue à « '+GM[H.S.g].n+' » ? Rejoins ma partie : '+lien()+'\nCode : '+fmtC(H.c);if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}XA.cop(0,t)},
 cop:async(v,t)=>{const s=t||lien();try{await navigator.clipboard.writeText(s);dire('Copié')}catch(e){prompt('Copie ce lien :',s)}},
 vire:v=>{const j=H.S.J[+v];if(!j||!confirm('Retirer '+j.n+' de la partie ? Il ne pourra pas revenir avec ce code.'))return;H.b.push(j.u);T.envoi(j.u,{k:'fin',r:'ex'});depart(+v)},
@@ -443,16 +942,16 @@ part:()=>{if(V&&!confirm('Quitter la partie ?'))return;const h=I&&I.h;if(h)T.env
 rej:()=>{garderN();I.lg=0;return rejoindre()},x:v=>agir(JSON.parse(v)),c:v=>agir({t:'c',v:+v}),oeil:()=>{OE=OE?0:1;maj()},
 da:v=>{const i=+v,x=V.x,M=daAll(x.b,x.p,x.ch==null?-1:x.ch);if(SEL>=0&&M.some(m=>m[0]===SEL&&m[1]===i)){const s=SEL;SEL=-1;agir({t:'c',v:[s,i]});return}SEL=SEL===i?-1:i;maj()},
 col:v=>{CO1=+v;GOM=0;maj()},gom:()=>{GOM=GOM?0:1;maj()},def:()=>trace({u:1}),eff:()=>trace({e:1}),stop:()=>{envoieBac();if(!BD.v.every(t=>t.trim())){dire('Remplis les cinq cases d\'abord');return}agir({t:'stop',v:BD.v})}};
-Object.assign(XA,XB,XC);
+Object.assign(XA,XB,XC,XD);
 const trace=m=>{vide();if(!maMain())return;applique(TR,m);peint();if(H)H.S.J.forEach((j,k)=>{if(k&&!j.x)T.envoi(j.u,Object.assign({k:'d',r:H.S.x.r},m))});else T.envoi(I.h,Object.assign({k:'d'},m))};
 function garderN(){const e=$('#nm');if(e){NOM=txt(e.value,16);ecrire(localStorage,KN,{n:NOM})}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b||b.disabled)return;const f=XA[b.dataset.a];if(f)try{const r=f(b.dataset.v);if(r&&r.catch)r.catch(()=>dire('Action impossible'))}catch(x){dire('Action impossible')}});
 document.addEventListener('keydown',e=>{const b=e.target;if((e.key==='Enter'||e.key===' ')&&b.getAttribute&&b.getAttribute('role')==='button'&&b.dataset.a){e.preventDefault();XA[b.dataset.a](b.dataset.v)}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.b;if(k==null||!BD)return;BD.v[+k]=e.target.value.slice(0,24);if(!BT)BT=setTimeout(envoieBac,900)});
-document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();const i=e.target.querySelector('input'),v=i.value;if(f==='g'){if(v.trim()){i.value='';agir({t:'g',v})}}else if(f==='ch'){i.value='';chDit(v)}else if(f==='i'){const m=V.x.m;if(!v.trim())return;if(nz(v).includes(nz(m))){dire('Interdit de dire ton mot');return}i.value='';agir({t:'i',v})}else{const c=normC(v);garderN();if(!okC(c)){dire('Ce code n\'est pas complet : 10 lettres ou chiffres');return}entre(c,0)}});
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();const i=e.target.querySelector('input'),v=i.value;if(f==='g'){if(v.trim()){i.value='';agir({t:'g',v})}}else if(f==='ch'){i.value='';chDit(v)}else if(f==='im')imEnvoi(i,v);else if(f==='i'){const m=V.x.m;if(!v.trim())return;if(nz(v).includes(nz(m))){dire('Interdit de dire ton mot');return}i.value='';agir({t:'i',v})}else{const c=normC(v);garderN();if(!okC(c)){dire('Ce code n\'est pas complet : 10 lettres ou chiffres');return}entre(c,0)}});
 function entre(c,x){I={c,u:rnd(12),e:x,st:'inv'};ERR='';FINI=0;ecrire(sessionStorage,KZ,null);if(x&&now()>x*1000+3e5){I=null;ERR=NON.fin;FINI=1}window.scrollTo(0,0);maj()}
 (function(){const h=location.hash.slice(1),m=/^([0-9A-Za-z]{10})(?:\.([0-9a-z]{1,8}))?$/.exec(h),c=m&&normC(m[1]),hh=lire(localStorage,KH),ii=lire(sessionStorage,KH);if(hh&&(!(hh.e>now())||!okC(hh.c||'')||!hh.S||!GM[hh.S.g]||!Array.isArray(hh.S.J)))ecrire(localStorage,KH,null);else if(hh&&(!c||c===hh.c)){H=hh;CL=(hh.S.ch||[]).filter(m=>m&&CH.voit(hh.S,0,m.c)).map(m=>({i:m.i,t:String(m.t),c:m.c}));H.S.J.forEach((j,i)=>{j.on=i?0:1;j.vu=0});if(H.S.x&&H.S.g==='des')H.S.x.tr=[];QRon=H.S.co?0:1;if(c)history.replaceState(null,'',location.pathname);hoteOuvre();return}
-if(ii&&okC(ii.c||'')&&(!c||c===ii.c)&&ii.ok){I={c:ii.c,u:String(ii.u),e:ii.e,st:'inv'};NOM=txt(ii.n,16);rejoindre();return}if(c&&okC(c)){entre(c,m[2]?parseInt(m[2],36):0);return}const zf=lire(sessionStorage,KZ);if(zf&&!proprio()){ERR=txt(zf.m,120)||'Partie terminée.';FINI=1;maj();return}const jg=/^jeu=(ru|mp|lg|ar)(?:\.([a-z]{3,9}))?$/.exec(h);if(jg){XA.og(jg[1]);if(jg[1]==='ar'&&AR.some(g=>g[0]===jg[2]))ONG.o=jg[2];maj();return}if(h&&!c)ERR='Ce lien est incomplet. Demande-le à nouveau, ou écris le code.';maj()})();
+if(ii&&okC(ii.c||'')&&(!c||c===ii.c)&&ii.ok){I={c:ii.c,u:String(ii.u),e:ii.e,st:'inv'};NOM=txt(ii.n,16);rejoindre();return}if(c&&okC(c)){entre(c,m[2]?parseInt(m[2],36):0);return}const zf=lire(sessionStorage,KZ);if(zf&&!proprio()){ERR=txt(zf.m,120)||'Partie terminée.';FINI=1;maj();return}const jg=/^jeu=(ru|mp|lg|ar|im|qz)(?:\.([a-z]{3,9}))?$/.exec(h);if(jg){XA.og(jg[1]);if(jg[1]==='ar'&&AR.some(g=>g[0]===jg[2]))ONG.o=jg[2];maj();return}if(h&&!c)ERR='Ce lien est incomplet. Demande-le à nouveau, ou écris le code.';maj()})();
 window.addEventListener('hashchange',()=>{const m=/^([0-9A-Za-z]{10})(?:\.([0-9a-z]{1,8}))?$/.exec(location.hash.slice(1));if(m&&!H&&!(I&&I.h)&&okC(normC(m[1])))entre(normC(m[1]),m[2]?parseInt(m[2],36):0)});
 window.PersoPartie={get VX(){return VX},get CL(){return CL},dit:t=>chDit(t),ruSet,ruRes,ruCoup,MC,get H(){return H},get I(){return I},get V(){return V},T,GM,agir,daAll,otF,DW,get TR(){return TR}};
 })();
