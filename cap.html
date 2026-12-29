@@ -78,7 +78,7 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.45}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 8px 0}
 .pill.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
 .grid7 i.on{background:var(--good);color:#fff}
 .grid7 i.td{outline:2px solid var(--accent);outline-offset:1px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -209,7 +209,7 @@ function hstreak(d,id){let n=0,k=today();if(!(d.hl[k]||{})[id])k=addD(k,-1);whil
 function hbV(d){
   const t=today(),y=addD(t,-1),done=d.hb.filter(x=>(d.hl[t]||{})[x.id]).length;
   let h='<span class="eyebrow">Peu d\'habitudes, tenues longtemps</span><h1>Habitudes</h1>';
-  h+=hero('Aujourd\'hui',done+' / '+d.hb.length+' habitude'+(d.hb.length>1?'s':''),'Règle d\'or : ne jamais rater deux jours de suite. Un jour sans, c\'est un accident. Deux, c\'est le début d\'une nouvelle habitude.',d.hb.length?done/d.hb.length*100:0);
+  h+=hero('Aujourd\'hui',!d.hb.length?'Choisis ta première habitude':done+' / '+d.hb.length+' habitude'+(d.hb.length>1?'s':''),'Règle d\'or : ne jamais rater deux jours de suite. Un jour sans, c\'est un accident. Deux, c\'est le début d\'une nouvelle habitude.',d.hb.length?done/d.hb.length*100:0);
   const miss=d.hb.filter(x=>!(d.hl[y]||{})[x.id]&&!(d.hl[t]||{})[x.id]&&x.c<y);
   if(miss.length)h+='<div class="alert">Ratée hier : <b>'+miss.map(x=>esc(x.t)).join(', ')+'</b>. Aujourd\'hui, fais au moins la version 2 minutes.</div>';
   h+='<h2>Aujourd\'hui</h2><div class="card" style="padding:4px 16px">'+(d.hb.length?d.hb.map(x=>{const on=!!(d.hl[t]||{})[x.id],s=hstreak(d,x.id);const days=[];for(let i=6;i>=0;i--)days.push(addD(t,-i));return'<div class="li" style="align-items:start"><button class="ck'+(on?' on':'')+'" data-a="hck" data-v="'+x.id+'" aria-pressed="'+on+'" aria-label="Fait aujourd\'hui">'+(on?'✓':'')+'</button><div><b>'+esc(x.t)+'</b>'+(x.m?'<small>Version 2 minutes : '+esc(x.m)+'</small><br>':'')+'<small>'+(s?'Série : '+s+' jour'+(s>1?'s':''):'Pas encore de série')+'</small><div class="grid7">'+days.map(k=>'<i class="'+((d.hl[k]||{})[x.id]?'on':'')+(k===t?' td':'')+'">'+new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'narrow'})+'</i>').join('')+'</div></div><button class="x" data-a="hdel" data-v="'+x.id+'" aria-label="Supprimer">×</button></div>'}).join(''):'<p class="note" style="padding:12px 0">Commence avec 2 ou 3 habitudes au maximum.</p>')+'</div>';
@@ -225,7 +225,7 @@ function jrV(d){
   h+='<h2>'+esc(fdate(t))+'</h2><div class="card stack"><label class="f">Une chose pour laquelle je suis reconnaissant<input class="inp" id="jg" value="'+esc(c.g||'')+'" maxlength="200"></label><label class="f">Ce que j\'ai appris aujourd\'hui<input class="inp" id="jl" value="'+esc(c.l||'')+'" maxlength="200"></label><label class="f">Ce que je ferai mieux demain<input class="inp" id="ja" value="'+esc(c.a||'')+'" maxlength="200"></label><button class="btn primary" data-a="jsave">'+(d.jr[t]?'Mettre à jour':'Enregistrer')+'</button></div>';
   const old=ks.filter(k=>k!==t);
   if(old.length){const r=old[Math.floor(Math.random()*Math.min(old.length,90))];h+='<h2>Souvenir au hasard</h2><div class="card"><small class="muted">'+esc(fdate(r))+'</small>'+jrItem(d.jr[r])+'</div>'}
-  h+='<h2>Les jours précédents</h2>'+(old.length?old.slice(0,30).map(k=>'<details class="card" style="margin-bottom:8px"><summary>'+esc(fdate(k))+'</summary>'+jrItem(d.jr[k])+'<button class="btn sm" style="margin-top:8px" data-a="jdel" data-v="'+k+'">Supprimer</button></details>').join(''):'<p class="note">Rien pour l\'instant. Le meilleur moment : le soir, juste avant de dormir.</p>');
+  h+='<h2>Les jours précédents</h2>'+(old.length?old.slice(0,30).map(k=>'<details class="card" style="margin-bottom:8px"><summary>'+esc(fdate(k))+'</summary>'+jrItem(d.jr[k])+'<button class="btn sm" style="margin-top:8px" data-a="jdel" data-v="'+k+'">Supprimer</button></details>').join(''):'<div class="card vide"><b>Trois lignes ce soir</b><p>Relis-les dans un an : tu verras tout le chemin fait. Le meilleur moment est juste avant de dormir.</p></div>');
   return h}
 function jrItem(e){return[['Reconnaissant','g'],['Appris','l'],['Demain','a']].filter(x=>e[x[1]]).map(x=>'<p style="margin:6px 0 0"><b>'+x[0]+' :</b> '+esc(e[x[1]])+'</p>').join('')}
 

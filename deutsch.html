@@ -78,7 +78,7 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.45}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 8px 0}
 .pill.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
 .grid7 i.on{background:var(--good);color:#fff}
 .grid7 i.td{outline:2px solid var(--accent);outline-offset:1px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -308,7 +308,7 @@ function thV(d){
   h+='<div class="card" style="margin-top:12px;padding:4px 16px">'+t[3].map((p,i)=>{const c=d.c[t[0]+'.'+i];return'<div class="ph"><div><b lang="de">'+esc(p[0])+'</b><span>'+esc(p[1])+(dSolide(t[0]+'.'+i,c)?' · ✓':'')+'</span></div><button class="spk" data-a="say" data-v="'+esc(p[0])+'" aria-label="Écouter">'+SPK+'</button></div>'}).join('')+'</div>';
   return h}
 function crV(d){
-  if(!ses){const dn=due(d).length;let h='<span class="eyebrow">Répétition espacée</span><h1>Cartes</h1>';h+=hero('Aujourd\'hui',dn+' carte'+(dn>1?'s':'')+' à revoir',(d.log[today()]?d.log[today()]+' révisions faites aujourd\'hui. ':'')+'Tu entends la phrase allemande, tu dis le sens, puis tu vérifies.');h+='<button class="btn primary" style="margin-top:12px" data-a="go">'+(dn?'Commencer':'Apprendre 8 nouvelles phrases')+'</button>';
+  if(!ses){const dn=due(d).length;let h='<span class="eyebrow">Répétition espacée</span><h1>Cartes</h1>';h+=hero('Aujourd\'hui',!dn?'Tout est à jour':dn+' carte'+(dn>1?'s':'')+' à revoir',(d.log[today()]?d.log[today()]+' révisions faites aujourd\'hui. ':'')+'Tu entends la phrase allemande, tu dis le sens, puis tu vérifies.');h+='<button class="btn primary" style="margin-top:12px" data-a="go">'+(dn?'Commencer':'Apprendre 8 nouvelles phrases')+'</button>';
     const wk=[];for(let i=6;i>=0;i--)wk.push(+(d.log[addD(today(),-i)]||0));h+='<div class="spark">'+wk.map(n=>'<i class="'+(n?'':'no')+'" style="height:'+(n?Math.min(100,n/Math.max(...wk,1)*100):6)+'%"></i>').join('')+'</div><p class="note" style="margin-top:6px">Révisions des 7 derniers jours.</p>';return h}
   if(ses.i>=ses.q.length){const ok=ses.ok;ses=null;fx({big:ok>=6});return'<span class="eyebrow">Séance terminée</span><h1>Bravo !</h1>'+hero('Résultat',ok+' bonne'+(ok>1?'s':'')+' réponse'+(ok>1?'s':''),'Les cartes ratées reviennent demain, les autres de plus en plus tard.')+'<button class="btn primary" style="margin-top:12px" data-t="th">Retour aux thèmes</button>'}
   const x=ses.q[ses.i];

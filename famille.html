@@ -78,7 +78,7 @@ textarea.inp{min-height:92px;resize:vertical;line-height:1.45}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 8px 0}
 .pill.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.grid7 i{display:grid;place-items:center;height:26px;border-radius:7px;background:var(--line);font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
 .grid7 i.on{background:var(--good);color:#fff}
 .grid7 i.td{outline:2px solid var(--accent);outline-offset:1px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -285,7 +285,7 @@ function gfV(d){
   let h='<span class="eyebrow">Note-les dès que tu y penses</span><h1>Idées de cadeaux</h1><p class="sub">Quand quelqu\'un dit « j\'aimerais bien… », note-le ici tout de suite.</p>';
   const by={};d.gf.forEach(g=>{(by[g.p||'Sans nom']=by[g.p||'Sans nom']||[]).push(g)});
   Object.keys(by).sort().forEach(p=>{const L2=by[p].sort((a,b)=>(a.o?1:0)-(b.o?1:0));h+='<h2>'+esc(p)+'</h2><div class="card" style="padding:4px 16px">'+L2.map(g=>'<div class="li"><button class="ck'+(g.o?' on':'')+'" data-a="gof" data-v="'+g.id+'" aria-pressed="'+!!g.o+'" aria-label="Offert">'+(g.o?'✓':'')+'</button><div><b style="'+(g.o?'text-decoration:line-through;opacity:.6':'')+'">'+esc(g.t)+'</b>'+(g.o?'<small>Offert</small>':'')+'</div><button class="x" data-a="gdel" data-v="'+g.id+'" aria-label="Supprimer">×</button></div>').join('')+'</div>'});
-  if(!d.gf.length)h+='<div class="card" style="margin-top:16px"><p class="note">Aucune idée pour l\'instant.</p></div>';
+  if(!d.gf.length)h+='<div class="card vide" style="margin-top:16px"><b>Note la première envie</b><p>Quand quelqu\'un dit « j\'aimerais bien… », écris-le ici. Le jour venu, tu auras la bonne idée.</p></div>';
   h+='<h2>Nouvelle idée</h2><div class="card stack"><label class="f">Pour<input class="inp" id="gp" list="gpl" maxlength="40" placeholder="Ex. Ma femme"><datalist id="gpl">'+ps.map(p=>'<option value="'+esc(p)+'">').join('')+'</datalist></label><label class="f">L\'idée<input class="inp" id="gt" maxlength="120" placeholder="Ex. le livre dont elle a parlé, un parfum précis"></label><button class="btn primary" data-a="gadd">Ajouter</button></div>';
   return h}
 function qtIdx(d){const w=week();if(d.qt[w]&&d.qt[w].i!=null)return d.qt[w].i;let s=[...w].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,11);const used=new Set(d.qh.slice(-12).map(x=>x.i));let i=s%IDEAS.length,g=0;while(used.has(i)&&g++<IDEAS.length)i=(i+1)%IDEAS.length;return i}
