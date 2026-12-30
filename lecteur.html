@@ -453,6 +453,7 @@ const SLEEP=[[0,'Non'],[15,'15 min'],[30,'30 min'],[60,'1 h'],[-1,'Fin du morcea
 const MAXCV=80e6;
 const canCv=it=>it&&it.ty==='f'&&it.k==='v'&&it.sz<=MAXCV&&(it.du?it.du<=900:it.sz<=40e6);
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+window.PersoLieu=()=>{const it=L.it.find(x=>x.id===L.cur);if(!it)return null;const on=A.src&&isFinite(A.duration)&&A.duration>0,d=on?A.duration:it.du||0,t=on?A.currentTime:it.po||0;if(it.ty==='u'||!d||t<8)return null;return{k:'audio',h:'lecteur.html',t:it.n,c:'Lecteur',a:'',p:t/d,m:Math.max(1,Math.round((d-t)/60)),g:'coran',f:it.dn||t>d-15?1:0}};
 const A=new Audio();A.preload='metadata';A.setAttribute('playsinline','');
 let DBP=null;
 function db(){if(!DBP){DBP=new Promise((res,rej)=>{try{const r=indexedDB.open('perso-lecteur',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});DBP.catch(()=>{DBP=null})}return DBP}
