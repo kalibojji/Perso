@@ -149,7 +149,7 @@ function modPct(m){return Math.round(m.les.filter(l=>S.done[l.id]).length/m.les.
 function nextLes(){return ALL.find(l=>!S.done[l.id])}
 const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',rev:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',tool:'<path d="M14 7l3-3 3 3-3 3M4 20l9-9M15 13l5 5-2 2-5-5"/>',me:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>'};
 function svg(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
-function tabbar(a){return'<nav class="tabbar" aria-label="Navigation">'+[['home','Accueil'],['mods','Cours'],['rev','Réviser'],['tools','Calculs'],['me','Moi']].map(o=>'<button class="tb'+(a===o[0]?' on':'')+'" data-a="tab" data-v="'+o[0]+'"'+(a===o[0]?' aria-current="page"':'')+'>'+svg(IC[o[0]==='mods'?'book':o[0]==='tools'?'tool':o[0]])+'<span>'+o[1]+'</span></button>').join('')+'</nav>'}
+function tabbar(a){return'<nav class="tabbar" aria-label="Navigation">'+[['home','Début'],['mods','Cours'],['rev','Réviser'],['tools','Calculs'],['me','Moi']].map(o=>'<button class="tb'+(a===o[0]?' on':'')+'" data-a="tab" data-v="'+o[0]+'"'+(a===o[0]?' aria-current="page"':'')+'>'+svg(IC[o[0]==='mods'?'book':o[0]==='tools'?'tool':o[0]])+'<span>'+o[1]+'</span></button>').join('')+'</nav>'}
 const V={};
 V.home=()=>{
   const n=nextLes(),du=due().length,st=streak(),tot=ALL.filter(l=>S.done[l.id]).length;

@@ -1252,7 +1252,7 @@ function navHtml(){
   if(view.n==='run'||view.n==='place'||view.n==='spk'||view.n==='auth'||view.n==='convp')return '';
   const m={spk:'train',auth:'train',conv:'train',convp:'train',defi:'train',defires:'train',prog:'home',home:'home',lhub:'home',res:'home',train:'train',obj:'home',badges:'more',grem:'more'};const act=m[view.n]||'more';
   const due=dueIds().length;
-  const it=[['home','Accueil','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['train','S\'entraîner','<path d="M8 5v14l11-7z"/>'],['more','Plus','<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>']];
+  const it=[['home','Début','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['train','S\'entraîner','<path d="M8 5v14l11-7z"/>'],['more','Plus','<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>']];
   return '<nav class="tabbar" aria-label="Navigation">'+it.map(o=>'<button class="tb'+(act===o[0]?' on':'')+'" data-act="'+o[0]+'"'+(act===o[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+o[2]+'</svg><span>'+o[1]+(o[0]==='train'&&due?'<i class="bdg">'+(due>99?'99+':due)+'</i>':'')+'</span></button>').join('')+'</nav>';
 }
 function qFlashEF(w,id){return {k:'flash',p:'<span class="label">Anglais → français · de mémoire</span><div class="fr-big">'+esc(w.en)+'</div>',back:w.fr,speak:w.en,id:id,info:'<b>'+esc(w.en)+'</b>'+(window.PersoIpa?PersoIpa.s(w.en):'')+' · '+esc(w.fr)+'<div class="muted">'+esc(w.ex)+'</div>'}}

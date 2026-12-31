@@ -344,7 +344,7 @@ function rowHtml(w,g,i,showPips){
   return '<div class="w'+(w.x&&!SHARED?' x':'')+'"><div class="f"><div>'+esc(w.fr)+(p.note?' <span class="muted">('+esc(p.note)+')</span>':'')+'</div>'+plHtml(w)+pips+'</div><div class="ar">'+esc(p.main)+'</div></div>';
 }
 const IMMERSIVE=['bxs','lfx','vls','session','quiz','sent','gstep','gres','hello','xcard','cjday','svrev','rdal','txc','txd','q5c'];
-function go(v){try{rdStop()}catch(e){}try{qwClose()}catch(e){}try{const th=document.getElementById('twhost');if(th)th.innerHTML=''}catch(e){}closeZoom();clearInterval(qtimer);view=v;if(IMMERSIVE.indexOf(v.n)<0){try{history.pushState({v:JSON.parse(JSON.stringify(v))},'')}catch(e){}}render();window.scrollTo(0,0)}
+function go(v){try{rdStop()}catch(e){}try{qwClose()}catch(e){}try{const th=document.getElementById('twhost');if(th)th.innerHTML='';tsClose(1)}catch(e){}closeZoom();clearInterval(qtimer);view=v;if(IMMERSIVE.indexOf(v.n)<0){try{history.pushState({v:JSON.parse(JSON.stringify(v))},'')}catch(e){}}render();window.scrollTo(0,0)}
 window.addEventListener('popstate',e=>{const v=e.state&&e.state.v;try{rdStop()}catch(x){}closeZoom();clearInterval(qtimer);view=v||{n:'home'};render();window.scrollTo(0,0)});
 try{history.replaceState({v:{n:'home'}},'')}catch(e){}
 function mast(l){const gd=S.guide.done[l]!==undefined,p=lessonPct(l);return Math.round((gd?50:0)+Math.min(p,70)/70*50)}
@@ -3325,11 +3325,40 @@ function twMd(w){const m=mdIdx(),L=twCands(w),A=[];L.forEach(x=>{A.push(...qArt(
  r=qLook(m.mw,L)||qLook(m.mw,A);if(r)return {m:r,n:'dans une expression'};
  for(const s of sk){if(TWPL[s]){const q=qwMd(TWPL[s])||{ar:TWPL[s],fr:'',l:0,th:''};return {m:q,n:'pluriel de '+TWPL[s]}}}
  return null}
-function twOpen(w,el){document.querySelectorAll('.tw.cu').forEach(x=>x.classList.remove('cu'));if(el)el.classList.add('cu');const R=twMd(w),md=R&&R.m;let e=document.getElementById('twhost');
+function twPh(w,el){if(!el)return'';const T=tsN(w),B=T.length?tsFind(T.slice(0,1),tsN(tsTxt(tsBloc(el)))):null;return B?'<div style="margin-top:10px"><span class="label">La phrase</span><div class="ar" lang="ar" dir="rtl" style="font-size:21px;line-height:1.8">'+esc(B.e.ar)+'</div><div style="font-size:16px;font-weight:600;line-height:1.4">'+esc(B.e.fr)+'</div></div>':''}
+function twOpen(w,el){tsClose();document.querySelectorAll('.tw.cu').forEach(x=>x.classList.remove('cu'));if(el)el.classList.add('cu');const R=twMd(w),md=R&&R.m;let e=document.getElementById('twhost');
  if(!e){e=document.createElement('div');e.id='twhost';document.body.appendChild(e)}
  e.onclick=ev=>{const b=ev.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='s')speak(w);else if(b.dataset.q==='a'){twAdd(md.g,md.i);b.disabled=true;b.textContent='Ajouté à tes révisions'}else{e.innerHTML='';document.querySelectorAll('.tw.cu').forEach(x=>x.classList.remove('cu'))}};
  const body=R&&R.name?'<div style="font-weight:600">Prénom</div>':md?'<div style="font-weight:600">'+esc(md.fr||'')+(R.n?' <span class="muted" style="font-weight:400">('+esc(R.n)+')</span>':'')+'</div><div class="muted" style="font-size:14px;margin-top:4px">Forme du livre : <span class="ar" style="font-size:20px">'+esc(md.ar)+'</span>'+(md.l||md.th?' · '+qwWhere(md):'')+'</div>':'<div class="muted" style="font-size:14px">Petit mot de grammaire, ou forme non trouvée dans le vocabulaire.</div>';
- e.innerHTML='<div class="calsheet" role="dialog" aria-label="Mot du texte"><div class="ar" style="font-size:40px;margin:2px 0">'+esc(w.replace(/[.,،؟!:]/g,''))+'</div>'+body+''+(md&&md.i!=null?'<button class="btn" style="margin-top:8px" data-q="a">+ Ajouter à mes révisions</button>':'')+'<div class="cgrid two" style="margin-top:8px"><button class="btn" data-q="c">Fermer</button><button class="btn primary" data-q="s">'+SPK+'Écouter</button></div></div>'}
+ e.innerHTML='<div class="calsheet" role="dialog" aria-label="Mot du texte"><div class="ar" style="font-size:40px;margin:2px 0">'+esc(w.replace(/[.,،؟!:]/g,''))+'</div>'+body+twPh(w,el)+(md&&md.i!=null?'<button class="btn" style="margin-top:8px" data-q="a">+ Ajouter à mes révisions</button>':'')+'<div class="cgrid two" style="margin-top:8px"><button class="btn" data-q="c">Fermer</button><button class="btn primary" data-q="s">'+SPK+'Écouter</button></div></div>'}
+const TSX={ix:null,on:'',t:0};
+const tsN=t=>String(t).replace(/[^\u0621-\u0652\u0670\u0671\s]/g,' ').split(/\s+/).filter(w=>/[\u0621-\u064A]/.test(w));
+function tsIdx(){if(TSX.ix)return TSX.ix;const o=[],vu={};
+ const add=(ar,fr)=>{if(!ar||!fr)return;const w=tsN(ar);if(w.length<2)return;const k=' '+w.map(vf9N).join(' ')+' ',q=k+w.join(' ');if(vu[q])return;vu[q]=1;o.push({k,w,ar:String(ar).trim(),fr:String(fr).trim()})};
+ const two=(ar,fr)=>{add(ar,fr);const A=String(ar).match(/[^.؟?!]+[.؟?!]*/g)||[],B=String(fr).match(/[^.?!]+[.?!]*/g)||[],x=A.filter(z=>tsN(z).length),y=B.filter(z=>/[a-zà-ÿ]/i.test(z));if(x.length>1&&x.length===y.length)x.forEach((z,i)=>add(z,y[i]))};
+ const paires=v=>{if(!v||typeof v!=='object')return;if(Array.isArray(v)){if(typeof v[0]==='string'&&typeof v[1]==='string'&&/[\u0621-\u064A]/.test(v[0])&&!/[\u0621-\u064A]/.test(v[1])){two(v[0],v[1]);return}v.forEach(paires);return}
+  const ar=v.ar||v.a,fr=v.fr||v.f;if(typeof ar==='string'&&typeof fr==='string'&&/[\u0621-\u064A]/.test(ar)&&!/[\u0621-\u064A]/.test(fr))two(ar,fr);Object.keys(v).forEach(k=>{if(v[k]&&typeof v[k]==='object')paires(v[k])})};
+ [()=>SENT,()=>PHG,()=>FLT,()=>TEXTS,()=>DATA,()=>XD,()=>SU].forEach(f=>{try{paires(f())}catch(e){}});return TSX.ix=o}
+function tsFind(T,C){const t=' '+T.map(vf9N).join(' ')+' ',c=' '+C.map(vf9N).join(' ')+' ';let best=null;
+ tsIdx().forEach(e=>{if(e.k.indexOf(t)<0)return;const ctx=c.indexOf(e.k)>=0,ex=e.k===t;if(!ctx&&!(T.length>1&&ex))return;const R=ctx?C:T;let vo=0;e.w.forEach(w=>{if(R.indexOf(w)>=0)vo++});const s=(ex?1e6:0)+(ctx?1e5:0)+vo/e.w.length*1e3-e.w.length;if(!best||s>best.s)best={s,e,ex}});return best}
+function tsMot(w){let f='';try{f=gl9(w)||''}catch(e){}if(!f){const m=wLook(w);if(m)f=m.fr}return f}
+function tsBloc(el){let b=el&&el.nodeType===3?el.parentElement:el;const B=b&&b.closest('.ar,[lang="ar"],.ari');if(!B)return b;let r=B;while(r.parentElement&&r.parentElement.closest('.ar,[lang="ar"],.ari'))r=r.parentElement.closest('.ar,[lang="ar"],.ari');return r}
+const tsTxt=b=>{if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('small,sup').forEach(x=>x.remove());return c.textContent};
+function tsHtml(T,C){const B=tsFind(T,C),G=T.slice(0,14).map(w=>[w,tsMot(w)]);let h='';
+ if(B&&B.ex)h+='<div style="font-weight:600;font-size:18px;line-height:1.4">'+esc(B.e.fr)+'</div>';
+ if(T.length>1||!B||!B.ex)h+='<div style="margin-top:8px"><span class="label">Mot à mot</span>'+G.map(g=>'<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:4px 0"><span style="font-size:15px">'+(g[1]?esc(g[1]):'<span class="muted">pas trouvé</span>')+'</span><span class="ar" lang="ar" dir="rtl" style="font-size:22px;white-space:nowrap">'+esc(g[0])+'</span></div>').join('')+'</div>';
+ if(B&&!B.ex)h+='<div style="margin-top:10px"><span class="label">La phrase entière</span><div class="ar" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">'+esc(B.e.ar)+'</div><div style="font-weight:600;font-size:16px;line-height:1.4">'+esc(B.e.fr)+'</div></div>';
+ if(!B&&T.length>1)h+='<p class="note" style="margin:8px 0 0">Cette phrase n\'est pas dans ton cours : seul le sens de chaque mot est donné.</p>';return h}
+function tsShow(T,C){let e=document.getElementById('tshost');if(!e){e=document.createElement('div');e.id='tshost';document.body.appendChild(e)}
+ const w=document.getElementById('twhost');if(w)w.innerHTML='';
+ e.onclick=ev=>{const b=ev.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='s')speak(T.join(' '));else tsClose(1)};
+ e.innerHTML='<div class="calsheet" role="dialog" aria-label="Traduction de la sélection" style="max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch"><div class="ar" lang="ar" dir="rtl" style="font-size:28px;line-height:1.7;margin:2px 0">'+esc(T.join(' '))+'</div>'+tsHtml(T,C)+'<div class="cgrid two" style="margin-top:10px"><button class="btn" data-q="c">Fermer</button><button class="btn primary" data-q="s">'+SPK+'Écouter</button></div></div>'}
+function tsClose(d){const e=document.getElementById('tshost');if(e)e.innerHTML='';if(d){TSX.on='';const s=window.getSelection&&getSelection();if(s&&s.removeAllRanges)s.removeAllRanges()}}
+function tsSel(){const s=window.getSelection&&getSelection();if(!s||!s.rangeCount||s.isCollapsed){TSX.on='';return}
+ const r=s.getRangeAt(0),app=document.getElementById('app'),n=r.commonAncestorContainer;if(!app||!app.contains(n))return;const E=n.nodeType===1?n:n.parentElement;if(E.closest('input,textarea,[contenteditable]'))return;
+ const q=r.cloneRange();let a=q.startContainer,i=q.startOffset;if(a.nodeType===3){while(i>0&&/\S/.test(a.data[i-1]))i--;q.setStart(a,i)}let b=q.endContainer,j=q.endOffset;if(b.nodeType===3&&j>0){while(j<b.data.length&&/\S/.test(b.data[j]))j++;q.setEnd(b,j)}
+ const T=tsN(tsTxt(q.cloneContents()));if(!T.length||T.length>40)return;const k=T.join(' ');if(TSX.on===k)return;TSX.on=k;let C=[];const f=tsBloc(a),l=tsBloc(b);if(f)C=tsN(tsTxt(f));if(l&&l!==f)C=C.concat(tsN(tsTxt(l)));tsShow(T,C.length>=T.length?C:T)}
+document.addEventListener('selectionchange',()=>{clearTimeout(TSX.t);TSX.t=setTimeout(tsSel,450)});
 function txSentHtml(x,fr){let h='<div class="card" style="margin-top:12px;padding-block:6px">';x.s.forEach((s,k)=>{h+='<div class="ex" id="tx'+k+'"><div class="ar sar" dir="rtl" lang="ar" style="line-height:2.1">'+s[0].split(' ').map(w=>/[ء-ي]/.test(w)?'<span class="tw" data-act="txw" data-w="'+esc(w)+'">'+esc(w)+'</span>':esc(w)).join(' ')+'</div>'+(fr?'<div class="fr" style="font-size:14.5px">'+esc(s[1])+'</div>':'')+'<button class="speak" data-act="speak" data-t="'+esc(s[0])+'">'+SPK+'Écouter</button></div>'});return h+'</div>'}
 function txIdxL(l){return TEXTS.findIndex(x=>x.l===l&&!x.rev)}
 function txClean(w){return String(w).replace(/[.,،؟!:؛«»]/g,'')}
