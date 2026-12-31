@@ -191,19 +191,28 @@ function grille(v,w,h,pc){
   return(x,y)=>{const u=Math.max(0,Math.min(W-1.001,x/T-.5)),z=Math.max(0,Math.min(H-1.001,y/T-.5)),i=Math.floor(u),j=Math.floor(z),a=u-i,b=z-j,i2=Math.min(W-1,i+1),j2=Math.min(H-1,j+1);return(s[j*W+i]*(1-a)+s[j*W+i2]*a)*(1-b)+(s[j2*W+i]*(1-a)+s[j2*W+i2]*a)*b};
 }
 function encre(cv){
-  const w=cv.width,h=cv.height,d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,N=w*h,g=new Float32Array(N),c=new Float32Array(N);
-  for(let i=0,j=0;i<N;i++,j+=4){g[i]=Math.min(d[j],d[j+1]);c[i]=d[j+2]-d[j]}
+  const w=cv.width,h=cv.height,d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,N=w*h,g=new Float32Array(N),c=new Float32Array(N),q=[];
+  for(let i=0,j=0;i<N;i++,j+=4)g[i]=Math.max(d[j],d[j+1]);
+  const fm=grille(g,w,h,.7);for(let y=8;y<h;y+=17)for(let x=8;x<w;x+=17){const j=(y*w+x)*4,b=fm(x,y);if(b>90&&g[y*w+x]>.93*b)q.push(d[j+2]/Math.max(1,d[j]))}
+  q.sort((p,r)=>p-r);const G=q.length?Math.max(1,Math.min(3,1.17/Math.max(.2,q[q.length>>1]))):1;
+  const jaune=q.length&&q[q.length>>1]<.9;
+  for(let i=0,j=0;i<N;i++,j+=4){g[i]=Math.min(d[j],d[j+1]);c[i]=d[j+2]*G-d[j]}
   const fg=grille(g,w,h,.7),fc=grille(c,w,h,.5),m=new Uint8Array(N),k=new Float32Array(N),e=new Float32Array(N);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,b=fg(x,y);if(b<45)continue;const v=1-g[i]/b;k[i]=v;if(v>.17){m[i]=1;e[i]=c[i]-fc(x,y)}}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,b=fg(x,y);if(b<(jaune?32:45))continue;const v=1-g[i]/b;k[i]=v;if(v>.17){m[i]=1;e[i]=c[i]-fc(x,y)}}
   const C=comps(m,w,h),S=C.st;for(let i=1;i<=C.n;i++){S[i].k=0;S[i].c=0}
   for(let i=0;i<N;i++){const l=C.l[i];if(l){const s=S[l];if(k[i]>s.k)s.k=k[i];s.c+=e[i]}}
   for(let i=1;i<=C.n;i++)S[i].c/=S[i].a;
-  return{C,w,h};
+  return{C,w,h,jaune};
+}
+function seuil(S,jaune){
+  const Q=S.filter(s=>s.a>=130&&Math.max(s.w,s.h)>=26).map(s=>Math.max(-30,Math.min(30,s.c))).sort((a,b)=>a-b),n=Q.length;if(n<12)return[6,3];
+  let t=0,g=0,bv=-1,b=6;Q.forEach(v=>t+=v);for(let i=0;i<n-1;i++){g+=Q[i];const p=(i+1)/n,m1=g/(i+1),m2=(t-g)/(n-i-1),v=p*(1-p)*(m2-m1)*(m2-m1);if(v>bv){bv=v;b=(Q[i]+Q[i+1])/2}}
+  const H=Q.filter(v=>v>b),m=H.length?H[H.length>>1]:12,K=Q.filter(v=>v<=b);if(jaune&&H.length>5&&K.length>5&&m>-9&&m-K[K.length>>1]>9)return[Math.max(-13,Math.min(4,b)),Math.max(-14,Math.min(3,b-1.5))];return[Math.max(1.5,Math.min(7,Math.max(b,m*.5))),Math.max(.8,Math.min(3,m*.33))];
 }
 function lignes(E,noir){
-  const{C,w,h}=E,S=C.st.slice(1).filter(s=>s.a>=7&&s.k>.22&&s.w<w*.5&&s.h<h*.12);
-  const G=S.filter(s=>s.a>=130&&(noir||s.c>7)&&Math.max(s.w,s.h)>=26);
-  if(G.length<2)return[];
+  const{C,w,h}=E,S=C.st.slice(1).filter(s=>s.a>=7&&s.k>.22&&s.w<Math.max(w*.5,Math.min(w*.95,300))&&s.h<Math.max(h*.12,Math.min(h*.85,230))),[TB,TP]=noir?[0,0]:seuil(S,E.jaune);
+  const G=S.filter(s=>s.a>=130&&(noir||s.c>TB)&&Math.max(s.w,s.h)>=26);
+  if(!G.length)return[];
   const hs=G.map(s=>s.h).sort((a,b)=>a-b),H=hs[Math.floor(hs.length*.7)];
   G.forEach(s=>{const p=new Float32Array(s.h);for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)if(C.l[(s.y+y)*w+s.x+x]===s.i)p[y]++;let b=0,v=-1;for(let y=0;y<s.h;y++){const t=(p[y-1]||0)+2*p[y]+(p[y+1]||0);if(t>=v){v=t;b=y}}s.b=s.y+b;s.pl=v/4});
   const T=G.filter(s=>s.pl>=.55*H||s.h>=.8*H).sort((a,b)=>b.x-a.x),L=[];
@@ -217,10 +226,10 @@ function lignes(E,noir){
   for(let i=0;i<L.length;i++)for(let j=L.length-1;j>i;j--){
     const a=L[i].g,b=L[j].g,ax=Math.min(...a.map(s=>s.x)),aX=Math.max(...a.map(s=>s.x+s.w)),bx=Math.min(...b.map(s=>s.x)),bX=Math.max(...b.map(s=>s.x+s.w));
     const pet=a.length<b.length?a:b,gr=pet===a?b:a,px=Math.min(...pet.map(s=>s.x)),pX=Math.max(...pet.map(s=>s.x+s.w));
-    if(pet.length>2||pX-px>2.2*H)continue;
+    if((pet.length>2||pX-px>2.2*H)&&!(L.length===2&&pet.length<5&&pX-px<.75*(Math.max(aX,bX)-Math.min(ax,bx))&&pet.every(s=>s.h<1.05*H)))continue;
     if(Math.max(ax,bx)-Math.min(aX,bX)>1.5*H)continue;
     const cy=pet.reduce((u,s)=>u+s.cy,0)/pet.length,v=gr.slice().sort((u,s)=>Math.abs(u.cx-px)-Math.abs(s.cx-px))[0];
-    if(Math.abs(cy-v.b)<.75*H){L[i].g=gr.concat(pet);L[i].b=B(v);L.splice(j,1)}
+    if(Math.abs(cy-v.b)<(L.length===2?1.9:.75)*H){L[i].g=gr.concat(pet);L[i].b=B(v);L.splice(j,1)}
   }
   const out=[];
   L.forEach(l=>{
@@ -233,7 +242,7 @@ function lignes(E,noir){
   const by=(l,x)=>l.a*x+l.b;
   const own=new Int32Array(C.n+1).fill(-1),corps=out.map(()=>[]);
   const dedans=(s,l)=>{const y=by(l,s.cx);return s.y<=y+.15*H&&s.y+s.h>=y-.22*H&&s.h<2.2*H};
-  const B2=S.filter(s=>s.a>=45&&(noir||s.c>3)&&Math.max(s.w,s.h)>=.24*H&&(s.a>=130||Math.min(s.w,s.h)>=.17*H));B2.forEach(s=>{if(s.b===undefined)s.b=s.y+s.h*.8});
+  const B2=S.filter(s=>s.a>=45&&(noir||s.c>TP)&&Math.max(s.w,s.h)>=.24*H&&(s.a>=130||Math.min(s.w,s.h)>=.17*H));B2.forEach(s=>{if(s.b===undefined)s.b=s.y+s.h*.8});
   for(let k=0;k<6;k++){
     let g=0;
     B2.forEach(s=>{
@@ -325,12 +334,61 @@ function finale(l){
 const pause=()=>new Promise(r=>setTimeout(r,0));
 let MES=null;
 function largeur(t){if(!MES)MES=document.createElement('canvas').getContext('2d');MES.font='45px PersoLecture';MES.direction='rtl';return MES.measureText(t).width/34}
+function sens(src){
+  const k=Math.min(1,1000/Math.max(src.width,src.height)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(src.width*k));c.height=Math.max(8,Math.round(src.height*k));
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);const w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data,N=w*h,g=new Float32Array(N);
+  for(let i=0,j=0;i<N;i++,j+=4)g[i]=(d[j]+d[j+1])/2;
+  const f=grille(g,w,h,.7),m=new Uint8Array(N);for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X,b=f(X,y);if(b>=45&&1-g[i]/b>.16)m[i]=1}
+  const C=comps(m,w,h),pt=[],ok=new Uint8Array(C.n+1);for(let i=1;i<=C.n;i++){const s=C.st[i];ok[i]=s.a>5&&Math.max(s.w,s.h)<Math.max(w,h)*.16&&s.a<s.w*s.h*.85?1:0}
+  for(let i=0;i<N;i++)if(C.l[i]&&ok[C.l[i]])pt.push(i%w,(i/w)|0);
+  const pas=Math.max(1,Math.ceil(pt.length/2/30000)),D=Math.ceil(Math.hypot(w,h)),LB=150,NB=Math.ceil(2*D/LB)+1,HH=new Float32Array(NB*(2*D+8)),note=a=>{const s=Math.sin(a),t=Math.cos(a),Z=2*D+8;HH.fill(0);let n=0;for(let i=0;i<pt.length;i+=2*pas){const x=pt[i],y=pt[i+1],v=y*t-x*s+D,q=Math.floor(v),z=v-q,b=Math.floor((x*t+y*s+D)/LB)*Z;HH[b+q]+=1-z;HH[b+q+1]+=z;n++}let e=0;for(let b=0;b<NB;b++){const o=b*Z;let T=0;for(let i=4;i<Z-4;i++){const u=HH[o+i]+HH[o+i-1]+HH[o+i+1]-(HH[o+i+4]+HH[o+i+3]+HH[o+i-3]+HH[o+i-4])*.75;if(u>0)T+=u*u}e+=T}return e/Math.max(1,n)/pas};
+  if(pt.length<60)return{a:0,q:0};
+  const cher=b=>{let A=b,M=-1;for(let t=-22;t<=22;t++){const v=note(b+t*Math.PI/180)*(t===0?1.02:1);if(v>M){M=v;A=b+t*Math.PI/180}}const c0=A;for(let t=-4;t<=4;t++){const v=note(c0+t*Math.PI/720);if(v>M){M=v;A=c0+t*Math.PI/720}}return{A,M}};
+  const p=cher(0),v=cher(Math.PI/2);return p.M*1.08>=v.M?{a:p.A,q:0,p:p.M,v:v.M}:{a:v.A,q:1,p:p.M,v:v.M};
+}
+function tourne(src,a,k,zone){
+  const w=src.width,h=src.height,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a)),W=w*ca+h*sa,H=w*sa+h*ca,z=zone||{x:0,y:0,w:W,h:H},c=document.createElement('canvas');c.width=Math.max(8,Math.round(z.w*k));c.height=Math.max(8,Math.round(z.h*k));
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.setTransform(k,0,0,k,-z.x*k,-z.y*k);x.translate(W/2,H/2);x.rotate(-a);x.drawImage(src,-w/2,-h/2);x.setTransform(1,0,0,1,0,0);return{c,W,H};
+}
+async function lirePhoto(src,opt){
+  opt=opt||{};const dit=opt.dit||(()=>0),nat=opt.nat||1;dit(.02);await pause();
+  const S=sens(src);await pause();let best=null,jn=0;
+  const essai=async(a,p0,p1,bas,nr)=>{
+    const D=Math.max(src.width*Math.abs(Math.cos(a))+src.height*Math.abs(Math.sin(a)),src.width*Math.abs(Math.sin(a))+src.height*Math.abs(Math.cos(a)));
+    let k=Math.min(1,2400/D),T=tourne(src,a,k),E=encre(T.c);await pause();jn=E.jaune;E.terne=E.jaune;E.jaune=E.jaune&&bas;let EE=E;let L=lignes(E,nr),no=0;
+    if(!L.length){const Q=lignes(E,1);if(Q.length&&Q.length<45){L=Q;no=1}}
+    if(L.length){
+      const H=L[0].H,m=2.2*H,x0=Math.max(0,Math.min(...L.map(l=>l.x))-m),y0=Math.max(0,Math.min(...L.map(l=>l.y))-m),x1=Math.min(T.c.width,Math.max(...L.map(l=>l.x+l.w))+m),y1=Math.min(T.c.height,Math.max(...L.map(l=>l.y+l.h))+m);
+      let q=k*Math.max(.6,Math.min(2.6,68/H));const zw=(x1-x0)/k,zh=(y1-y0)/k;q=Math.min(q,Math.sqrt(5.6e6/(zw*zh)));
+      if(q/k>1.15||q/k<.8){T=tourne(src,a,q,{x:x0/k,y:y0/k,w:zw,h:zh});EE=null}
+    }
+    const r=await analyser(T.c,Object.assign({},opt,{bas,nr,E:EE,net:L.length?L[0].H/k*nat:99,dit:v=>dit(p0+(p1-p0)*v)}));r.cv=T.c;r.a=a;return r;
+  };
+  const fort=r=>opt.ex?r.pts>=.1&&r.part>.3:r.pts>=.13&&r.part>=.5&&(r.n>2||r.pts>=.27);
+  best=await essai(S.a,.04,.7);
+  if(jn&&!fort(best)||jn&&best.part<.85){const r=await essai(S.a,.6,.75,1);if(r.tot*Math.min(1,r.part+.2)>best.tot*Math.min(1,best.part+.2))best=r}
+  if(opt.zone){const r=await essai(S.a,.6,.75,0,1);if(r.tot>best.tot)best=r}
+  if(!fort(best)){const r=await essai(S.a+Math.PI,.7,.9);if(r.tot>best.tot)best=r}
+  if(!fort(best)&&S.q!==undefined&&Math.max(S.p,S.v)<1.5*Math.min(S.p,S.v)){const b=S.a+(S.q?-1:1)*Math.PI/2,r=await essai(b,.9,.97);if(r.tot>best.tot)best=r;if(!fort(best)){const t=await essai(b+Math.PI,.9,.97);if(t.tot>best.tot)best=t}}
+  best.sur=fort(best);dit(1);return best;
+}
+function juger(l,e,j,t,P,o){
+  const a=e.a[j],n=l.f.n;if(!t){let b=9;ecr(a).forEach(u=>{const d=cl(l,u,P)/n;if(d<b){b=d;t=u}});if(!t)t=a.b||a.t}
+  const d0=cl(l,t,P);if(o.terne)return{ex:e,j,t,a,d:d0/n,v:null,fv:'',pt:0,l,s:'voir'};
+  let bv=null;variantes(t).forEach(v=>{const d=cl(l,v.t,P)-d0;if(!bv||d<bv.d)bv={d,...v}});
+  const fl=o.net!==undefined&&o.net<42?2.4:1;let v=bv&&bv.d<fl*(/؟./.test(a.t)?-4:t.trim().endsWith(bv.w)?bv.k==='fin'?-1:-1.5:-2.2)?bv:null;const fi=finale(l),z=t.replace(/\s*؟$/,'').slice(-1);let fv='',pt=0;
+  if(fi&&l.H>50&&/ة[\u064B-\u0650]?$/.test(t)&&!fi.pts)pt='ة';
+  if(!pt&&!v&&l.H>50&&/[شثة]/.test(t)){const m=details(l,t,P[0]).find(x=>!x.n);if(m)pt=m.c}
+  if(!v&&fi&&fi.c&&fi.c!=='?'&&/[\u064B-\u0650]/.test(z)&&fi.c!==z&&!/؟$/.test(t)&&!(fi.c==='\u064E'&&z==='\u064B'))fv=fi.c;
+  if(!v&&!fv&&fi&&!fi.c&&/[\u064C\u064F]/.test(z)&&l.H>50)fv='0';
+  return{ex:e,j,t,a,d:d0/n,v,fv,pt,l,s:d0/n>.6||o.doute?'flou':v?'faute':fv?'fin':pt?'pts':'ok'};
+}
 async function analyser(cv,opt){
   opt=opt||{};const P=await polices(),dit=opt.dit||(()=>0);dit(.05);await pause();
-  const E=encre(cv);await pause();let L=lignes(E),noir=0;if(!L.length||L.length===1&&L[0].lar<2){const Q=lignes(E,1);if(Q.length>L.length&&Q.length<40){L=Q;noir=1}}dit(.2);await pause();
-  if(!L.length)return{ex:null,l:[]};
+  const E=opt.E||encre(cv);await pause();E.terne=E.terne||E.jaune;E.jaune=E.jaune&&opt.bas;let L=lignes(E,opt.nr),noir=0;if(!opt.nr&&(!L.length||L.length===1&&L[0].lar<2)){const Q=lignes(E,1);if(Q.length>L.length&&Q.length<40){L=Q;noir=1}}dit(.2);await pause();
+  if(!L.length)return{ex:null,l:[],tot:0,pts:0,part:0};
   L.forEach(l=>{l.f=traits(l.m,l.w,l.h)});
-  const V=L.filter(l=>l.f);if(!V.length)return{ex:null,l:[]};
+  const V=L.filter(l=>l.f);if(!V.length)return{ex:null,l:[],tot:0,pts:0,part:0};
   let EX=cle();if(opt.ex)EX=EX.filter(e=>e.id===opt.ex);else if(opt.l)EX=EX.filter(e=>e.l===opt.l);
   const cand=EX.map(e=>{
     const g=V.map(l=>{let b=9;e.a.forEach(a=>ecr(a).forEach(t=>{const r=Math.abs(Math.log(largeur(t)/l.lar));if(r<b)b=r}));return Math.max(0,.4-b)}).sort((a,b)=>b-a).slice(0,e.a.length);
@@ -353,20 +411,12 @@ async function analyser(cv,opt){
   let G=blocs(R,V.length,opt);const out=[];
   if(noir&&!opt.ex){const k=G.reduce((a,g)=>a+g.p.length,0),z=G.reduce((a,g)=>a+g.gain,0);if(k<.6*V.length||z<.13*k)G=[]}
   for(const g of G){
-    for(const[i,j]of g.p){
-      const l=V[i],a=g.e.a[j],t=g.co[i][j].t,n=l.f.n,d0=cl(l,t,P);let bv=null;
-      variantes(t).forEach(v=>{const d=cl(l,v.t,P)-d0;if(!bv||d<bv.d)bv={d,...v}});
-      let v=bv&&bv.d<(/؟./.test(a.t)?-4:bv.k==='fin'?-1:-1.5)?bv:null;const fi=finale(l),z=t.replace(/\s*؟$/,'').slice(-1);let fv='',pt=0;if(fi&&l.H>50&&/ة[\u064B-\u0650]?$/.test(t)&&!fi.pts)pt='ة';
-      if(!pt&&!v&&l.H>50&&/[شثة]/.test(t)){const m=details(l,t,P[0]).find(x=>!x.n);if(m)pt=m.c}
-      if(!v&&fi&&fi.c&&fi.c!=='?'&&/[\u064B-\u0650]/.test(z)&&fi.c!==z&&!/؟$/.test(t)&&!(fi.c==='\u064E'&&z==='\u064B'))fv=fi.c;
-      if(!v&&!fv&&fi&&!fi.c&&/[\u064C\u064F]/.test(z)&&l.H>50)fv='0';
-      out.push({ex:g.e,j,t,a,d:d0/n,v,fv,pt,l,s:d0/n>.6?'flou':v?'faute':fv?'fin':pt?'pts':'ok'});
-    }
+    for(const[i,j]of g.p)out.push(juger(V[i],g.e,j,g.co[i][j].t,P,{net:opt.net,terne:E.terne,doute:g.co[i].some((c,k)=>k!==j&&c.d<g.co[i][j].d-(V.length<3?0:.06)&&NV(c.t)!==NV(g.co[i][j].t))}));
     dit(.9);await pause();
   }
   const pris=new Set(out.map(o=>o.l));V.forEach(l=>{if(!pris.has(l))out.push({ex:null,l})});
   out.sort((a,b)=>a.l.y-b.l.y);dit(1);
-  return{ex:G.map(g=>g.e),l:out,top:R.slice(0,4).map(r=>[r.e.id,+gain(r).toFixed(2)]),n:V.length,noir};
+  return{ex:G.map(g=>g.e),l:out,top:R.slice(0,4).map(r=>[r.e.id,+gain(r).toFixed(2)]),n:V.length,noir,terne:!!E.terne,net:opt.net,tot:G.reduce((a,g)=>a+g.gain,0),pts:G.length?G.reduce((a,g)=>a+g.gain,0)/G.reduce((a,g)=>a+g.p.length,0):0,part:G.reduce((a,g)=>a+g.p.length,0)/V.length};
 }
 const SAUT=.62;
 function chemin(co,m,sel){
@@ -394,7 +444,7 @@ function blocs(R,n,opt){
 }
 async function ouvrir(file){
   const u=URL.createObjectURL(file);
-  try{const im=new Image();im.src=u;await im.decode();return toile(im,im.naturalWidth,im.naturalHeight)}finally{URL.revokeObjectURL(u)}
+  try{const im=new Image();await new Promise((k,n)=>{im.onload=k;im.onerror=n;im.src=u});if(im.decode)await im.decode().catch(()=>0);return toile(im,im.naturalWidth,im.naturalHeight)}finally{URL.revokeObjectURL(u)}
 }
 function toile(im,w,h,r){
   r=r||{x:0,y:0,w:1,h:1};const sw=w*r.w,sh=h*r.h,k=Math.min(1,2576/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
@@ -406,7 +456,8 @@ const AR='font-family:var(--font-ar);direction:rtl;text-align:right;line-height:
 const nom=e=>'Leçon '+e.l+(e.p?' ('+({A:'أ',B:'ب',C:'ج'})[e.p]+')':'')+(/^\d+$/.test(e.e)?' · Exercice '+e.e:'');
 const surl=h=>esc(h).replace(/\[([^\]]+)\]/g,'<b style="font-weight:400;color:var(--accent,inherit);border-bottom:2px solid currentColor">$1</b>');
 const VO={'\u064C':'deux damma ـٌ','\u064F':'damma ـُ','\u0650':'kasra ـِ','\u064D':'deux kasra ـٍ','\u064E':'fatha ـَ','\u064B':'deux fatha ـً'};
-const ST={ok:['Correspond','var(--good,#1d6b3a)'],faute:['Différence trouvée','var(--bad,#b3261e)'],fin:['Regarde la fin','#8a5a00'],pts:['Regarde les points','#8a5a00'],flou:['Mal lu','#8a5a00'],juste:['Juste','var(--good,#1d6b3a)'],non:['À revoir','var(--bad,#b3261e)']};
+const ST={ok:['Correspond','var(--good,#1d6b3a)'],faute:['Différence trouvée','var(--bad,#b3261e)'],fin:['Regarde la fin','var(--warn,#8a5a00)'],pts:['Regarde les points','var(--warn,#8a5a00)'],flou:['Mal lu','var(--warn,#8a5a00)'],voir:['Compare toi-même','var(--warn,#8a5a00)'],juste:['Juste','var(--good,#1d6b3a)'],non:['À revoir','var(--bad,#b3261e)']};
+const FX={ok:'#1d6b3a',juste:'#1d6b3a',faute:'#b3261e',non:'#b3261e',fin:'#8a5a00',pts:'#8a5a00',flou:'#8a5a00',voir:'#8a5a00'};
 const KH='perso.medphoto';
 const lire=()=>{try{const v=JSON.parse(localStorage.getItem(KH)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 let Z=null,BOX=null,SRC=null,RES=null,BUSY=0;
@@ -416,41 +467,81 @@ function dire(x){
   if(x.s==='fin'&&x.fv==='0')return'Je ne vois pas la dernière voyelle au-dessus du mot.';
   if(x.s==='fin')return'La dernière voyelle ressemble à '+VO[x.fv]+'.';
   if(x.s==='pts')return'Je ne vois pas les points du <span lang="ar">'+x.pt+'</span>.';
+  if(x.s==='voir')return'La lumière est trop jaune pour vérifier les voyelles.';
   if(x.s==='flou')return'L\'écriture est difficile à lire ici : compare toi-même.';
   return'';
 }
 function options(sel){let l=0,h='';cle().forEach(e=>{if(e.l!==l){if(l)h+='</optgroup>';l=e.l;h+='<optgroup label="Leçon '+l+'">'}h+='<option value="'+e.id+'"'+(sel===e.id?' selected':'')+'>'+esc(nom(e).replace(/^Leçon \d+ ?/,'').replace(/^· /,'')||'')+(/^\d+$/.test(e.e)?' : ':'')+esc(e.t)+'</option>'});return h+(l?'</optgroup>':'')}
 function vignette(l){
-  const m=Math.round(l.H*.2),x=Math.max(0,l.x-m),y=Math.max(0,l.y+Math.round(l.H*.15)),w=Math.min(SRC.width-x,l.w+2*m),h=Math.min(SRC.height-y,l.h-Math.round(l.H*.25)),c=document.createElement('canvas'),k=Math.min(1,900/w);
-  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(SRC,x,y,w,h,0,0,c.width,c.height);c.style.cssText='display:block;max-width:100%;max-height:120px;height:auto;margin-left:auto;border-radius:8px';c.setAttribute('role','img');c.setAttribute('aria-label','Ta ligne sur la photo');return c;
+  const m=Math.round(l.H*.2),x=Math.max(0,l.x-m),y=Math.max(0,l.y+Math.round(l.H*.15)),w=Math.min(RES.cv.width-x,l.w+2*m),h=Math.min(RES.cv.height-y,l.h-Math.round(l.H*.25)),c=document.createElement('canvas'),k=Math.min(1,900/w);
+  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(RES.cv,x,y,w,h,0,0,c.width,c.height);c.style.cssText='display:block;max-width:100%;max-height:120px;height:auto;margin-left:auto;border-radius:8px';c.setAttribute('role','img');c.setAttribute('aria-label','Ta ligne sur la photo');return c;
 }
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.style.cssText=c;if(h!==undefined)e.innerHTML=h;return e};
+function bouton(t,f,c){const b=el('button',c||'flex:1;min-height:46px;padding:0 8px;font-size:15px');b.type='button';b.className='btn';b.textContent=t;b.onclick=f;return b}
+function garder(){const y=window.scrollY;noter();rendu();suivi();window.scrollTo(0,y)}
+async function placer(x,v){
+  const i=RES.l.indexOf(x);if(i<0)return;
+  if(v==='')RES.l[i]={ex:null,l:x.l};else{const[id,j]=v.split('#'),e=cle().find(q=>q.id===id);if(!e)return;const P=await polices();RES.l[i]=Object.assign(juger(x.l,e,+j,'',P,{net:RES.net,terne:RES.terne}),{main:1});if(!RES.ex.includes(e))RES.ex.push(e)}
+  RES.ex=RES.ex.filter(e=>RES.l.some(q=>q.ex===e));garder();
+}
+function numeros(x){
+  const E=RES.ex.length?RES.ex:[],s=el('select','width:100%;margin-top:8px');s.className='search sel';s.setAttribute('aria-label','Numéro de cette ligne dans le livre');
+  let h='<option value="" disabled'+(x.ex?'':' selected')+'>Choisir le numéro</option>';E.forEach(e=>{h+='<optgroup label="'+esc(nom(e))+'">'+e.a.slice(0,90).map((a,j)=>'<option value="'+e.id+'#'+j+'"'+(x.ex===e&&x.j===j?' selected':'')+'>'+(j+1)+'. '+esc(a.b||a.t)+'</option>').join('')+'</optgroup>'});
+  if(x.ex)h+='<option value="">Aucune de ces réponses</option>';s.innerHTML=h;s.onchange=()=>placer(x,s.value);return s;
+}
+function carte(x){
+  const e=x.ex,s=etat(x),d=el('div','padding:12px 14px;margin-top:8px;border-left:4px solid '+ST[s][1]);d.className='card phx';d.dataset.i=RES.l.indexOf(x);
+  d.appendChild(vignette(x.l));const q=el('div',AR+';font-size:25px;margin-top:6px',surl(x.a.h));q.lang='ar';d.appendChild(q);
+  d.appendChild(el('div','font-size:15px;margin-top:4px','<b style="color:'+ST[s][1]+'">'+(e.num?'N° '+(x.j+1)+' · ':'')+(e.libre&&s!=='ok'&&s!=='juste'&&s!=='non'?'Autre réponse ?':ST[s][0])+'</b>'+(x.moi?'':(' '+dire(x)))));
+  const b=el('div','display:flex;gap:8px;margin-top:8px');
+  [['juste','C\'est juste'],['non','J\'ai une faute']].forEach(([k,l])=>{const u=bouton(l,()=>{x.moi=x.moi===k?'':k;x.vu=1;garder()},'flex:1;min-height:46px;padding:0 8px;font-size:15px'+(x.moi===k?';border-color:'+ST[k][1]+';font-weight:700':''));u.setAttribute('aria-pressed',x.moi===k?'true':'false');b.appendChild(u)});
+  d.appendChild(b);const m=el('details','margin-top:6px','<summary style="font-size:15px;min-height:44px;display:flex;align-items:center">Ce n\'est pas cette réponse</summary>');m.addEventListener('toggle',()=>{if(m.open&&!m.querySelector('select'))m.appendChild(numeros(x))});d.appendChild(m);return d;
+}
+function plan(){
+  const c=RES.cv,L=RES.l;if(!L.length)return null;const H=L[0].l.H,x0=Math.max(0,Math.min(...L.map(x=>x.l.x))-1.9*H),y0=Math.max(0,Math.min(...L.map(x=>x.l.y))),x1=Math.min(c.width,Math.max(...L.map(x=>x.l.x+x.l.w))+H),y1=Math.min(c.height,Math.max(...L.map(x=>x.l.y+x.l.h))),w=x1-x0,h=y1-y0,k=Math.min(1,1000/w),z=document.createElement('canvas');
+  z.width=Math.round(w*k);z.height=Math.round(h*k);z.getContext('2d').drawImage(c,x0,y0,w,h,0,0,z.width,z.height);z.style.cssText='display:block;width:100%;height:auto';z.setAttribute('role','img');z.setAttribute('aria-label','Ta photo avec les lignes lues');
+  const o=el('div','position:relative;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid var(--line)');o.className='phm';o.appendChild(z);
+  const su=RES.sur||RES.oui;L.forEach((y,i)=>{const x=su?y:{l:y.l},s=x.ex?etat(x):'',q=x.ex?FX[s]:'#5b5b66',bon=s==='ok'||s==='juste',b=el('button','position:absolute;left:'+(100*(x.l.x-x0-H*.2)/w)+'%;top:'+(100*(x.l.y+x.l.h*.2-y0)/h)+'%;width:'+(100*(x.l.w+H*.4)/w)+'%;height:'+(100*x.l.h*.62/h)+'%;min-height:0;padding:0;margin:0;border:2px '+(x.ex?'solid':'dashed')+' '+q+';border-radius:8px;background:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.6)','<span style="position:absolute;right:100%;margin-right:3px;top:50%;transform:translateY(-50%);white-space:nowrap;min-width:20px;padding:0 4px;height:20px;border-radius:7px;background:'+q+';color:#fff;font:700 13px/20px system-ui,sans-serif;text-align:center">'+(x.ex?(bon?'✓':'!')+(x.ex.num?' '+(x.j+1):''):'?')+'</span>');b.type='button';b.setAttribute('aria-label',(x.ex?(x.ex.num?'Numéro '+(x.j+1)+' : ':'')+ST[s][0]:'Ligne non reconnue'));b.onclick=()=>{const t=BOX.querySelector('.phx[data-i="'+i+'"]');if(!t)return;const p=t.closest('details.phg');if(p)p.open=true;t.scrollIntoView({block:'center',behavior:'smooth'})};o.appendChild(b)});
+  return o;
+}
+function outils(o){const b=el('div','display:flex;gap:8px;margin-top:8px');b.appendChild(bouton('Entourer mon texte',zone));b.appendChild(bouton('Autre photo',()=>BOX.querySelector('input').click()));o.appendChild(b)}
+function zone(){
+  if(!SRC||BUSY)return;const o=BOX.querySelector('.phr');o.textContent='';let a=RES?RES.a0||0:0,T=null,R=null;
+  o.appendChild(el('p','margin:14px 0 6px;font-size:16px','<b>Entoure tes réponses avec le doigt</b><br><span class="note">Prends seulement ton écriture, sans le texte imprimé.</span>'));
+  const c=el('div','position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none');c.className='phz';o.appendChild(c);
+  const r=el('div','position:absolute;border:3px solid #fff;outline:2px solid #1d6b3a;border-radius:6px;background:rgba(29,107,58,.14);display:none;pointer-events:none');
+  const montre=()=>{T=tourne(SRC,a,Math.min(1,1100/Math.max(SRC.width,SRC.height)));T.c.style.cssText='display:block;width:100%;height:auto;pointer-events:none';c.textContent='';c.appendChild(T.c);c.appendChild(r);r.style.display='none';R=null;ok.disabled=true};
+  let d=null;const pos=e=>{const q=c.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-q.left)/q.width)),Math.max(0,Math.min(1,(e.clientY-q.top)/q.height))]};
+  c.addEventListener('pointerdown',e=>{d=pos(e);try{c.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()});
+  c.addEventListener('pointermove',e=>{if(!d)return;const p=pos(e);R={x:Math.min(d[0],p[0]),y:Math.min(d[1],p[1]),w:Math.abs(d[0]-p[0]),h:Math.abs(d[1]-p[1])};r.style.cssText+=';display:block;left:'+100*R.x+'%;top:'+100*R.y+'%;width:'+100*R.w+'%;height:'+100*R.h+'%'});
+  const fin=()=>{d=null;ok.disabled=!(R&&R.w>.06&&R.h>.02)};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);
+  const b=el('div','display:flex;gap:8px;margin-top:8px');b.appendChild(bouton('Tourner',()=>{a+=Math.PI/2;montre()}));
+  const ok=bouton('Lire cette zone',()=>{const k=Math.min(1,Math.sqrt(6e6/(R.w*T.W*R.h*T.H))),z=tourne(SRC,a,k,{x:R.x*T.W,y:R.y*T.H,w:R.w*T.W,h:R.h*T.H});lancer(choix(),z.c)});ok.className='btn primary';b.appendChild(ok);o.appendChild(b);montre();o.scrollIntoView({block:'start',behavior:'smooth'});
+}
+const choix=()=>{const s=BOX&&BOX.querySelector('.phe');return s?s.value:''};
 function rendu(){
   const o=BOX.querySelector('.phr');if(!o)return;o.textContent='';if(!RES)return;
-  const T=RES.l.filter(x=>x.ex);
-  const D=document.createElement('div');o.appendChild(D);D.setAttribute('role','status');
-  if(!T.length){D.innerHTML='<div class="card" style="padding:14px;margin-top:12px"><b>Je n\'ai pas reconnu l\'exercice</b><p style="margin:8px 0 0;font-size:15px">Reprends la photo bien droite, avec une bonne lumière, en stylo bleu. Ou choisis l\'exercice dans la liste, puis touche « Relire la photo ».</p></div>';return}
-  const c=k=>T.filter(x=>etat(x)===k).length,bon=c('ok')+c('juste');
-  D.innerHTML='<h2 style="margin:18px 0 4px">'+bon+' sur '+T.length+' correspondent</h2><p class="note" style="margin:0 0 4px">Compare toujours les points et les voyelles au milieu des mots : l\'appli peut laisser passer une faute.</p>'+(RES.noir?'<p class="note" style="margin:4px 0">Je n\'ai pas vu de stylo bleu : le texte imprimé a pu être lu comme ton écriture.</p>':'');
-  RES.ex.forEach(e=>{
-    const X=T.filter(x=>x.ex===e).sort((a,b)=>a.j-b.j);if(!X.length)return;
-    const H=document.createElement('h3');H.style.cssText='margin:20px 0 2px;font-size:18px';H.textContent=nom(e);o.appendChild(H);
-    const p=document.createElement('p');p.className='note';p.style.margin='0 0 6px';p.textContent=e.t+(e.libre?' · plusieurs réponses possibles':'');o.appendChild(p);
-    X.forEach(x=>{
-      const s=etat(x),d=document.createElement('div');d.className='card';d.style.cssText='padding:12px 14px;margin-top:8px;border-left:4px solid '+ST[s][1];
-      d.appendChild(vignette(x.l));
-      const q=document.createElement('div');q.lang='ar';q.style.cssText=AR+';font-size:25px;margin-top:6px';q.innerHTML=surl(x.a.h);d.appendChild(q);
-      const t=document.createElement('div');t.style.cssText='font-size:15px;margin-top:4px';t.innerHTML='<b style="color:'+ST[s][1]+'">'+(e.num?'N° '+(x.j+1)+' · ':'')+(e.libre&&s!=='ok'&&s!=='juste'&&s!=='non'?'Autre réponse ?':ST[s][0])+'</b>'+(x.moi?'':(' '+dire(x)));d.appendChild(t);
-      const b=document.createElement('div');b.style.cssText='display:flex;gap:8px;margin-top:8px';
-      [['juste','C\'est juste'],['non','J\'ai une faute']].forEach(([k,l])=>{const u=document.createElement('button');u.className='btn';u.type='button';u.style.cssText='flex:1;min-height:44px;padding:0 8px;font-size:15px'+(x.moi===k?';border-color:'+ST[k][1]+';font-weight:700':'');u.setAttribute('aria-pressed',x.moi===k?'true':'false');u.textContent=l;u.onclick=()=>{x.moi=x.moi===k?'':k;noter();const y=window.scrollY;rendu();suivi();window.scrollTo(0,y)};b.appendChild(u)});
-      d.appendChild(b);o.appendChild(d);
-    });
-    const vus=new Set(X.map(x=>x.j)),man=e.a.map((a,i)=>i).filter(i=>!vus.has(i));
-    if(man.length){const m=document.createElement('details');m.className='card';m.style.cssText='padding:10px 14px;margin-top:8px';m.innerHTML='<summary>'+man.length+' réponse'+(man.length>1?'s':'')+' pas vue'+(man.length>1?'s':'')+' sur la photo</summary>'+man.slice(0,80).map(i=>'<div style="display:flex;gap:10px;justify-content:space-between;align-items:baseline">'+(e.num?'<span class="note">'+(i+1)+'</span>':'<span></span>')+'<span lang="ar" style="'+AR+';font-size:22px">'+surl(e.a[i].h)+'</span></div>').join('');o.appendChild(m)}
-  });
+  const T=RES.l.filter(x=>x.ex),D=el('div');D.setAttribute('role','status');o.appendChild(D);
+  if(!T.length||!RES.sur&&!RES.oui){
+    const C=(RES.top||[]).filter(x=>x[1]>.15).slice(0,3).map(x=>cle().find(e=>e.id===x[0])).filter(Boolean);
+    D.innerHTML='<h2 style="margin:18px 0 4px">'+(RES.l.length?'Quel exercice est-ce ?':'Je ne vois pas d\'écriture')+'</h2><p class="note" style="margin:0">'+(RES.l.length?'J\'ai trouvé '+RES.l.length+' ligne'+(RES.l.length>1?'s':'')+', mais je ne suis pas sûr de l\'exercice.':'Rapproche-toi, évite l\'ombre, ou entoure ton texte avec le doigt.')+'</p>';
+    const m=plan();if(m)o.appendChild(m);
+    if(RES.l.length){C.forEach(e=>o.appendChild(bouton(nom(e)+' : '+e.t,()=>{const s=BOX.querySelector('.phe');s.value=e.id;lancer(e.id,RES.src)},'display:block;width:100%;min-height:50px;margin-top:8px;padding:8px 12px;font-size:15px;text-align:left')));const s=el('select','width:100%;margin-top:8px');s.className='search sel';s.setAttribute('aria-label','Choisir l\'exercice');s.innerHTML='<option value="">Un autre exercice…</option>'+options('');s.onchange=()=>{if(!s.value)return;BOX.querySelector('.phe').value=s.value;lancer(s.value,RES.src)};o.appendChild(s)}
+    outils(o);return;
+  }
+  const bien=x=>/^(ok|juste)$/.test(x.vu?x.s0||x.s:x.s),B=T.filter(bien),A=T.filter(x=>!bien(x)),N=RES.l.filter(x=>!x.ex),c=T.filter(x=>/^(ok|juste)$/.test(etat(x))).length;
+  D.innerHTML='<h2 style="margin:18px 0 4px">'+(RES.terne&&!c?T.length+' réponses retrouvées':c+' sur '+T.length+' correspondent')+'</h2><p class="note" style="margin:0">'+RES.ex.map(e=>esc(nom(e))).join(' et ')+'. Touche une ligne pour la voir. Relis quand même les voyelles au milieu des mots : une faute peut m\'échapper.</p>'+(RES.terne?'<p class="note" style="margin:6px 0 0"><b>Lumière trop jaune.</b> J\'ai retrouvé l\'exercice, mais pas vérifié les voyelles. Reprends près d\'une fenêtre pour ça.</p>':'')+(RES.noir?'<p class="note" style="margin:6px 0 0">Je n\'ai pas vu de stylo bleu : le texte imprimé a pu être lu comme ton écriture.</p>':'');
+  const m=plan();if(m)o.appendChild(m);outils(o);
+  const titre=(t,n)=>{const h=el('h3','margin:22px 0 2px;font-size:18px');h.textContent=t+' ('+n+')';o.appendChild(h)},serie=(X,p)=>RES.ex.forEach(e=>{const Y=X.filter(x=>x.ex===e).sort((a,b)=>a.j-b.j);if(!Y.length)return;const q=el('p','margin:10px 0 0');q.className='note';q.textContent=nom(e)+' · '+e.t+(e.libre?' · plusieurs réponses possibles':'');p.appendChild(q);Y.forEach(x=>p.appendChild(carte(x)))});
+  if(A.length){titre(RES.terne?'À comparer toi-même':'À regarder',A.length);serie(A,o)}
+  if(N.length){titre('Lignes non reconnues',N.length);N.forEach(x=>{const d=el('div','padding:12px 14px;margin-top:8px');d.className='card phx';d.dataset.i=RES.l.indexOf(x);d.appendChild(vignette(x.l));d.appendChild(numeros(x));d.appendChild(bouton('Ignorer cette ligne',()=>{RES.l=RES.l.filter(y=>y!==x);garder()},'width:100%;min-height:46px;margin-top:8px;font-size:15px'));o.appendChild(d)})}
+  if(B.length){const g=el('details','margin-top:18px;padding:10px 14px','<summary style="min-height:44px;display:flex;align-items:center"><b>Elles correspondent ('+B.length+')</b></summary>');g.className='card phg';g.open=!!RES.go;g.addEventListener('toggle',()=>{RES.go=g.open});serie(B,g);o.appendChild(g)}
+  RES.ex.forEach(e=>{const vus=new Set(T.filter(x=>x.ex===e).map(x=>x.j)),M=e.a.map((a,i)=>i).filter(i=>!vus.has(i));if(!M.length||e.libre)return;const n=el('details','padding:10px 14px;margin-top:8px','<summary style="min-height:44px;display:flex;align-items:center">'+esc(nom(e))+' : '+M.length+' réponse'+(M.length>1?'s':'')+' pas vue'+(M.length>1?'s':'')+'</summary>'+M.slice(0,80).map(i=>ligneCle(e,i)).join(''));n.className='card';o.appendChild(n)});
 }
+const ligneCle=(e,i)=>'<div style="display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line)">'+(e.num?'<span class="note">'+(i+1)+'</span>':'<span></span>')+'<span lang="ar" style="'+AR+';font-size:22px">'+surl(e.a[i].h)+'</span></div>';
 const etat=x=>x.moi||x.s;
 function noter(){
-  if(!RES||!RES.k)return;const T=RES.l.filter(x=>x.ex);if(!T.length)return;
+  if(!RES||!RES.k||!RES.sur&&!RES.oui)return;const T=RES.l.filter(x=>x.ex);if(!T.length)return;
   const L=lire().filter(x=>x.k!==RES.k);L.unshift({k:RES.k,d:new Date().toISOString().slice(0,10),e:RES.ex.map(e=>e.id),n:T.length,b:T.filter(x=>etat(x)==='ok'||etat(x)==='juste').length,f:T.filter(x=>/^(faute|fin|pts|non)$/.test(etat(x))&&!(x.ex.libre&&x.moi!=='non')).map(x=>x.ex.id+'#'+x.j)});
   try{localStorage.setItem(KH,JSON.stringify(L.slice(0,60)))}catch(e){}
 }
@@ -463,25 +554,22 @@ function suivi(){
 }
 let PCT=0;
 function barre(v){PCT=v;const p=BOX&&BOX.querySelector('.php');if(p){p.hidden=!BUSY;p.firstElementChild.style.width=Math.max(4,Math.round(v*100))+'%'}}
-async function lancer(id){
-  if(!SRC||BUSY)return;BUSY=1;RES=null;barre(0);BOX.querySelector('.phr').textContent='';boutons(true);let r=null;
-  try{r=await analyser(SRC,{ex:id||'',dit:barre})}catch(e){}
+async function lancer(id,cv){
+  if(!SRC||BUSY)return;BUSY=1;RES=null;barre(0);BOX.querySelector('.phr').textContent='';boutons(true);let q=null;const src=cv||SRC;
+  try{q=await lirePhoto(src,{ex:id||'',zone:!!cv&&cv!==SRC,dit:barre})}catch(e){}
   BUSY=0;barre(1);if(!BOX)return;boutons(false);const h=BOX.querySelector('.phr');if(!h)return;
-  if(!r){h.innerHTML='<p role="alert" class="note" style="margin-top:12px">La lecture a échoué. Reprends la photo ou réessaie.</p>';return}
-  r.k=Date.now();RES=r;noter();rendu();suivi();if(h.isConnected&&h.scrollIntoView)h.scrollIntoView({block:'start',behavior:'smooth'});
+  if(!q){h.innerHTML='<p role="alert" class="note" style="margin-top:12px">La lecture a échoué. Reprends la photo ou réessaie.</p>';outils(h);return}
+  q.k=SRC.k=SRC.k||Date.now();q.src=src;q.oui=!!id;q.a0=cv?0:q.a;RES=q;noter();rendu();suivi();if(h.isConnected&&h.scrollIntoView)h.scrollIntoView({block:'start',behavior:'smooth'});
 }
-function boutons(o){BOX.querySelectorAll('.pha,.phb').forEach(b=>b.disabled=o);const r=BOX.querySelector('.phb');if(r)r.disabled=o||!SRC}
+function boutons(o){BOX.querySelectorAll('.pha,.phe').forEach(b=>b.disabled=o)}
 function vue(box,o){
-  BOX=box;Z=o||{};
-  box.innerHTML='<input type="file" accept="image/*" hidden aria-label="Photo de l\'exercice"><button type="button" class="btn primary pha" style="width:100%;min-height:52px">Prendre ou choisir une photo</button><p class="note" style="margin:8px 0 0">Stylo bleu, page à plat, bonne lumière. La photo reste sur ton téléphone et n\'est pas gardée.</p><div class="php" hidden style="height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px"><i style="display:block;height:100%;width:4%;background:var(--accent,currentColor);border-radius:4px;transition:width .2s"></i></div><details class="phd" style="margin-top:10px"><summary>Choisir l\'exercice moi-même</summary><select class="search sel" aria-label="Exercice du livre" style="width:100%;margin-top:8px">'+options('')+'</select><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn phb" style="flex:1;min-height:46px;padding:0 8px;font-size:15px" disabled>Relire la photo</button><button type="button" class="btn phc" style="flex:1;min-height:46px;padding:0 8px;font-size:15px">Voir le corrigé</button></div><div class="phk"></div></details><div class="phr"></div><div class="phs"></div>';
-  const f=box.querySelector('input'),S=box.querySelector('select');
-  if(Z.l){const e=cle().find(x=>x.l===Z.l);if(e)S.value=e.id}
+  BOX=box;Z=o||{};const av=box.querySelector('.phe')?choix():Z.e||'';
+  box.innerHTML='<input type="file" accept="image/*" hidden aria-label="Photo de l\'exercice"><label class="note" style="display:block;margin-bottom:4px">Exercice<select class="search sel phe" style="display:block;width:100%;margin-top:4px"><option value="">Reconnaître tout seul</option>'+options(av)+'</select></label><button type="button" class="btn primary pha" style="width:100%;min-height:54px;margin-top:8px">Prendre ou choisir une photo</button><p class="note" style="margin:8px 0 0">Stylo bleu, lumière du jour, sans ombre sur la page. La photo reste sur ton téléphone et n\'est pas gardée.</p><div class="php" hidden style="height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px"><i style="display:block;height:100%;width:4%;background:var(--accent,currentColor);border-radius:4px;transition:width .2s"></i></div><div class="phr"></div><div class="phs"></div>';
+  const f=box.querySelector('input'),S=box.querySelector('.phe');
   box.querySelector('.pha').onclick=()=>f.click();
-  f.onchange=async()=>{const x=f.files&&f.files[0];f.value='';if(!x)return;try{SRC=await ouvrir(x)}catch(e){box.querySelector('.phr').innerHTML='<p role="alert" class="note" style="margin-top:12px">Cette image ne s\'ouvre pas.</p>';return}RES=null;lancer('')};
-  box.querySelector('.phb').onclick=()=>lancer(S.value);
-  const K=box.querySelector('.phk');S.onchange=()=>K.textContent='';
-  box.querySelector('.phc').onclick=()=>{const e=cle().find(x=>x.id===S.value);K.innerHTML='<div class="card" style="padding:12px 14px;margin-top:8px"><b>'+esc(nom(e))+'</b><p class="note" style="margin:2px 0 6px">'+esc(e.t)+(e.libre?' · exemples, d\'autres réponses sont possibles':'')+'</p>'+e.a.map((a,i)=>'<div style="display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line)">'+(e.num?'<span class="note">'+(i+1)+'</span>':'<span></span>')+'<span lang="ar" style="'+AR+';font-size:22px">'+surl(a.h)+'</span></div>').join('')+'</div>'};
-  if(SRC)boutons(!!BUSY);if(BUSY)barre(PCT);if(RES)rendu();suivi();
+  f.onchange=async()=>{const x=f.files&&f.files[0];f.value='';if(!x)return;try{SRC=await ouvrir(x)}catch(e){box.querySelector('.phr').innerHTML='<p role="alert" class="note" style="margin-top:12px">Cette image ne s\'ouvre pas.</p>';return}RES=null;lancer(choix())};
+  S.onchange=()=>{Z.choisi&&Z.choisi(S.value);if(SRC)lancer(S.value,RES&&RES.src)};
+  boutons(!!BUSY);if(BUSY)barre(PCT);if(RES)rendu();suivi();
 }
-window.PersoPhoto={details,vue,cl,finale,cle,analyser,ouvrir,toile,encre,lignes,traits,modele,cout,polices,variantes};
+window.PersoPhoto={nom,surl,ligneCle,tourne,sens,lirePhoto,details,vue,cl,finale,cle,analyser,ouvrir,toile,encre,lignes,traits,modele,cout,polices,variantes};
 })();
